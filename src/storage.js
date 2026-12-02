@@ -1,0 +1,78 @@
+import { score, TIERS } from './game.js';
+import { offsetDate } from './schedule.js';
+
+const namespace = 'revillion:';
+export const activeKey = 'active';
+export const progressKey = id => 'progress:' + id;
+
+export function read(key, fallback = null) {
+  try { return JSON.parse(localStorage.getItem(namespace + key)) ?? fallback; }
+  catch { return fallback; }
+}
+
+export function write(key, value) {
+  try { localStorage.setItem(namespace + key, JSON.stringify(value)); }
+  catch {}
+}
+
+export function restore(dive) {
+  if (!dive) return null;
+  const data = read(progressKey(dive.id));
+  if (!data || data.version !== 1 || !Number.isSafeInteger(data.revision) || data.revision < 1 ||
+      !Array.isArray(data.questions) || data.questions.join('|') !== dive.questions.map(q => q.id).join('|') ||
+      !Number.isInteger(data.round) || data.round < 0 || data.round >= dive.questions.length ||
+      !Number.isFinite(data.previewEnd) || !Number.isFinite(data.deadline)) return null;
+  const early = ['preview', 'guess'].includes(data.phase);
+  if (!early && !['descent', 'reveal', 'done'].includes(data.phase)) return null;
+  if (!Array.isArray(data.results) || data.results.length !== data.round + (early ? 0 : 1) ||
+      (data.phase === 'done' && data.results.length !== dive.questions.length)) return null;
+  const valid = data.results.every((result, i) => result && Number.isInteger(result.tier) &&
+    TIERS[result.tier] && (result.tier === 0 ? result.answer === null :
+      dive.questions[i].answers.some(a => a.tier === result.tier && a.name === result.answer)));
+  if (!valid) return null;
+  return {
+    dive, phase: data.phase, round: data.round, results: data.results,
+    previewEnd: data.previewEnd, deadline: data.deadline, input: typeof data.input === 'string' ? data.input.slice(0, 100) : '',
+    revision: data.revision
+  };
+}
+
+export function save(state) {
+  const { dive, phase, round, results, previewEnd, deadline, input } = state;
+  const key = progressKey(dive.id);
+  const previous = restore(dive);
+  if ((previous?.revision ?? 0) > (state.revision ?? 0)) return false;
+  state.revision = (state.revision ?? 0) + 1;
+  write(key, { version: 1, revision: state.revision, phase, round, results, previewEnd, deadline, input,
+    questions: dive.questions.map(q => q.id) });
+  if (phase !== 'done') write(activeKey, dive.id);
+  else if (read(activeKey) === dive.id) write(activeKey, null);
+  return true;
+}
+
+export function getPreferences() {
+  const data = read('preferences', {});
+  return { sound: typeof data.sound === 'boolean' ? data.sound : true,
+    motion: typeof data.motion === 'boolean' ? data.motion : undefined };
+}
+
+export function personalStats(resultsByDate, referenceDay) {
+  let previous;
+  let currentRun = 0;
+  let longest = 0;
+  let best = 0;
+  let sum = 0;
+  let legendary = 0;
+  const all = [...resultsByDate].sort((a, b) => a.date.localeCompare(b.date, 'en'));
+  for (const { date, results } of all) {
+    const points = score(results);
+    sum += points;
+    best = Math.max(best, points);
+    legendary += results.filter(r => r.tier === 5).length;
+    currentRun = previous && offsetDate(previous, 1) === date ? currentRun + 1 : 1;
+    longest = Math.max(longest, currentRun);
+    previous = date;
+  }
+  const streak = previous && (previous === referenceDay || offsetDate(previous, 1) === referenceDay) ? currentRun : 0;
+  return { count: all.length, best, average: all.length ? Math.round(sum / all.length) : 0, streak, longest, legendary };
+}

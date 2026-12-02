@@ -1,8 +1,10 @@
-import { fixture } from '../data/fixtures.js';
 import { advance, GUESS_MS, newDive, reveal, score, submit, tick, TIERS } from './game.js';
 import { icon } from './icons.js';
 import { Ocean } from './ocean.js';
 import { Sound } from './sound.js';
+import { dailyDive, easternDate, nextMidnight, offsetDate, preview, seasonStatus } from './schedule.js';
+import { activeKey, getPreferences, personalStats, read, restore, save, write } from './storage.js';
+import { seasonConfig } from '../season.config.js';
 
 const screen = document.querySelector('#screen');
 const options = document.querySelector('#options');
@@ -13,20 +15,11 @@ const settingsButton = document.querySelector('#settings');
 const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
 let state = null;
 let timer = 0;
-let prefs = read('preferences', { sound: true });
+let prefs = getPreferences();
+let homeKey = null;
 const brand = document.querySelector('#brand');
 const sound = new Sound(() => prefs.sound);
 const ocean = new Ocean(document.querySelector('#ocean'), reduced);
-
-function read(key, fallback) {
-  try { return JSON.parse(localStorage.getItem('revillion:' + key)) ?? fallback; }
-  catch { return fallback; }
-}
-
-function write(key, value) {
-  try { localStorage.setItem('revillion:' + key, JSON.stringify(value)); }
-  catch {}
-}
 
 function reduced() {
   return prefs.motion ?? motionQuery.matches;
@@ -75,6 +68,8 @@ soundPref.addEventListener('change', () => {
 });
 motionPref.addEventListener('change', () => updatePrefs({ motion: motionPref.checked }));
 motionQuery.addEventListener('change', preferences);
+document.addEventListener('pointerdown', () => sound.unlock(), { once: true });
+document.addEventListener('keydown', () => sound.unlock(), { once: true });
 brand.addEventListener('click', home);
 window.visualViewport?.addEventListener('resize', () => {
   if (document.activeElement?.id === 'answer' && visualViewport.height < innerHeight - 90) {
@@ -82,18 +77,45 @@ window.visualViewport?.addEventListener('resize', () => {
   }
 }, { passive: true });
 
+function countdownText(target, now) {
+  const seconds = Math.max(0, Math.ceil((target - now) / 1000));
+  const clock = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60];
+  return clock.map(unit => String(unit).padStart(2, '0')).join(':');
+}
+
+function currentKey(status) {
+  return status.kind + ':' + (status.dive?.id ?? status.today);
+}
+
+function launchTiming(status) {
+  if (status.next) {
+    const label = status.kind === 'active' ? 'Next Dive in' : 'Season starts in';
+    return '<span class="launch-timing"><span class="pulse"></span> ' + label +
+      ' <b data-countdown="' + status.next + '">' + countdownText(status.next, Date.now()) + '</b></span>';
+  }
+  return '<span class="launch-timing"><span class="pulse"></span> Season launch date pending</span>';
+}
+
 function home() {
-  document.body.dataset.view = 'home';
+  const status = seasonStatus();
+  homeKey = currentKey(status);
+  clearInterval(timer);
   brand.disabled = false;
   ocean.setDepth(0);
+  if (status.kind === 'ended') return seasonComplete();
+  document.body.dataset.view = 'home';
+  const { dive } = status;
+  const stored = restore(dive);
+  const progress = status.kind === 'active' ? 'Day ' + dive.number + ' of ' + seasonConfig.days : 'Development preview';
+  const playLabel = stored?.phase === 'done' && !dive.preview ? 'View results' : stored && stored.phase !== 'done' ? 'Resume Dive' : 'Start Dive';
   screen.innerHTML = `
     <section class="launch" aria-labelledby="title">
       <div class="eyebrow season-label"><i></i> SEASON ONE <i></i></div>
       <h1 id="title">REVILLION<span>.</span></h1>
       <p class="tagline">How deep does your Revere knowledge go?</p>
-      <div class="dive-meta"><span>${displayDive(fixture)}</span><span class="separator"></span><span>Development preview</span></div>
-      <button class="primary play" id="play"><span>Start Dive</span>${icon('down')}</button>
-      <span class="launch-timing"><span class="pulse"></span> Season launch pending</span>
+      <div class="dive-meta"><span>${displayDive(dive)}</span><span class="separator"></span><span>${progress}</span></div>
+      <button class="primary play" id="play"><span>${playLabel}</span>${icon('down')}</button>
+      ${launchTiming(status)}
     </section>
     <section class="how" aria-label="How to play">
       <div><span class="how-icon">${icon('timer')}</span><p><strong>7 timed rounds</strong><small>25 seconds to find a valid answer.</small></p></div>
@@ -101,10 +123,88 @@ function home() {
       <div><span class="how-icon">${icon('depth')}</span><p><strong>Rare goes deeper</strong><small>Less common answers score more.</small></p></div>
     </section>`;
   document.querySelector('#play').addEventListener('click', () => {
+    const live = seasonStatus();
+    if (currentKey(live) !== homeKey) return home();
     sound.unlock();
-    state = newDive(fixture);
-    renderRound();
+    const existing = restore(dive);
+    if (existing && (!dive.preview || existing.phase !== 'done')) return showState(existing);
+    state = newDive(dive);
+    state.revision = existing?.revision ?? 0;
+    if (persist()) renderRound();
   });
+}
+
+function seasonComplete() {
+  document.body.dataset.view = 'ended';
+  const stats = officialStats();
+  screen.innerHTML = `
+    <section class="launch season-complete" aria-labelledby="title">
+      <div class="eyebrow season-label"><i></i> SEASON ONE COMPLETE <i></i></div>
+      <h1 id="title">REVILLION<span>.</span></h1>
+      <p class="tagline">30 Days. 210 Questions.</p>
+      <h2>The Dive is over.</h2>
+      <p>Revillion is currently taking a break.</p>
+      <p class="season-two">Season Two — To be announced.</p>
+      ${stats.count ? statsMarkup(stats) : ''}
+    </section>`;
+}
+
+function showState(next) {
+  state = next;
+  clearInterval(timer);
+  const revealed = next.phase !== 'descent' ? next.results : next.results.slice(0, -1);
+  ocean.setDepth(score(revealed) * 10, revealed.at(-1)?.tier);
+  if (state.phase === 'done') return results();
+  document.body.dataset.view = 'game';
+  brand.disabled = true;
+  if (state.phase === 'descent') return descent();
+  if (state.phase === 'reveal') return renderReveal();
+  renderRound();
+}
+
+function persist() {
+  if (save(state)) return true;
+  const updated = restore(state.dive);
+  if (updated) showState(updated);
+  return false;
+}
+
+function officialStats() {
+  const all = [];
+  const today = easternDate();
+  if (seasonConfig.launchDate) {
+    for (let i = 0; i < seasonConfig.days; i++) {
+      const date = offsetDate(seasonConfig.launchDate, i);
+      if (date > today) break;
+      const old = restore(dailyDive(date));
+      if (old?.phase === 'done') all.push({ date, results: old.results });
+    }
+  }
+  return personalStats(all, today);
+}
+
+function statsMarkup(stats) {
+  return `<div class="personal-stats">
+    <span>Best <b>${stats.best} / 700</b></span>
+    <span>Average <b>${stats.average}</b></span>
+    <span>Streak <b>${stats.streak}</b></span>
+    <span>Longest <b>${stats.longest}</b></span>
+  </div>`;
+}
+
+function wallClock() {
+  const status = seasonStatus();
+  const now = Date.now();
+  if (['home', 'ended'].includes(document.body.dataset.view) && currentKey(status) !== homeKey) return home();
+  for (const label of document.querySelectorAll('[data-countdown]')) {
+    label.textContent = countdownText(Number(label.dataset.countdown), now);
+  }
+  const coming = document.querySelector('#results-timing');
+  if (coming && !state.dive.preview) {
+    coming.textContent = status.kind === 'ended' ? 'Season One complete'
+      : status.today !== state.dive.date ? 'A new Dive is available'
+      : 'Next Dive in ' + countdownText(nextMidnight(now), now);
+  }
 }
 
 function roundsMarkup() {
@@ -147,10 +247,17 @@ function renderRound() {
     </section>`;
   const input = document.querySelector('#answer');
   input.value = state.input;
-  input.addEventListener('input', () => { state.input = input.value; });
+  input.addEventListener('input', () => {
+    if (Date.now() >= state.deadline) return updateTimer();
+    state.input = input.value;
+    persist();
+  });
   document.querySelector('#guess-form').addEventListener('submit', event => {
     event.preventDefault();
-    const result = submit(state, input.value, Date.now());
+    const now = Date.now();
+    if (now >= state.deadline) return updateTimer();
+    const result = submit(state, input.value, now);
+    if (result === 'locked' || !persist()) return;
     if (result === 'accepted') return descent();
     if (result === 'invalid') {
       sound.play('wrong');
@@ -158,6 +265,8 @@ function renderRound() {
       input.classList.remove('invalid');
       void input.offsetWidth;
       input.classList.add('invalid');
+      clearTimeout(input.invalidFlash);
+      input.invalidFlash = setTimeout(() => input.classList.remove('invalid'), 310);
       document.querySelector('#round-hint').textContent = 'Answer not recognized. Try again.';
       input.focus({ preventScroll: true });
     }
@@ -167,7 +276,10 @@ function renderRound() {
 
   function updateTimer() {
     const now = Date.now();
-    if (tick(state, now) === 'accepted') return descent();
+    const previous = state.phase;
+    const result = tick(state, now);
+    if (previous !== state.phase && !persist()) return;
+    if (result === 'accepted') return descent();
     const guessing = state.phase === 'guess';
     const remaining = Math.max(0, (guessing ? state.deadline : state.previewEnd) - now);
     const input = document.querySelector('#answer');
@@ -221,6 +333,7 @@ function descent() {
     },
     complete() {
       reveal(state);
+      if (!persist()) return;
       sound.play(result.tier);
       renderReveal();
     }
@@ -239,9 +352,12 @@ function renderReveal() {
       <button class="primary" id="next">${state.round < 6 ? 'Continue' : 'View results'} ${icon('down')}</button>
     </div></section>`;
   document.querySelector('#next').addEventListener('click', () => {
-    if (!advance(state)) return;
+    if (!advance(state) || !persist()) return;
     if (state.phase === 'done') {
       sound.play('finish');
+      if (state.dive.preview) {
+        write('preview-best', Math.max(Number(read('preview-best', 0)) || 0, score(state.results)));
+      }
       results();
     }
     else renderRound();
@@ -253,32 +369,64 @@ function results() {
   document.body.dataset.view = 'results';
   brand.disabled = false;
   const points = score(state.results);
+  const legendary = state.results.filter(r => r.tier === 5).length;
+  const previous = Number(read('preview-best', 0)) || 0;
+  const stats = state.dive.preview ? null : officialStats();
+  const best = stats?.best ?? Math.max(previous, points);
+  const progress = state.dive.preview ? 'Development preview' : 'Day ' + state.dive.number + ' of ' + seasonConfig.days;
   screen.innerHTML = `<section class="results" aria-labelledby="result-title">
-    <div class="eyebrow">${displayDive(state.dive)} <span>·</span> DEVELOPMENT PREVIEW</div>
+    <div class="eyebrow">${displayDive(state.dive)} <span>·</span> ${progress}</div>
     <h1 id="result-title">Dive complete</h1>
     <div class="final-totals">${totals(points)}</div>
+    <p class="achievement">${points === best ? 'Personal best' : 'Personal best · ' + best + ' / 700'}${legendary ? ' · ' + legendary + ' legendary' : ''}</p>
     <ol class="round-results">${state.results.map((r, i) => `<li style="--tier:${TIERS[r.tier].color}"><span class="result-number">${String(i + 1).padStart(2, '0')}</span><i></i><div><strong>${escape(r.answer ?? 'Unanswered')}</strong><small>${TIERS[r.tier].name}</small></div><b>+${TIERS[r.tier].points}</b></li>`).join('')}</ol>
+    ${stats ? statsMarkup(stats) : ''}
     <div class="result-actions"><button id="copy" class="primary">${icon('copy')} Copy results</button><button id="again" class="secondary">Back to surface</button></div>
+    <p id="results-timing" class="launch-timing">${state.dive.preview ? 'Season launch date pending' : ''}</p>
     <p id="copy-status" class="round-hint" aria-live="polite"></p>
   </section>`;
   document.querySelector('#again').addEventListener('click', home);
   document.querySelector('#copy').addEventListener('click', async () => {
-    const message = `REVILLION — ${displayDive(state.dive)} (PREVIEW)\n${state.results.map(r => TIERS[r.tier].emoji).join(' ')}\nScore: ${points}/700\nDepth: ${meters(points)}`;
+    const note = state.dive.preview ? ' (PREVIEW)' : '';
+    const pagesUrl = location.protocol === 'https:' && location.hostname.endsWith('.github.io') ? location.origin + location.pathname : '';
+    const publicUrl = seasonConfig.publicUrl ?? pagesUrl;
+    const link = publicUrl ? '\n' + publicUrl : '';
+    const message = `REVILLION — ${displayDive(state.dive)}${note}\n${state.results.map(r => TIERS[r.tier].emoji).join(' ')}\nScore: ${points}/700\nDepth: ${(points * 10).toLocaleString('en-US')}m${link}`;
+    const feedback = document.querySelector('#copy-status');
     try {
       await navigator.clipboard.writeText(message);
-      document.querySelector('#copy-status').textContent = 'Results copied.';
+      feedback.textContent = 'Results copied.';
     } catch {
       const field = document.createElement('textarea');
       field.value = message;
+      field.setAttribute('aria-label', 'Shareable result');
       document.querySelector('.results').append(field);
       field.select();
       if (document.execCommand('copy')) {
         field.remove();
-        document.querySelector('#copy-status').textContent = 'Results copied.';
-      } else document.querySelector('#copy-status').textContent = 'Select and copy the results below.';
+        feedback.textContent = 'Results copied.';
+      } else feedback.textContent = 'Select and copy the results below.';
     }
   });
+  wallClock();
 }
 
+addEventListener('storage', event => {
+  if (event.key === 'revillion:preferences') {
+    prefs = getPreferences();
+    preferences();
+  }
+  if (state && event.key === 'revillion:progress:' + state.dive.id && document.body.dataset.view === 'game') {
+    const updated = restore(state.dive);
+    if (updated && updated.revision > state.revision) showState(updated);
+  }
+});
+
 preferences();
-home();
+const activeId = read(activeKey);
+const activeDive = activeId === preview.id ? preview : typeof activeId === 'string' && /^s1-\d{4}-\d{2}-\d{2}$/.test(activeId)
+  ? dailyDive(activeId.slice(3)) : null;
+const resumed = restore(activeDive);
+if (resumed && resumed.phase !== 'done') showState(resumed);
+else home();
+setInterval(wallClock, 600);

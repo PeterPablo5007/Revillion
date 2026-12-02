@@ -159,3 +159,12 @@ dialog input { width: 21px; height: 21px; accent-color: #ff8294; }
 .descent-meter b { position: absolute; height: 9px; top: -3px; width: 1px; background: #c2e8ff85; }
 .reveal-panel .rarity-emblem { animation: emblem .5s cubic-bezier(.12,.8,.22,1.5) both; }
 @keyframes emblem { from { opacity: 0; transform: scale(.72) rotate(-14deg); } }
+
+.launch-timing b, #results-timing { font-variant-numeric: tabular-nums; }
+.season-complete h2 { margin: 23px 0 8px; font-family: var(--heading); font-size: clamp(1.4rem, 5vw, 2rem); }
+.season-complete p:not(.tagline) { margin: 6px 0; }
+.season-two { color: var(--muted); }
+.achievement { color: #a8dafa; font-size: 13px; margin: 0 0 12px; }
+.personal-stats { display: flex; flex-wrap: wrap; gap: 7px 19px; color: var(--muted); font-size: 13px; margin: 12px 0 18px; }
+.personal-stats b { color: #fff; font-variant-numeric: tabular-nums; margin-left: 4px; }
+.results textarea { width: 100%; min-height: 8em; padding: 8px; resize: vertical; }
