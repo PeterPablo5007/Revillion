@@ -56,6 +56,28 @@ const schoolwideStaff = new Set([
 ]);
 const addedCoachVisibility = new Set(['Dean Rahas', 'Nick DePompei', 'Dan Mosher', 'Kevin Somerville']);
 const campusVisibility = { 'High School': 5, 'Middle School': 4, Bath: 3, Richfield: 2 };
+const highSchoolAudience = { 'High School': 48, 'Middle School': 22, Bath: 4, Richfield: 4 };
+// Revere's course maps and graduation requirements identify the regular core courses.
+const corePathway = new Set([
+  'English 9', 'English 10', 'English 11', 'English 12', 'Comprehensive Algebra I', 'Comprehensive Geometry',
+  'Algebra II', 'Comprehensive Algebra II', 'Physical Science', 'Biology', 'American History', 'World History',
+  'American Government', 'Health', 'Personal Finance'
+]);
+const otherCoreOptions = new Set([
+  'Comp English 9', 'Comp English 10', 'Comp English 11', 'Comp English 12',
+  'Chemistry', 'Pre-Calculus', 'Physical Education I: Fundamentals of Fitness & Wellness',
+  'Physical Education II: Maintaining Fitness & Wellness'
+]);
+
+export function highSchoolFamiliarity(fact) {
+  if (fact.kind === 'staff') {
+    const campus = Math.max(0, ...fact.campuses.map(name => highSchoolAudience[name] ?? 0));
+    return campus + (fact.familiarity ?? 2) * 3 + (schoolwideStaff.has(fact.name) ? 6 : 0);
+  }
+  const pathway = corePathway.has(fact.name) ? 70 : otherCoreOptions.has(fact.name) ? 35 : 0;
+  const advanced = fact.ap || fact.ccp || fact.honors ? 8 : 0;
+  return pathway + fact.familiarity * 5 + fact.grades.length + (fact.semesters === 2 ? 2 : 0) - advanced;
+}
 
 function orderScore(name, order) {
   const index = order.indexOf(name);

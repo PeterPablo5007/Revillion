@@ -9,13 +9,13 @@ const ruleExample = (guess, text) => ({ guess, text });
 const sampleWords = ['Wolf', 'Cloud', 'Rocket', 'Penguin', 'Sunshine', 'Moonlight', 'Strawberry'];
 const threeWordName = ruleExample('The Big Blue Boat', '“The Big Blue Boat” has 3 words when you skip “the.”');
 
-export function questionsFrom(facts) {
+export function questionsFrom(facts, staffDirectory) {
   const output = [];
   const seenAnswers = new Set();
   const seenPrompts = new Set();
   const gates = new Set();
 
-  function add(group, category, difficulty, kind, filter, prompt, { min = 5, prefer = [], context, example } = {}) {
+  function add(group, category, difficulty, kind, filter, prompt, { min = 5, prefer = [], context, example, verifiedStaff } = {}) {
     const names = new Set();
     const answers = facts.filter(fact => fact.kind === kind && filter(fact) && !names.has(normalize(fact.name)) && names.add(normalize(fact.name)));
     const answerSet = answers.map(fact => normalize(fact.name)).sort().join('|');
@@ -25,7 +25,7 @@ export function questionsFrom(facts) {
     seenAnswers.add(answerSet);
     seenPrompts.add(fingerprint);
     gates.add(signature);
-    output.push({ group, category, difficulty, prompt, fingerprint, signature, answers, prefer, context, example });
+    output.push({ group, category, difficulty, prompt, fingerprint, signature, answers, prefer, context, example, verifiedStaff });
   }
 
   const course = (group, category, difficulty, filter, condition, options) =>
@@ -107,9 +107,21 @@ export function questionsFrom(facts) {
   ];
   const isTeacher = f => /teacher/i.test(f.role);
   const role = pattern => f => pattern.test(f.role);
+  function checkStaff(group, filter) {
+    return staffDirectory?.flatMap(({ listings, ...person }) => {
+      const campuses = [...new Set(listings.flatMap(listing => listing.campuses))];
+      if (group === 'staff-cross-campus') {
+        if (!filter({ ...person, campuses })) return [];
+        const [source, ...also] = new Set(listings.map(listing => listing.source));
+        return [{ ...person, campuses, source, also }];
+      }
+      const listing = listings.find(entry => entry.role && filter({ ...person, ...entry }));
+      return listing ? [{ ...person, campuses, source: listing.source }] : [];
+    });
+  }
   const staff = (group, category, difficulty, filter, wording, min = 5, example) =>
     add(group, category, difficulty, 'staff', filter, 'Name ' + wording + '.', {
-      min, example, context: 'Revere staff directory'
+      min, example, context: 'Revere staff directory', verifiedStaff: checkStaff(group, filter)
     });
 
   for (const [campus, label] of campusNames) {

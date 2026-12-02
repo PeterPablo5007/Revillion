@@ -28,9 +28,14 @@ export function restore(dive) {
       (data.phase === 'done' && data.results.length !== dive.questions.length)) return null;
   const rankingVersion = data.rankingVersion ?? 1;
   if (rankingVersion !== 1 && rankingVersion !== RANKING_VERSION) return null;
-  const valid = data.results.every((result, i) => result && Number.isInteger(result.tier) &&
-    TIERS[result.tier] && (result.tier === 0 ? result.answer === null :
-      rankedQuestion({ dive, rankingVersion }, i).answers.some(a => a.tier === result.tier && a.name === result.answer)));
+  const valid = data.results.every((result, i) => {
+    if (!result || !Number.isInteger(result.tier) || !TIERS[result.tier]) return false;
+    if (result.tier === 0) return result.answer === null;
+    const { answers, legacyAnswers = [] } = rankedQuestion({ dive, rankingVersion }, i);
+    return answers.some(answer => answer.tier === result.tier && answer.name === result.answer) ||
+      legacyAnswers.some(answer => answer.name === result.answer &&
+        (rankingVersion === 1 ? answer.previousTier ?? answer.tier : answer.tier) === result.tier);
+  });
   if (!valid) return null;
   const input = typeof data.input === 'string' ? data.input.slice(0, 100) : '';
   const suggestion = data.phase === 'guess' && input &&

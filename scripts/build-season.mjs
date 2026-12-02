@@ -1,15 +1,16 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { questionsFrom } from './questions.mjs';
-import { familiarityFor } from './rankings.mjs';
+import { familiarityFor, highSchoolFamiliarity } from './rankings.mjs';
 import { rankAnswers } from '../src/game.js';
 import { matchAnswer, normalize } from '../src/match.js';
 import { seasonConfig } from '../season.config.js';
 
 const count = process.argv.includes('--first-week') ? 7 : seasonConfig.days;
 const { facts, sources, answerCorrections } = JSON.parse(readFileSync(new URL('../data/facts.json', import.meta.url), 'utf8'));
+const staffDirectory = JSON.parse(readFileSync(new URL('../data/staff-directory.json', import.meta.url), 'utf8'));
 const difficulties = ['easy', 'medium', 'hard'];
-const all = questionsFrom(facts);
+const all = questionsFrom(facts, staffDirectory);
 const shortId = text => createHash('sha256').update(text).digest('hex').slice(0, 16);
 const random = seed => () => ((seed = (Math.imul(seed, 1664525) + 1013904223) | 0) >>> 0) / 4294967296;
 const shuffle = (items, rand) => items.map(item => [rand(), item]).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
@@ -86,6 +87,58 @@ function chooseExample(question, answers) {
   return { guess: freshman.name, text: freshman.name, tier: 1 };
 }
 
+function reviewStaffAnswers(published, verified, prefer, rerank) {
+  const verifiedById = new Map(verified.map(answer => [answer.id, answer]));
+  const active = [];
+  const legacy = [];
+  for (const answer of published) {
+    const listing = verifiedById.get(answer.id);
+    if (listing) {
+      active.push({ ...answer, ...listing, also: listing.also, aliases: answer.aliases, kind: 'staff' });
+      verifiedById.delete(answer.id);
+    } else {
+      legacy.push(answer);
+    }
+  }
+  const claimedAliases = new Set(active.flatMap(answer => [answer.name, ...answer.aliases].map(value => normalize(value))));
+  for (const answer of active) {
+    const listing = verified.find(person => person.id === answer.id);
+    for (const alias of listing.aliases) {
+      const key = normalize(alias);
+      if (claimedAliases.has(key)) continue;
+      answer.aliases = [...answer.aliases, alias];
+      claimedAliases.add(key);
+    }
+  }
+  const additions = [...verifiedById.values()].map(answer => ({
+    ...answer, kind: 'staff', tier: 4,
+    aliases: answer.aliases.filter(alias => !claimedAliases.has(normalize(alias)))
+  }));
+  if (rerank) {
+    const familiarity = answer => prefer.get(answer.name) ?? highSchoolFamiliarity(answer);
+    const ranked = [...active, ...additions].sort((a, b) =>
+      familiarity(b) - familiarity(a) || a.name.localeCompare(b.name, 'en'));
+    const rankedStaff = rankAnswers(ranked);
+    const highSchool = answer => answer.campuses.includes('High School');
+    const mixedCampuses = rankedStaff.some(highSchool) && !rankedStaff.every(highSchool);
+    return {
+      accepted: mixedCampuses ? rankedStaff.map(answer => ({
+        ...answer,
+        tier: highSchool(answer) ? Math.min(3, answer.tier) : Math.max(4, answer.tier)
+      })) : rankedStaff,
+      legacy
+    };
+  }
+  const accepted = [...active, ...additions];
+  for (const tier of [1, 5]) {
+    if (accepted.some(answer => answer.tier === tier)) continue;
+    const replacement = additions.find(answer => answer.tier === 4);
+    if (!replacement) throw new Error('Staff update needs a replacement for rarity tier ' + tier);
+    replacement.tier = tier;
+  }
+  return { accepted, legacy };
+}
+
 function serialize(question, slot) {
   const id = shortId(question.signature);
   const preference = new Map(question.prefer.map((name, i) => [name, 100 - i]));
@@ -94,7 +147,10 @@ function serialize(question, slot) {
     shortId(id + a.id).localeCompare(shortId(id + b.id), 'en')));
   const originalTiers = new Map(original.map(answer => [answer.id, answer.tier]));
   const apQuestion = question.category === 'Advanced Placement' || question.answers.every(answer => answer.ap);
-  const familiarity = item => preference.has(item.name) ? 1000 + preference.get(item.name) : familiarityFor(item, question);
+  // Apply the audience model from Day 2, since Day 1 had already opened when it was introduced.
+  const updateRarity = slot > 1;
+  const familiarity = item => preference.has(item.name) ? 1000 + preference.get(item.name) :
+    updateRarity && item.kind === 'course' ? highSchoolFamiliarity(item) : familiarityFor(item, question);
   const answers = apQuestion ? original : rankAnswers([...question.answers].sort((a, b) =>
     familiarity(b) - familiarity(a) || a.name.localeCompare(b.name, 'en')));
   // Apply verified additions after scheduling and ranking so existing results and receipts still match.
@@ -103,17 +159,23 @@ function serialize(question, slot) {
     .map(({ fact, tier }) => ({
       ...fact, tier, aliases: fact.aliases.filter(alias => !existingAliases.has(normalize(alias)))
     }));
-  const accepted = [...answers, ...additions];
+  const published = [...answers, ...additions];
+  const { accepted, legacy } = question.verifiedStaff
+    ? reviewStaffAnswers(published, question.verifiedStaff, preference, updateRarity)
+    : { accepted: published, legacy: [] };
+  if (accepted.length < 2) throw new Error('Too few verified answers for: ' + question.prompt);
   return {
     id, day: slot, prompt: question.prompt, context: question.context, example: chooseExample(question, accepted),
     category: question.category, difficulty: question.difficulty,
     signature: question.signature, fingerprint: question.fingerprint,
     verified: [...new Set(accepted.map(a => sources[a.source].verified))].sort().at(-1),
     sources: [...new Set(accepted.flatMap(a => [a.source, ...(a.also ?? [])]))].sort(),
-    answers: accepted.map(({ name, aliases, tier, id }) => {
+    answers: accepted.map(({ name, aliases, tier, id, source }) => {
       const previousTier = originalTiers.get(id);
-      return { name, aliases, tier, previousTier: previousTier === tier ? undefined : previousTier, fact: id };
-    })
+      return { name, aliases, tier, previousTier: previousTier === tier ? undefined : previousTier, fact: id,
+        source: question.verifiedStaff ? source : undefined };
+    }),
+    legacyAnswers: legacy.length ? legacy.map(({ name, tier, id }) => ({ name, tier, previousTier: originalTiers.get(id) })) : undefined
   };
 }
 
@@ -123,8 +185,9 @@ const preview = previewIds.map(id => {
   if (!question) throw new Error('Missing preview question: ' + id);
   return serialize(question, null);
 });
-function publicQuestion({ id, prompt, context, example, category, difficulty, answers }) {
-  return { id, prompt, context, example, category, difficulty, answers: answers.map(({ fact, ...answer }) => answer) };
+function publicQuestion({ id, prompt, context, example, category, difficulty, answers, legacyAnswers }) {
+  return { id, prompt, context, example, category, difficulty,
+    answers: answers.map(({ fact, source, ...answer }) => answer), legacyAnswers };
 }
 const banner = '// Generated by scripts/build-season.mjs. Edit the factual records or question rules instead.\n';
 writeFileSync(new URL('../data/bank.js', import.meta.url),

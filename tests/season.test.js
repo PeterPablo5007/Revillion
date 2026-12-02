@@ -7,6 +7,8 @@ import { activeWindow, easternDate, midnight, nextMidnight, offsetDate, dailyDiv
 import { personalStats, save, restore, read, progressKey, activeKey } from '../src/storage.js';
 import { newDive, rankedQuestion, score, submit, tick } from '../src/game.js';
 import { matchAnswer, normalize } from '../src/match.js';
+import { questionsFrom } from '../scripts/questions.mjs';
+import { highSchoolFamiliarity } from '../scripts/rankings.mjs';
 
 const fullBank = Array.from({ length: 30 }, (_, i) => diveBank[i] ?? diveBank[i % diveBank.length]);
 const config = { ...seasonConfig, launchDate: '2026-03-07' };
@@ -42,7 +44,9 @@ test('rolling bank retires the previous Dive, shrinks at season end and preserve
 test('verified schedule has no repeat prompts or equivalent answer banks', () => {
   const { sources, facts, answerCorrections } = JSON.parse(readFileSync(new URL('../data/facts.json', import.meta.url), 'utf8'));
   const schedule = JSON.parse(readFileSync(new URL('../data/schedule.json', import.meta.url), 'utf8'));
-  const factMap = new Map([...facts, ...answerCorrections.map(correction => correction.fact)].map(f => [f.id, f]));
+  const staffDirectory = JSON.parse(readFileSync(new URL('../data/staff-directory.json', import.meta.url), 'utf8'));
+  const factMap = new Map([...facts, ...answerCorrections.map(correction => correction.fact), ...staffDirectory].map(f => [f.id, f]));
+  const auditedStaffByPrompt = new Map(questionsFrom(facts, staffDirectory).filter(q => q.verifiedStaff).map(q => [q.fingerprint, q.verifiedStaff]));
   const questions = schedule.dives.flatMap(d => d.questions);
   for (const source of Object.values(sources)) {
     const { protocol, hostname, pathname } = new URL(source.url);
@@ -75,12 +79,57 @@ test('verified schedule has no repeat prompts or equivalent answer banks', () =>
     assert.ok(q.answers.length >= 2, q.prompt);
     assert.ok(q.answers.some(answer => answer.tier === 5), q.prompt);
     assert.equal(new Set(q.answers.map(a => normalize(a.name))).size, q.answers.length);
+    const auditedStaff = auditedStaffByPrompt.get(q.fingerprint);
+    if (q.signature.startsWith('staff|')) {
+      assert.ok(auditedStaff, q.prompt);
+      assert.deepEqual(q.answers.map(a => a.fact).sort(), auditedStaff.map(person => person.id).sort(), q.prompt);
+    }
     for (const a of q.answers) {
       const f = factMap.get(a.fact);
       assert.equal(f?.name, a.name);
-      assert.ok(q.sources.includes(f.source));
-      assert.ok(Object.hasOwn(sources, f.source));
+      const source = a.source ?? f.source;
+      assert.ok(q.sources.includes(source));
+      assert.ok(Object.hasOwn(sources, source));
+      if (auditedStaff) assert.ok(f.listings.some(listing => listing.source === source), a.name);
     }
+    if (auditedStaff && q.day > 1) {
+      const atHighSchool = new Set(auditedStaff.filter(person => person.campuses.includes('High School')).map(person => person.id));
+      if (atHighSchool.size > 0 && atHighSchool.size < auditedStaff.length) {
+        for (const answer of q.answers) assert.equal(answer.tier <= 3, atHighSchool.has(answer.fact), q.prompt);
+      }
+    }
+  }
+});
+
+test('Don Seeker counts on every cross-school staff question', () => {
+  const schedule = JSON.parse(readFileSync(new URL('../data/schedule.json', import.meta.url), 'utf8'));
+  const questions = schedule.dives.flatMap(dive => dive.questions).filter(q => q.signature.includes('|staff-cross-campus|'));
+  assert.equal(questions.length, 4);
+  for (const question of questions) assert.equal(matchAnswer('Seeker', question.answers)?.name, 'Don Seeker', question.prompt);
+});
+
+test('regular Revere courses rank as more familiar than specialized alternatives', () => {
+  const { facts } = JSON.parse(readFileSync(new URL('../data/facts.json', import.meta.url), 'utf8'));
+  const familiarity = name => highSchoolFamiliarity(facts.find(fact => fact.kind === 'course' && fact.name === name));
+  assert.ok(familiarity('English 10') > familiarity('English Composition I (CCP)'));
+  assert.ok(familiarity('Comprehensive Geometry') > familiarity('Honors Geometry'));
+  assert.ok(familiarity('Biology') > familiarity('Environmental Science'));
+});
+
+test('saved staff answers keep credit after the directory is corrected', () => {
+  const storage = new Map();
+  globalThis.localStorage = { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) };
+  try {
+    const question = diveBank.flat().find(q => q.id === '7929612a4d3bd545');
+    const dive = { id: 'before-staff-review', questions: [question, ...diveBank[0].slice(0, 6)] };
+    const state = newDive(dive, 0);
+    state.phase = 'reveal';
+    state.results = [{ answer: 'John Jacobs', tier: 5 }];
+    assert.ok(!question.answers.some(answer => answer.name === 'John Jacobs'));
+    assert.ok(save(state));
+    assert.deepEqual(restore(dive).results, state.results);
+  } finally {
+    delete globalThis.localStorage;
   }
 });
 
