@@ -1,0 +1,5549 @@
+{
+  "season": 1,
+  "timeZone": "America/New_York",
+  "launchDate": null,
+  "dives": [
+    {
+      "number": 1,
+      "date": null,
+      "questions": [
+        {
+          "id": "54a74869dd0c8a56",
+          "day": 1,
+          "prompt": "In Revere’s 2026–27 catalog, name an English language arts course outside the AP, Honors, and College Credit Plus tracks.",
+          "category": "Academics",
+          "difficulty": "medium",
+          "signature": "course|course-standard|3cae777569d53f93ac54f0ed9d9d04fb0bc82c0c9279cde1d5cee78ffc84bbcb",
+          "fingerprint": "in reveres 2026 27 catalog name an english language arts course outside the ap honors and college credit plus tracks",
+          "verified": "2026-12-01",
+          "sources": [
+            "catalog"
+          ],
+          "answers": [
+            {
+              "name": "English 10",
+              "aliases": [],
+              "tier": 1,
+              "fact": "course:english-10"
+            },
+            {
+              "name": "English 9",
+              "aliases": [],
+              "tier": 2,
+              "fact": "course:english-9"
+            },
+            {
+              "name": "English 12",
+              "aliases": [],
+              "tier": 3,
+              "fact": "course:english-12"
+            },
+            {
+              "name": "English 11",
+              "aliases": [],
+              "tier": 3,
+              "fact": "course:english-11"
+            },
+            {
+              "name": "English 10 Plus",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:english-10-plus"
+            },
+            {
+              "name": "Comp English 10",
+              "aliases": [
+                "Comprehensive English 10"
+              ],
+              "tier": 4,
+              "fact": "course:comp-english-10"
+            },
+            {
+              "name": "Comp English 11",
+              "aliases": [
+                "Comprehensive English 11"
+              ],
+              "tier": 4,
+              "fact": "course:comp-english-11"
+            },
+            {
+              "name": "Comp English 12",
+              "aliases": [
+                "Comprehensive English 12"
+              ],
+              "tier": 4,
+              "fact": "course:comp-english-12"
+            },
+            {
+              "name": "English 9 Plus",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:english-9-plus"
+            },
+            {
+              "name": "Comp English 9",
+              "aliases": [
+                "Comprehensive English 9"
+              ],
+              "tier": 5,
+              "fact": "course:comp-english-9"
+            }
+          ]
+        },
+        {
+          "id": "ceb95ffb042a13cb",
+          "day": 1,
+          "prompt": "From Revere’s staff directory, name a seventh-grade teacher.",
+          "category": "District classrooms",
+          "difficulty": "medium",
+          "signature": "staff|staff-grade|09b2419f5a6c483131022645ae3fbc55ddb983646c2ba1c61b20f14f81972811",
+          "fingerprint": "from reveres staff directory name a seventh grade teacher",
+          "verified": "2026-12-01",
+          "sources": [
+            "directory"
+          ],
+          "answers": [
+            {
+              "name": "Alexis Medalis",
+              "aliases": [
+                "Medalis"
+              ],
+              "tier": 1,
+              "fact": "staff:alexis-medalis"
+            },
+            {
+              "name": "Dawn Cancelliere",
+              "aliases": [
+                "Cancelliere"
+              ],
+              "tier": 2,
+              "fact": "staff:dawn-cancelliere"
+            },
+            {
+              "name": "Elyssa Koutrodimos",
+              "aliases": [
+                "Koutrodimos"
+              ],
+              "tier": 3,
+              "fact": "staff:elyssa-koutrodimos"
+            },
+            {
+              "name": "Dave Howson",
+              "aliases": [
+                "Howson"
+              ],
+              "tier": 3,
+              "fact": "staff:dave-howson"
+            },
+            {
+              "name": "Jason Cottrell",
+              "aliases": [
+                "Cottrell"
+              ],
+              "tier": 4,
+              "fact": "staff:jason-cottrell"
+            },
+            {
+              "name": "Leah Parish",
+              "aliases": [
+                "Parish"
+              ],
+              "tier": 4,
+              "fact": "staff:leah-parish"
+            },
+            {
+              "name": "Ryan Fletcher",
+              "aliases": [
+                "Fletcher"
+              ],
+              "tier": 4,
+              "fact": "staff:ryan-fletcher"
+            },
+            {
+              "name": "Todd Casey",
+              "aliases": [
+                "Casey"
+              ],
+              "tier": 4,
+              "fact": "staff:todd-casey"
+            },
+            {
+              "name": "Kevin Verde",
+              "aliases": [
+                "Verde"
+              ],
+              "tier": 4,
+              "fact": "staff:kevin-verde"
+            },
+            {
+              "name": "Amy Hiller",
+              "aliases": [
+                "Hiller"
+              ],
+              "tier": 5,
+              "fact": "staff:amy-hiller"
+            }
+          ]
+        },
+        {
+          "id": "a60d9d76f07d3206",
+          "day": 1,
+          "prompt": "From Revere’s staff directory, name a teacher whose surname has the same letter twice in a row.",
+          "category": "Name challenge",
+          "difficulty": "hard",
+          "signature": "staff|staff-wordplay|c736ea8a5deadf9e2355beed77b4111c91c3900027452a827e63ec95ccd48efe",
+          "fingerprint": "from reveres staff directory name a teacher whose surname has the same letter twice in a row",
+          "verified": "2026-12-01",
+          "sources": [
+            "directory"
+          ],
+          "answers": [
+            {
+              "name": "David Parry",
+              "aliases": [
+                "Parry"
+              ],
+              "tier": 1,
+              "fact": "staff:david-parry"
+            },
+            {
+              "name": "Jill Alessandro",
+              "aliases": [
+                "Alessandro"
+              ],
+              "tier": 2,
+              "fact": "staff:jill-alessandro"
+            },
+            {
+              "name": "Callah Cooke",
+              "aliases": [
+                "Cooke"
+              ],
+              "tier": 2,
+              "fact": "staff:callah-cooke"
+            },
+            {
+              "name": "Amy Fagnilli",
+              "aliases": [
+                "Fagnilli"
+              ],
+              "tier": 3,
+              "fact": "staff:amy-fagnilli"
+            },
+            {
+              "name": "Olivia Pettigrew",
+              "aliases": [
+                "Pettigrew"
+              ],
+              "tier": 3,
+              "fact": "staff:olivia-pettigrew"
+            },
+            {
+              "name": "Dawn Cancelliere",
+              "aliases": [
+                "Cancelliere"
+              ],
+              "tier": 3,
+              "fact": "staff:dawn-cancelliere"
+            },
+            {
+              "name": "Jenna Repp",
+              "aliases": [
+                "Repp"
+              ],
+              "tier": 3,
+              "fact": "staff:jenna-repp"
+            },
+            {
+              "name": "Jeff Dallas",
+              "aliases": [
+                "Dallas"
+              ],
+              "tier": 4,
+              "fact": "staff:jeff-dallas"
+            },
+            {
+              "name": "Jennifer Seegert",
+              "aliases": [
+                "Seegert"
+              ],
+              "tier": 4,
+              "fact": "staff:jennifer-seegert"
+            },
+            {
+              "name": "Hannah Grissom",
+              "aliases": [
+                "Grissom"
+              ],
+              "tier": 4,
+              "fact": "staff:hannah-grissom"
+            },
+            {
+              "name": "Amy Hiller",
+              "aliases": [
+                "Hiller"
+              ],
+              "tier": 4,
+              "fact": "staff:amy-hiller"
+            },
+            {
+              "name": "Joe Williams",
+              "aliases": [
+                "Williams"
+              ],
+              "tier": 4,
+              "fact": "staff:joe-williams"
+            },
+            {
+              "name": "Nikki Bratt",
+              "aliases": [
+                "Bratt"
+              ],
+              "tier": 4,
+              "fact": "staff:nikki-bratt"
+            },
+            {
+              "name": "Jason Cottrell",
+              "aliases": [
+                "Cottrell"
+              ],
+              "tier": 4,
+              "fact": "staff:jason-cottrell"
+            },
+            {
+              "name": "Courtney Abbott",
+              "aliases": [
+                "Abbott"
+              ],
+              "tier": 4,
+              "fact": "staff:courtney-abbott"
+            },
+            {
+              "name": "Kevin Somerville",
+              "aliases": [
+                "Somerville"
+              ],
+              "tier": 4,
+              "fact": "staff:kevin-somerville"
+            },
+            {
+              "name": "Montana Fassnacht",
+              "aliases": [
+                "Fassnacht"
+              ],
+              "tier": 4,
+              "fact": "staff:montana-fassnacht"
+            },
+            {
+              "name": "Kelly Peel",
+              "aliases": [
+                "Peel"
+              ],
+              "tier": 4,
+              "fact": "staff:kelly-peel"
+            },
+            {
+              "name": "Molly Brittain",
+              "aliases": [
+                "Brittain"
+              ],
+              "tier": 4,
+              "fact": "staff:molly-brittain"
+            },
+            {
+              "name": "Kaelee Mccausland",
+              "aliases": [
+                "Mccausland"
+              ],
+              "tier": 4,
+              "fact": "staff:kaelee-mccausland"
+            },
+            {
+              "name": "Sandy Kennedy",
+              "aliases": [
+                "Kennedy"
+              ],
+              "tier": 4,
+              "fact": "staff:sandy-kennedy"
+            },
+            {
+              "name": "Ana Melillo",
+              "aliases": [
+                "Melillo"
+              ],
+              "tier": 4,
+              "fact": "staff:ana-melillo"
+            },
+            {
+              "name": "Jade Watts",
+              "aliases": [
+                "Watts"
+              ],
+              "tier": 4,
+              "fact": "staff:jade-watts"
+            },
+            {
+              "name": "Jessica Capps",
+              "aliases": [
+                "Capps"
+              ],
+              "tier": 4,
+              "fact": "staff:jessica-capps"
+            },
+            {
+              "name": "Angela Andreatta",
+              "aliases": [
+                "Andreatta"
+              ],
+              "tier": 4,
+              "fact": "staff:angela-andreatta"
+            },
+            {
+              "name": "Nicol Pozzuto",
+              "aliases": [
+                "Pozzuto"
+              ],
+              "tier": 4,
+              "fact": "staff:nicol-pozzuto"
+            },
+            {
+              "name": "Taylor Coppedge",
+              "aliases": [
+                "Coppedge"
+              ],
+              "tier": 5,
+              "fact": "staff:taylor-coppedge"
+            }
+          ]
+        },
+        {
+          "id": "28862a02ea73cfd4",
+          "day": 1,
+          "prompt": "From Revere High’s 2024–25 activities guide, name an activity with “club” in its name.",
+          "category": "Clubs & activities",
+          "difficulty": "easy",
+          "signature": "activity|clubs-words|522ac4a7c8fbf792e7583e40bbebea916f60c4496f04d2b77632fa4b5408f27b",
+          "fingerprint": "from revere highs 2024 25 activities guide name an activity with club in its name",
+          "verified": "2026-12-01",
+          "sources": [
+            "activities"
+          ],
+          "answers": [
+            {
+              "name": "Art Club",
+              "aliases": [],
+              "tier": 1,
+              "fact": "activity:art-club"
+            },
+            {
+              "name": "Chess Club",
+              "aliases": [],
+              "tier": 2,
+              "fact": "activity:chess-club"
+            },
+            {
+              "name": "Key Club",
+              "aliases": [],
+              "tier": 3,
+              "fact": "activity:key-club"
+            },
+            {
+              "name": "Recycling Club",
+              "aliases": [],
+              "tier": 3,
+              "fact": "activity:recycling-club"
+            },
+            {
+              "name": "Coding Club",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:coding-club"
+            },
+            {
+              "name": "Investing Club",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:investing-club"
+            },
+            {
+              "name": "Dungeons & Dragons Club",
+              "aliases": [
+                "D&D",
+                "DnD",
+                "Dungeons and Dragons"
+              ],
+              "tier": 4,
+              "fact": "activity:dungeons-dragons-club"
+            },
+            {
+              "name": "International Club",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:international-club"
+            },
+            {
+              "name": "Red Cross Club",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:red-cross-club"
+            },
+            {
+              "name": "Spanish Club",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:spanish-club"
+            },
+            {
+              "name": "Pickleball Club",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:pickleball-club"
+            },
+            {
+              "name": "R Leadership Club",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:r-leadership-club"
+            },
+            {
+              "name": "Restorative Justice Club",
+              "aliases": [],
+              "tier": 5,
+              "fact": "activity:restorative-justice-club"
+            }
+          ]
+        },
+        {
+          "id": "f4d1ad3b4930132c",
+          "day": 1,
+          "prompt": "In Revere’s 2026–27 catalog, name an AP course outside math, science, and technology.",
+          "category": "Advanced Placement",
+          "difficulty": "medium",
+          "signature": "course|course-level-subject|a9461857bd24b6af84d341dd1b816cc825b065c336d337da396dbf028d1de14b",
+          "fingerprint": "in reveres 2026 27 catalog name an ap course outside math science and technology",
+          "verified": "2026-12-01",
+          "sources": [
+            "catalog"
+          ],
+          "answers": [
+            {
+              "name": "AP United States History",
+              "aliases": [
+                "APUSH",
+                "AP US History"
+              ],
+              "tier": 1,
+              "fact": "course:ap-united-states-history"
+            },
+            {
+              "name": "AP Psychology",
+              "aliases": [],
+              "tier": 2,
+              "fact": "course:ap-psychology"
+            },
+            {
+              "name": "AP 3D Design",
+              "aliases": [],
+              "tier": 3,
+              "fact": "course:ap-3d-design"
+            },
+            {
+              "name": "AP Studio Art Drawing",
+              "aliases": [
+                "AP Drawing"
+              ],
+              "tier": 3,
+              "fact": "course:ap-studio-art-drawing"
+            },
+            {
+              "name": "AP Studio Art 2D Design",
+              "aliases": [
+                "AP 2D Art",
+                "AP 2D Design"
+              ],
+              "tier": 4,
+              "fact": "course:ap-studio-art-2d-design"
+            },
+            {
+              "name": "AP European History",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:ap-european-history"
+            },
+            {
+              "name": "AP Latin",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:ap-latin"
+            },
+            {
+              "name": "AP English Language and Composition",
+              "aliases": [
+                "AP Lang",
+                "AP English Language"
+              ],
+              "tier": 4,
+              "fact": "course:ap-english-language-and-composition"
+            },
+            {
+              "name": "AP Spanish",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:ap-spanish"
+            },
+            {
+              "name": "AP French",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:ap-french"
+            },
+            {
+              "name": "AP English Literature and Composition",
+              "aliases": [
+                "AP Lit",
+                "AP English Literature"
+              ],
+              "tier": 4,
+              "fact": "course:ap-english-literature-and-composition"
+            },
+            {
+              "name": "AP Macroeconomics",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:ap-macroeconomics"
+            },
+            {
+              "name": "AP Microeconomics",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:ap-microeconomics"
+            },
+            {
+              "name": "AP American Government",
+              "aliases": [
+                "AP Gov",
+                "AP US Government"
+              ],
+              "tier": 4,
+              "fact": "course:ap-american-government"
+            },
+            {
+              "name": "English 10: AP Seminar",
+              "aliases": [
+                "AP Seminar"
+              ],
+              "tier": 5,
+              "fact": "course:english-10-ap-seminar"
+            }
+          ]
+        },
+        {
+          "id": "a55f31a2574ebc9b",
+          "day": 1,
+          "prompt": "From Revere’s staff directory, name an art teacher anywhere in the district.",
+          "category": "Teachers",
+          "difficulty": "easy",
+          "signature": "staff|staff-subject|91d01e3550117cb8f9acbb527635badc9ab89884295d62754adfd2fd2adc0d33",
+          "fingerprint": "from reveres staff directory name an art teacher anywhere in the district",
+          "verified": "2026-12-01",
+          "sources": [
+            "directory"
+          ],
+          "answers": [
+            {
+              "name": "Robert Pierson",
+              "aliases": [
+                "Pierson"
+              ],
+              "tier": 1,
+              "fact": "staff:robert-pierson"
+            },
+            {
+              "name": "Sarah Zustin",
+              "aliases": [
+                "Zustin"
+              ],
+              "tier": 2,
+              "fact": "staff:sarah-zustin"
+            },
+            {
+              "name": "Jennifer Seegert",
+              "aliases": [
+                "Seegert"
+              ],
+              "tier": 3,
+              "fact": "staff:jennifer-seegert"
+            },
+            {
+              "name": "Callah Cooke",
+              "aliases": [
+                "Cooke"
+              ],
+              "tier": 4,
+              "fact": "staff:callah-cooke"
+            },
+            {
+              "name": "Jillian Newlan",
+              "aliases": [
+                "Newlan"
+              ],
+              "tier": 5,
+              "fact": "staff:jillian-newlan"
+            }
+          ]
+        },
+        {
+          "id": "4a61cad895764850",
+          "day": 1,
+          "prompt": "From Revere High’s 2024–25 activities guide, name a coach listed for a boys’ team.",
+          "category": "Coaches",
+          "difficulty": "medium",
+          "signature": "coach|coaches|92130ee6e2cde210504308a0bb9ef56ac0195f1f49afc2de84e4fd47cf90fbe3",
+          "fingerprint": "from revere highs 2024 25 activities guide name a listed for a boys team",
+          "verified": "2026-12-01",
+          "sources": [
+            "activities"
+          ],
+          "answers": [
+            {
+              "name": "Nick DePompei",
+              "aliases": [
+                "DePompei"
+              ],
+              "tier": 1,
+              "fact": "coach:nick-depompei"
+            },
+            {
+              "name": "Dean Rahas",
+              "aliases": [
+                "Rahas"
+              ],
+              "tier": 2,
+              "fact": "coach:dean-rahas"
+            },
+            {
+              "name": "Dave Heideman",
+              "aliases": [
+                "Heideman"
+              ],
+              "tier": 3,
+              "fact": "coach:dave-heideman"
+            },
+            {
+              "name": "Billy D’Amico",
+              "aliases": [
+                "D’Amico"
+              ],
+              "tier": 4,
+              "fact": "coach:billy-damico"
+            },
+            {
+              "name": "Mark Purdy",
+              "aliases": [
+                "Purdy"
+              ],
+              "tier": 4,
+              "fact": "coach:mark-purdy"
+            },
+            {
+              "name": "David Archer",
+              "aliases": [
+                "Archer"
+              ],
+              "tier": 5,
+              "fact": "coach:david-archer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "date": null,
+      "questions": [
+        {
+          "id": "0ebcd10881ef70d0",
+          "day": 2,
+          "prompt": "From Revere’s staff directory, name a staff member at Revere Middle School whose listed title does not include “teacher”.",
+          "category": "School staff",
+          "difficulty": "medium",
+          "signature": "staff|staff-campus|c154625ab9ffad4a19d1a6ba35c02d56771b9875d8761f774eb1a4df6fc4bd27",
+          "fingerprint": "from reveres staff directory name a staff member at revere middle school whose listed title does not include teacher",
+          "verified": "2026-12-01",
+          "sources": [
+            "directory"
+          ],
+          "answers": [
+            {
+              "name": "Rachel Winski",
+              "aliases": [
+                "Winski"
+              ],
+              "tier": 1,
+              "fact": "staff:rachel-winski"
+            },
+            {
+              "name": "Mike Murphey",
+              "aliases": [
+                "Murphey"
+              ],
+              "tier": 2,
+              "fact": "staff:mike-murphey"
+            },
+            {
+              "name": "Bryan Petsche",
+              "aliases": [
+                "Petsche"
+              ],
+              "tier": 2,
+              "fact": "staff:bryan-petsche"
+            },
+            {
+              "name": "Tom Johnsen",
+              "aliases": [
+                "Johnsen"
+              ],
+              "tier": 2,
+              "fact": "staff:tom-johnsen"
+            },
+            {
+              "name": "Nicole Aquino",
+              "aliases": [
+                "Aquino"
+              ],
+              "tier": 3,
+              "fact": "staff:nicole-aquino"
+            },
+            {
+              "name": "Sarah Salloum",
+              "aliases": [
+                "Salloum"
+              ],
+              "tier": 3,
+              "fact": "staff:sarah-salloum"
+            },
+            {
+              "name": "Elizabeth Hamilton",
+              "aliases": [
+                "Hamilton"
+              ],
+              "tier": 3,
+              "fact": "staff:elizabeth-hamilton"
+            },
+            {
+              "name": "Bethany Pratt",
+              "aliases": [
+                "Pratt"
+              ],
+              "tier": 3,
+              "fact": "staff:bethany-pratt"
+            },
+            {
+              "name": "Kayle Toth",
+              "aliases": [
+                "Toth"
+              ],
+              "tier": 3,
+              "fact": "staff:kayle-toth"
+            },
+            {
+              "name": "Lori Head",
+              "aliases": [
+                "Head"
+              ],
+              "tier": 3,
+              "fact": "staff:lori-head"
+            },
+            {
+              "name": "Allison Mcintyre",
+              "aliases": [
+                "Mcintyre"
+              ],
+              "tier": 4,
+              "fact": "staff:allison-mcintyre"
+            },
+            {
+              "name": "Colleen Fry",
+              "aliases": [
+                "Fry"
+              ],
+              "tier": 4,
+              "fact": "staff:colleen-fry"
+            },
+            {
+              "name": "Megan Kistner",
+              "aliases": [
+                "Kistner"
+              ],
+              "tier": 4,
+              "fact": "staff:megan-kistner"
+            },
+            {
+              "name": "Scott Coon",
+              "aliases": [
+                "Coon"
+              ],
+              "tier": 4,
+              "fact": "staff:scott-coon"
+            },
+            {
+              "name": "Karrie Kulhawick",
+              "aliases": [
+                "Kulhawick"
+              ],
+              "tier": 4,
+              "fact": "staff:karrie-kulhawick"
+            },
+            {
+              "name": "Sherry Gorcz",
+              "aliases": [
+                "Gorcz"
+              ],
+              "tier": 4,
+              "fact": "staff:sherry-gorcz"
+            },
+            {
+              "name": "Kristin Dom Dera",
+              "aliases": [
+                "Dera"
+              ],
+              "tier": 4,
+              "fact": "staff:kristin-dom-dera"
+            },
+            {
+              "name": "John Harmon",
+              "aliases": [
+                "Harmon"
+              ],
+              "tier": 4,
+              "fact": "staff:john-harmon"
+            },
+            {
+              "name": "John Jacobs",
+              "aliases": [
+                "Jacobs"
+              ],
+              "tier": 4,
+              "fact": "staff:john-jacobs"
+            },
+            {
+              "name": "Joseph Kelleher",
+              "aliases": [
+                "Kelleher"
+              ],
+              "tier": 4,
+              "fact": "staff:joseph-kelleher"
+            },
+            {
+              "name": "Molly Blackford",
+              "aliases": [
+                "Blackford"
+              ],
+              "tier": 4,
+              "fact": "staff:molly-blackford"
+            },
+            {
+              "name": "Bonnie Simonelli",
+              "aliases": [
+                "Simonelli"
+              ],
+              "tier": 4,
+              "fact": "staff:bonnie-simonelli"
+            },
+            {
+              "name": "Christopher Seeley",
+              "aliases": [
+                "Seeley"
+              ],
+              "tier": 4,
+              "fact": "staff:christopher-seeley"
+            },
+            {
+              "name": "Candi Venus",
+              "aliases": [
+                "Venus"
+              ],
+              "tier": 4,
+              "fact": "staff:candi-venus"
+            },
+            {
+              "name": "Jerrime Weathers",
+              "aliases": [
+                "Weathers"
+              ],
+              "tier": 4,
+              "fact": "staff:jerrime-weathers"
+            },
+            {
+              "name": "Christine Roth",
+              "aliases": [
+                "Roth"
+              ],
+              "tier": 4,
+              "fact": "staff:christine-roth"
+            },
+            {
+              "name": "Julie Kowell",
+              "aliases": [
+                "Kowell"
+              ],
+              "tier": 4,
+              "fact": "staff:julie-kowell"
+            },
+            {
+              "name": "Amy Baker",
+              "aliases": [
+                "Baker"
+              ],
+              "tier": 4,
+              "fact": "staff:amy-baker"
+            },
+            {
+              "name": "Carrie Worner",
+              "aliases": [
+                "Worner"
+              ],
+              "tier": 4,
+              "fact": "staff:carrie-worner"
+            },
+            {
+              "name": "Stacie Mamula",
+              "aliases": [
+                "Mamula"
+              ],
+              "tier": 4,
+              "fact": "staff:stacie-mamula"
+            },
+            {
+              "name": "Natalya Semenets",
+              "aliases": [
+                "Semenets"
+              ],
+              "tier": 4,
+              "fact": "staff:natalya-semenets"
+            },
+            {
+              "name": "Lesley Militzer",
+              "aliases": [
+                "Militzer"
+              ],
+              "tier": 4,
+              "fact": "staff:lesley-militzer"
+            },
+            {
+              "name": "Robert Richardson",
+              "aliases": [
+                "Richardson"
+              ],
+              "tier": 4,
+              "fact": "staff:robert-richardson"
+            },
+            {
+              "name": "Justin Miller",
+              "aliases": [
+                "Miller"
+              ],
+              "tier": 4,
+              "fact": "staff:justin-miller"
+            },
+            {
+              "name": "Scott Dressler",
+              "aliases": [
+                "Dressler"
+              ],
+              "tier": 4,
+              "fact": "staff:scott-dressler"
+            },
+            {
+              "name": "Corey Austin",
+              "aliases": [
+                "Austin"
+              ],
+              "tier": 4,
+              "fact": "staff:corey-austin"
+            },
+            {
+              "name": "Aaron Gnap",
+              "aliases": [
+                "Gnap"
+              ],
+              "tier": 4,
+              "fact": "staff:aaron-gnap"
+            },
+            {
+              "name": "Tammi Turnbaugh",
+              "aliases": [
+                "Turnbaugh"
+              ],
+              "tier": 5,
+              "fact": "staff:tammi-turnbaugh"
+            }
+          ]
+        },
+        {
+          "id": "cd94fd7cfe8f201b",
+          "day": 2,
+          "prompt": "In Revere’s 2026–27 catalog, name a course whose title ends with the Roman numeral I.",
+          "category": "Course catalog",
+          "difficulty": "hard",
+          "signature": "course|course-cross-catalog|769c473ad6269e675d1eadd4f6d4e44822d54f4d3eeb47d87bc0fec0c79710d2",
+          "fingerprint": "in reveres 2026 27 catalog name a course whose title ends with the roman numeral i",
+          "verified": "2026-12-01",
+          "sources": [
+            "catalog"
+          ],
+          "answers": [
+            {
+              "name": "Spanish I",
+              "aliases": [],
+              "tier": 1,
+              "fact": "course:spanish-i"
+            },
+            {
+              "name": "Comprehensive Algebra I",
+              "aliases": [],
+              "tier": 2,
+              "fact": "course:comprehensive-algebra-i"
+            },
+            {
+              "name": "AP Physics I",
+              "aliases": [],
+              "tier": 3,
+              "fact": "course:ap-physics-i"
+            },
+            {
+              "name": "Latin I",
+              "aliases": [],
+              "tier": 3,
+              "fact": "course:latin-i"
+            },
+            {
+              "name": "French I",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:french-i"
+            },
+            {
+              "name": "Physical Education I: Fundamentals of Fitness & Wellness",
+              "aliases": [
+                "PE I",
+                "PE 1",
+                "Gym I"
+              ],
+              "tier": 4,
+              "fact": "course:physical-education-i-fundamentals-of-fitness-wellness"
+            },
+            {
+              "name": "Media Productions I",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:media-productions-i"
+            },
+            {
+              "name": "Music Theory I",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:music-theory-i"
+            },
+            {
+              "name": "Intermediate Spanish I (CCP)",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:intermediate-spanish-i-ccp"
+            },
+            {
+              "name": "English Composition I (CCP)",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:english-composition-i-ccp"
+            },
+            {
+              "name": "Intermediate French I (CCP)",
+              "aliases": [],
+              "tier": 5,
+              "fact": "course:intermediate-french-i-ccp"
+            }
+          ]
+        },
+        {
+          "id": "f4a016fcdffbfb4b",
+          "day": 2,
+          "prompt": "In Revere’s 2026–27 catalog, name an AP course.",
+          "category": "Advanced Placement",
+          "difficulty": "easy",
+          "signature": "course|course-level|542594c9773cf2d39bd0183b08c6e2dbbe65fa50ec20d6dc5224e01943c2f9aa",
+          "fingerprint": "in reveres 2026 27 catalog name an ap course",
+          "verified": "2026-12-01",
+          "sources": [
+            "catalog"
+          ],
+          "answers": [
+            {
+              "name": "AP United States History",
+              "aliases": [
+                "APUSH",
+                "AP US History"
+              ],
+              "tier": 1,
+              "fact": "course:ap-united-states-history"
+            },
+            {
+              "name": "AP Chemistry",
+              "aliases": [
+                "AP Chemistry Lab"
+              ],
+              "tier": 2,
+              "fact": "course:ap-chemistry"
+            },
+            {
+              "name": "AP Psychology",
+              "aliases": [],
+              "tier": 2,
+              "fact": "course:ap-psychology"
+            },
+            {
+              "name": "AP Calculus",
+              "aliases": [
+                "AP Calculus Lab"
+              ],
+              "tier": 3,
+              "fact": "course:ap-calculus"
+            },
+            {
+              "name": "AP English Language and Composition",
+              "aliases": [
+                "AP Lang",
+                "AP English Language"
+              ],
+              "tier": 3,
+              "fact": "course:ap-english-language-and-composition"
+            },
+            {
+              "name": "AP Studio Art Drawing",
+              "aliases": [
+                "AP Drawing"
+              ],
+              "tier": 3,
+              "fact": "course:ap-studio-art-drawing"
+            },
+            {
+              "name": "AP Physics I",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:ap-physics-i"
+            },
+            {
+              "name": "AP European History",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:ap-european-history"
+            },
+            {
+              "name": "AP Statistics",
+              "aliases": [
+                "AP Stats"
+              ],
+              "tier": 4,
+              "fact": "course:ap-statistics"
+            },
+            {
+              "name": "AP Environmental Science",
+              "aliases": [
+                "APES",
+                "AP Environmental"
+              ],
+              "tier": 4,
+              "fact": "course:ap-environmental-science"
+            },
+            {
+              "name": "AP English Literature and Composition",
+              "aliases": [
+                "AP Lit",
+                "AP English Literature"
+              ],
+              "tier": 4,
+              "fact": "course:ap-english-literature-and-composition"
+            },
+            {
+              "name": "AP 3D Design",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:ap-3d-design"
+            },
+            {
+              "name": "AP Spanish",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:ap-spanish"
+            },
+            {
+              "name": "AP Macroeconomics",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:ap-macroeconomics"
+            },
+            {
+              "name": "AP French",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:ap-french"
+            },
+            {
+              "name": "AP Latin",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:ap-latin"
+            },
+            {
+              "name": "AP Studio Art 2D Design",
+              "aliases": [
+                "AP 2D Art",
+                "AP 2D Design"
+              ],
+              "tier": 4,
+              "fact": "course:ap-studio-art-2d-design"
+            },
+            {
+              "name": "AP Biology",
+              "aliases": [
+                "AP Biology Lab"
+              ],
+              "tier": 4,
+              "fact": "course:ap-biology"
+            },
+            {
+              "name": "AP Physics II",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:ap-physics-ii"
+            },
+            {
+              "name": "AP American Government",
+              "aliases": [
+                "AP Gov",
+                "AP US Government"
+              ],
+              "tier": 4,
+              "fact": "course:ap-american-government"
+            },
+            {
+              "name": "AP Microeconomics",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:ap-microeconomics"
+            },
+            {
+              "name": "English 10: AP Seminar",
+              "aliases": [
+                "AP Seminar"
+              ],
+              "tier": 5,
+              "fact": "course:english-10-ap-seminar"
+            }
+          ]
+        },
+        {
+          "id": "2b59aa34a5355b48",
+          "day": 2,
+          "prompt": "Name a club meeting, concert, or community activity on Revere’s December 2026 school calendars.",
+          "category": "School events",
+          "difficulty": "easy",
+          "signature": "event|district-events|97996a191e177eeb82c56005f01a4b894806ec1717bd6237ad65831723e3d2c1",
+          "fingerprint": "name a club meeting concert or community activity on reveres december 2026 school calendars",
+          "verified": "2026-12-01",
+          "sources": [
+            "events"
+          ],
+          "answers": [
+            {
+              "name": "HS Band Concert",
+              "aliases": [
+                "High School Band Concert"
+              ],
+              "tier": 1,
+              "fact": "event:hs-band-concert"
+            },
+            {
+              "name": "Orchestra Concert",
+              "aliases": [],
+              "tier": 2,
+              "fact": "event:orchestra-concert"
+            },
+            {
+              "name": "RMS Holiday Choir Concert",
+              "aliases": [
+                "Middle School Choir Concert",
+                "Choir Concert"
+              ],
+              "tier": 3,
+              "fact": "event:rms-holiday-choir-concert"
+            },
+            {
+              "name": "RMS Band Holiday Concert",
+              "aliases": [
+                "Middle School Band Concert"
+              ],
+              "tier": 3,
+              "fact": "event:rms-band-holiday-concert"
+            },
+            {
+              "name": "Popcorn Friday",
+              "aliases": [],
+              "tier": 4,
+              "fact": "event:popcorn-friday"
+            },
+            {
+              "name": "Pancakes with Principals",
+              "aliases": [
+                "Pancakes w/ Principals"
+              ],
+              "tier": 4,
+              "fact": "event:pancakes-with-principals"
+            },
+            {
+              "name": "Dewey’s Pizza Fundraiser",
+              "aliases": [
+                "Deweys Fundraiser",
+                "Deweys Pizza"
+              ],
+              "tier": 4,
+              "fact": "event:deweys-pizza-fundraiser"
+            },
+            {
+              "name": "Variety Show Auditions",
+              "aliases": [
+                "Variety Show"
+              ],
+              "tier": 4,
+              "fact": "event:variety-show-auditions"
+            },
+            {
+              "name": "PTA Meeting",
+              "aliases": [],
+              "tier": 4,
+              "fact": "event:pta-meeting"
+            },
+            {
+              "name": "Science Club",
+              "aliases": [],
+              "tier": 4,
+              "fact": "event:science-club"
+            },
+            {
+              "name": "Gaming Club",
+              "aliases": [],
+              "tier": 4,
+              "fact": "event:gaming-club"
+            },
+            {
+              "name": "PTA Executive Board Meeting",
+              "aliases": [
+                "PTA Exec Board Mtg"
+              ],
+              "tier": 5,
+              "fact": "event:pta-executive-board-meeting"
+            }
+          ]
+        },
+        {
+          "id": "9695c765d5b9b81f",
+          "day": 2,
+          "prompt": "Name a sport in Revere High’s 2024–25 guide played on a court, field, or diamond.",
+          "category": "Athletics",
+          "difficulty": "medium",
+          "signature": "sport|athletics-play|510fde3f655114182e87810d710a4190825d90c59ccaae794fbfe62dbf8bb680",
+          "fingerprint": "name a sport in revere highs 2024 25 guide played on a court field or diamond",
+          "verified": "2026-12-01",
+          "sources": [
+            "activities",
+            "fall"
+          ],
+          "answers": [
+            {
+              "name": "Soccer",
+              "aliases": [],
+              "tier": 1,
+              "fact": "sport:soccer"
+            },
+            {
+              "name": "Basketball",
+              "aliases": [
+                "bsk",
+                "Hoops"
+              ],
+              "tier": 2,
+              "fact": "sport:basketball"
+            },
+            {
+              "name": "Football",
+              "aliases": [
+                "American Football"
+              ],
+              "tier": 3,
+              "fact": "sport:football"
+            },
+            {
+              "name": "Baseball",
+              "aliases": [],
+              "tier": 4,
+              "fact": "sport:baseball"
+            },
+            {
+              "name": "Volleyball",
+              "aliases": [
+                "Volley"
+              ],
+              "tier": 4,
+              "fact": "sport:volleyball"
+            },
+            {
+              "name": "Lacrosse",
+              "aliases": [
+                "Lax"
+              ],
+              "tier": 4,
+              "fact": "sport:lacrosse"
+            },
+            {
+              "name": "Softball",
+              "aliases": [],
+              "tier": 4,
+              "fact": "sport:softball"
+            },
+            {
+              "name": "Tennis",
+              "aliases": [],
+              "tier": 5,
+              "fact": "sport:tennis"
+            }
+          ]
+        },
+        {
+          "id": "9d6de7ed09c0b810",
+          "day": 2,
+          "prompt": "From Revere’s staff directory, name a teacher with exactly 4 vowels in their surname, counting A, E, I, O, and U.",
+          "category": "Name challenge",
+          "difficulty": "hard",
+          "signature": "staff|staff-vowels|633dc99993dba95720ead95bafdac8a4c1ef2e0e81482ffc2e331d54e6a9c47f",
+          "fingerprint": "from reveres staff directory name a teacher with exactly 4 vowels in their surname counting a e i o and u",
+          "verified": "2026-12-01",
+          "sources": [
+            "directory"
+          ],
+          "answers": [
+            {
+              "name": "David Heideman",
+              "aliases": [
+                "Heideman"
+              ],
+              "tier": 1,
+              "fact": "staff:david-heideman"
+            },
+            {
+              "name": "John Rorabaugh",
+              "aliases": [
+                "Rorabaugh"
+              ],
+              "tier": 2,
+              "fact": "staff:john-rorabaugh"
+            },
+            {
+              "name": "Kathleen Laviano",
+              "aliases": [
+                "Laviano"
+              ],
+              "tier": 3,
+              "fact": "staff:kathleen-laviano"
+            },
+            {
+              "name": "Kevin Somerville",
+              "aliases": [
+                "Somerville"
+              ],
+              "tier": 3,
+              "fact": "staff:kevin-somerville"
+            },
+            {
+              "name": "Jill Alessandro",
+              "aliases": [
+                "Alessandro"
+              ],
+              "tier": 4,
+              "fact": "staff:jill-alessandro"
+            },
+            {
+              "name": "Tyler Pacifico",
+              "aliases": [
+                "Pacifico"
+              ],
+              "tier": 4,
+              "fact": "staff:tyler-pacifico"
+            },
+            {
+              "name": "Rachel Vanderground",
+              "aliases": [
+                "Vanderground"
+              ],
+              "tier": 4,
+              "fact": "staff:rachel-vanderground"
+            },
+            {
+              "name": "Patrick Dicaprio",
+              "aliases": [
+                "Dicaprio"
+              ],
+              "tier": 4,
+              "fact": "staff:patrick-dicaprio"
+            },
+            {
+              "name": "Melissa Catanese",
+              "aliases": [
+                "Catanese"
+              ],
+              "tier": 4,
+              "fact": "staff:melissa-catanese"
+            },
+            {
+              "name": "Angela Andreatta",
+              "aliases": [
+                "Andreatta"
+              ],
+              "tier": 4,
+              "fact": "staff:angela-andreatta"
+            },
+            {
+              "name": "Rebecca Delauder",
+              "aliases": [
+                "Delauder"
+              ],
+              "tier": 4,
+              "fact": "staff:rebecca-delauder"
+            },
+            {
+              "name": "Rachel Alaimo",
+              "aliases": [
+                "Alaimo"
+              ],
+              "tier": 4,
+              "fact": "staff:rachel-alaimo"
+            },
+            {
+              "name": "Rebecca Dilauro",
+              "aliases": [
+                "Dilauro"
+              ],
+              "tier": 5,
+              "fact": "staff:rebecca-dilauro"
+            }
+          ]
+        },
+        {
+          "id": "2d4961ce21bf4f21",
+          "day": 2,
+          "prompt": "In Revere’s 2026–27 catalog, name a world language course freshmen can take according to its grade listing.",
+          "category": "Academics",
+          "difficulty": "medium",
+          "signature": "course|course-access|e96dc3e2be665335c3b8ad703bdd22a99a974939cd2ec37096f6fc0e56f4645c",
+          "fingerprint": "in reveres 2026 27 catalog name a world language course freshmen can take according to its grade listing",
+          "verified": "2026-12-01",
+          "sources": [
+            "catalog"
+          ],
+          "answers": [
+            {
+              "name": "Spanish I",
+              "aliases": [],
+              "tier": 1,
+              "fact": "course:spanish-i"
+            },
+            {
+              "name": "AP Latin",
+              "aliases": [],
+              "tier": 2,
+              "fact": "course:ap-latin"
+            },
+            {
+              "name": "Honors Latin III",
+              "aliases": [],
+              "tier": 3,
+              "fact": "course:honors-latin-iii"
+            },
+            {
+              "name": "Honors Spanish II",
+              "aliases": [],
+              "tier": 3,
+              "fact": "course:honors-spanish-ii"
+            },
+            {
+              "name": "French I",
+              "aliases": [],
+              "tier": 3,
+              "fact": "course:french-i"
+            },
+            {
+              "name": "Honors French II",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:honors-french-ii"
+            },
+            {
+              "name": "Spanish II",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:spanish-ii"
+            },
+            {
+              "name": "Honors Latin IV",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:honors-latin-iv"
+            },
+            {
+              "name": "Latin II",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:latin-ii"
+            },
+            {
+              "name": "French II",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:french-ii"
+            },
+            {
+              "name": "Honors French III",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:honors-french-iii"
+            },
+            {
+              "name": "Honors Spanish IV",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:honors-spanish-iv"
+            },
+            {
+              "name": "Honors Latin II",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:honors-latin-ii"
+            },
+            {
+              "name": "Latin I",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:latin-i"
+            },
+            {
+              "name": "AP Spanish",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:ap-spanish"
+            },
+            {
+              "name": "AP French",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:ap-french"
+            },
+            {
+              "name": "Honors French IV",
+              "aliases": [],
+              "tier": 5,
+              "fact": "course:honors-french-iv"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "date": null,
+      "questions": [
+        {
+          "id": "a332df9a69ebb1fd",
+          "day": 3,
+          "prompt": "Name a road with one of Revere’s four school street addresses.",
+          "category": "District life",
+          "difficulty": "medium",
+          "signature": "road|district-geography|c518d200972e786dc433e89ecdc88a253f803ec86ad9371fb5e15ab3cc30f0a9",
+          "fingerprint": "name a road with one of reveres four school street addresses",
+          "verified": "2026-12-01",
+          "sources": [
+            "building"
+          ],
+          "answers": [
+            {
+              "name": "Everett Road",
+              "aliases": [],
+              "tier": 1,
+              "fact": "road:everett-road"
+            },
+            {
+              "name": "Revere Road",
+              "aliases": [],
+              "tier": 2,
+              "fact": "road:revere-road"
+            },
+            {
+              "name": "Spring Valley Road",
+              "aliases": [],
+              "tier": 3,
+              "fact": "road:spring-valley-road"
+            },
+            {
+              "name": "Cleveland-Massillon Road",
+              "aliases": [],
+              "tier": 5,
+              "fact": "road:cleveland-massillon-road"
+            }
+          ]
+        },
+        {
+          "id": "794930a4fd8c7ca7",
+          "day": 3,
+          "prompt": "From Revere’s staff directory, name a teacher anywhere in the district with exactly 10 letters in their surname.",
+          "category": "Name challenge",
+          "difficulty": "hard",
+          "signature": "staff|staff-district-surname-length|1b430d94c5fc682f6bc9241233bc3cf4a2f45ee2c62f1e35eebfd68f3d47efa4",
+          "fingerprint": "from reveres staff directory name a teacher anywhere in the district with exactly 10 letters in their surname",
+          "verified": "2026-12-01",
+          "sources": [
+            "directory"
+          ],
+          "answers": [
+            {
+              "name": "Diane Gerspacher",
+              "aliases": [
+                "Gerspacher"
+              ],
+              "tier": 1,
+              "fact": "staff:diane-gerspacher"
+            },
+            {
+              "name": "Jill Alessandro",
+              "aliases": [
+                "Alessandro"
+              ],
+              "tier": 2,
+              "fact": "staff:jill-alessandro"
+            },
+            {
+              "name": "Kevin Somerville",
+              "aliases": [
+                "Somerville"
+              ],
+              "tier": 3,
+              "fact": "staff:kevin-somerville"
+            },
+            {
+              "name": "Eliece Daubenmire",
+              "aliases": [
+                "Daubenmire"
+              ],
+              "tier": 4,
+              "fact": "staff:eliece-daubenmire"
+            },
+            {
+              "name": "Debbie Schwertner",
+              "aliases": [
+                "Schwertner"
+              ],
+              "tier": 4,
+              "fact": "staff:debbie-schwertner"
+            },
+            {
+              "name": "Kaelee Mccausland",
+              "aliases": [
+                "Mccausland"
+              ],
+              "tier": 5,
+              "fact": "staff:kaelee-mccausland"
+            }
+          ]
+        },
+        {
+          "id": "9d756b7cb3be7098",
+          "day": 3,
+          "prompt": "From Revere’s staff directory, name a staff member at Revere High School whose listed title does not include “teacher”.",
+          "category": "School staff",
+          "difficulty": "medium",
+          "signature": "staff|staff-campus|9d8020e2e61b1df519cf3fd0503de49d1bb5c8d6237b771828a3ecd00c2ff28e",
+          "fingerprint": "from reveres staff directory name a staff member at revere high school whose listed title does not include teacher",
+          "verified": "2026-12-01",
+          "sources": [
+            "directory"
+          ],
+          "answers": [
+            {
+              "name": "Cody Lemke",
+              "aliases": [
+                "Lemke"
+              ],
+              "tier": 1,
+              "fact": "staff:cody-lemke"
+            },
+            {
+              "name": "Doug Faris",
+              "aliases": [
+                "Faris"
+              ],
+              "tier": 2,
+              "fact": "staff:doug-faris"
+            },
+            {
+              "name": "Tiffany Tuma",
+              "aliases": [
+                "Tuma"
+              ],
+              "tier": 2,
+              "fact": "staff:tiffany-tuma"
+            },
+            {
+              "name": "Nicholas Depompei",
+              "aliases": [
+                "Depompei"
+              ],
+              "tier": 2,
+              "fact": "staff:nicholas-depompei"
+            },
+            {
+              "name": "Elizabeth Long",
+              "aliases": [
+                "Long"
+              ],
+              "tier": 2,
+              "fact": "staff:elizabeth-long"
+            },
+            {
+              "name": "Ben Kobus",
+              "aliases": [
+                "Kobus"
+              ],
+              "tier": 3,
+              "fact": "staff:ben-kobus"
+            },
+            {
+              "name": "Emily Rion",
+              "aliases": [
+                "Rion"
+              ],
+              "tier": 3,
+              "fact": "staff:emily-rion"
+            },
+            {
+              "name": "Terri Reinhold",
+              "aliases": [
+                "Reinhold"
+              ],
+              "tier": 3,
+              "fact": "staff:terri-reinhold"
+            },
+            {
+              "name": "Jacob Welch",
+              "aliases": [
+                "Welch"
+              ],
+              "tier": 3,
+              "fact": "staff:jacob-welch"
+            },
+            {
+              "name": "Jordan Martin",
+              "aliases": [
+                "Martin"
+              ],
+              "tier": 3,
+              "fact": "staff:jordan-martin"
+            },
+            {
+              "name": "Scott Coon",
+              "aliases": [
+                "Coon"
+              ],
+              "tier": 3,
+              "fact": "staff:scott-coon"
+            },
+            {
+              "name": "Kimberly Borcoman",
+              "aliases": [
+                "Borcoman"
+              ],
+              "tier": 3,
+              "fact": "staff:kimberly-borcoman"
+            },
+            {
+              "name": "Amy Ellis",
+              "aliases": [
+                "Ellis"
+              ],
+              "tier": 3,
+              "fact": "staff:amy-ellis"
+            },
+            {
+              "name": "Hanna Bury",
+              "aliases": [
+                "Bury"
+              ],
+              "tier": 4,
+              "fact": "staff:hanna-bury"
+            },
+            {
+              "name": "Kate Breiding",
+              "aliases": [
+                "Breiding"
+              ],
+              "tier": 4,
+              "fact": "staff:kate-breiding"
+            },
+            {
+              "name": "Regina Schilkowski",
+              "aliases": [
+                "Schilkowski"
+              ],
+              "tier": 4,
+              "fact": "staff:regina-schilkowski"
+            },
+            {
+              "name": "Carol Kraynak",
+              "aliases": [
+                "Kraynak"
+              ],
+              "tier": 4,
+              "fact": "staff:carol-kraynak"
+            },
+            {
+              "name": "Melody Mcdonald",
+              "aliases": [
+                "Mcdonald"
+              ],
+              "tier": 4,
+              "fact": "staff:melody-mcdonald"
+            },
+            {
+              "name": "Deb D'orio",
+              "aliases": [
+                "D'orio"
+              ],
+              "tier": 4,
+              "fact": "staff:deb-d-orio"
+            },
+            {
+              "name": "Cynthia Beshara",
+              "aliases": [
+                "Beshara"
+              ],
+              "tier": 4,
+              "fact": "staff:cynthia-beshara"
+            },
+            {
+              "name": "Josh Merrell",
+              "aliases": [
+                "Merrell"
+              ],
+              "tier": 4,
+              "fact": "staff:josh-merrell"
+            },
+            {
+              "name": "Ricardo Alaimo",
+              "aliases": [
+                "Alaimo"
+              ],
+              "tier": 4,
+              "fact": "staff:ricardo-alaimo"
+            },
+            {
+              "name": "Carrie Worner",
+              "aliases": [
+                "Worner"
+              ],
+              "tier": 4,
+              "fact": "staff:carrie-worner"
+            },
+            {
+              "name": "Logan Kinley",
+              "aliases": [
+                "Kinley"
+              ],
+              "tier": 4,
+              "fact": "staff:logan-kinley"
+            },
+            {
+              "name": "Jennifer Mccann",
+              "aliases": [
+                "Mccann"
+              ],
+              "tier": 4,
+              "fact": "staff:jennifer-mccann"
+            },
+            {
+              "name": "Stacie Mamula",
+              "aliases": [
+                "Mamula"
+              ],
+              "tier": 4,
+              "fact": "staff:stacie-mamula"
+            },
+            {
+              "name": "Tracey Tustin",
+              "aliases": [
+                "Tustin"
+              ],
+              "tier": 4,
+              "fact": "staff:tracey-tustin"
+            },
+            {
+              "name": "Beth Damico",
+              "aliases": [
+                "Damico"
+              ],
+              "tier": 4,
+              "fact": "staff:beth-damico"
+            },
+            {
+              "name": "Vera Pethtel",
+              "aliases": [
+                "Pethtel"
+              ],
+              "tier": 4,
+              "fact": "staff:vera-pethtel"
+            },
+            {
+              "name": "Hannah Abbott",
+              "aliases": [
+                "Abbott"
+              ],
+              "tier": 4,
+              "fact": "staff:hannah-abbott"
+            },
+            {
+              "name": "Christa Kukoleck",
+              "aliases": [
+                "Kukoleck"
+              ],
+              "tier": 4,
+              "fact": "staff:christa-kukoleck"
+            },
+            {
+              "name": "Deanna Upp",
+              "aliases": [
+                "Upp"
+              ],
+              "tier": 4,
+              "fact": "staff:deanna-upp"
+            },
+            {
+              "name": "Jacob Dressler",
+              "aliases": [
+                "Dressler"
+              ],
+              "tier": 4,
+              "fact": "staff:jacob-dressler"
+            },
+            {
+              "name": "Jerrime Weathers",
+              "aliases": [
+                "Weathers"
+              ],
+              "tier": 4,
+              "fact": "staff:jerrime-weathers"
+            },
+            {
+              "name": "Debra Zendlo",
+              "aliases": [
+                "Zendlo"
+              ],
+              "tier": 4,
+              "fact": "staff:debra-zendlo"
+            },
+            {
+              "name": "Bonnie Simonelli",
+              "aliases": [
+                "Simonelli"
+              ],
+              "tier": 4,
+              "fact": "staff:bonnie-simonelli"
+            },
+            {
+              "name": "Sherry Gorcz",
+              "aliases": [
+                "Gorcz"
+              ],
+              "tier": 4,
+              "fact": "staff:sherry-gorcz"
+            },
+            {
+              "name": "Ashley Odonnell",
+              "aliases": [
+                "Odonnell"
+              ],
+              "tier": 4,
+              "fact": "staff:ashley-odonnell"
+            },
+            {
+              "name": "Dawn Eggleston",
+              "aliases": [
+                "Eggleston"
+              ],
+              "tier": 4,
+              "fact": "staff:dawn-eggleston"
+            },
+            {
+              "name": "William Damico",
+              "aliases": [
+                "Damico"
+              ],
+              "tier": 4,
+              "fact": "staff:william-damico"
+            },
+            {
+              "name": "Scott Egnatuk",
+              "aliases": [
+                "Egnatuk"
+              ],
+              "tier": 4,
+              "fact": "staff:scott-egnatuk"
+            },
+            {
+              "name": "Phil Tacke",
+              "aliases": [
+                "Tacke"
+              ],
+              "tier": 4,
+              "fact": "staff:phil-tacke"
+            },
+            {
+              "name": "Scott Dressler",
+              "aliases": [
+                "Dressler"
+              ],
+              "tier": 4,
+              "fact": "staff:scott-dressler"
+            },
+            {
+              "name": "Nicole Tessmer",
+              "aliases": [
+                "Tessmer"
+              ],
+              "tier": 4,
+              "fact": "staff:nicole-tessmer"
+            },
+            {
+              "name": "Kaitlyn Fisher",
+              "aliases": [
+                "Fisher"
+              ],
+              "tier": 4,
+              "fact": "staff:kaitlyn-fisher"
+            },
+            {
+              "name": "Angie Hendrickson",
+              "aliases": [
+                "Hendrickson"
+              ],
+              "tier": 4,
+              "fact": "staff:angie-hendrickson"
+            },
+            {
+              "name": "Nickolas Wodogaza",
+              "aliases": [
+                "Wodogaza"
+              ],
+              "tier": 4,
+              "fact": "staff:nickolas-wodogaza"
+            },
+            {
+              "name": "Alisha Healey",
+              "aliases": [
+                "Healey"
+              ],
+              "tier": 4,
+              "fact": "staff:alisha-healey"
+            },
+            {
+              "name": "Liza Santos",
+              "aliases": [
+                "Santos"
+              ],
+              "tier": 4,
+              "fact": "staff:liza-santos"
+            },
+            {
+              "name": "Karen Hogan",
+              "aliases": [
+                "Hogan"
+              ],
+              "tier": 4,
+              "fact": "staff:karen-hogan"
+            },
+            {
+              "name": "Katherine Konkel",
+              "aliases": [
+                "Konkel"
+              ],
+              "tier": 5,
+              "fact": "staff:katherine-konkel"
+            }
+          ]
+        },
+        {
+          "id": "bbaa5548b49d4f23",
+          "day": 3,
+          "prompt": "In Revere’s 2026–27 catalog, name an elective from either the business or the career academy section.",
+          "category": "Course catalog",
+          "difficulty": "medium",
+          "signature": "course|course-cross-catalog|44e2958030940f0aa4fe6fbddb57017948bd362ec77f64d7a7b19403fdf7689f",
+          "fingerprint": "in reveres 2026 27 catalog name an elective from either the business or the career academy section",
+          "verified": "2026-12-01",
+          "sources": [
+            "catalog"
+          ],
+          "answers": [
+            {
+              "name": "Personal Finance",
+              "aliases": [],
+              "tier": 1,
+              "fact": "course:personal-finance"
+            },
+            {
+              "name": "Entrepreneurship and Business Foundations",
+              "aliases": [],
+              "tier": 2,
+              "fact": "course:entrepreneurship-and-business-foundations"
+            },
+            {
+              "name": "Sports & Entertainment Marketing",
+              "aliases": [],
+              "tier": 3,
+              "fact": "course:sports-entertainment-marketing"
+            },
+            {
+              "name": "Minutemen Career Academy",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:minutemen-career-academy"
+            },
+            {
+              "name": "Introduction to Accounting",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:introduction-to-accounting"
+            },
+            {
+              "name": "Minutemen Career Academy: Work Based Learning",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:minutemen-career-academy-work-based-learning"
+            },
+            {
+              "name": "Introduction to Business Law",
+              "aliases": [],
+              "tier": 5,
+              "fact": "course:introduction-to-business-law"
+            }
+          ]
+        },
+        {
+          "id": "297fe1e8ef8b4a2b",
+          "day": 3,
+          "prompt": "From Revere High’s 2024–25 activities guide, name a coach of a sport played on a field or diamond.",
+          "category": "Coaches",
+          "difficulty": "hard",
+          "signature": "coach|coaches|c66eb138c10248b767d9197049fde990bf1561510f04f14f4b54ecf643d2b3c6",
+          "fingerprint": "from revere highs 2024 25 activities guide name a of a sport played on a field or diamond",
+          "verified": "2026-12-01",
+          "sources": [
+            "activities"
+          ],
+          "answers": [
+            {
+              "name": "Nick DePompei",
+              "aliases": [
+                "DePompei"
+              ],
+              "tier": 1,
+              "fact": "coach:nick-depompei"
+            },
+            {
+              "name": "Bobby Nickol",
+              "aliases": [
+                "Nickol"
+              ],
+              "tier": 2,
+              "fact": "coach:bobby-nickol"
+            },
+            {
+              "name": "Sean Kubinski",
+              "aliases": [
+                "Kubinski"
+              ],
+              "tier": 3,
+              "fact": "coach:sean-kubinski"
+            },
+            {
+              "name": "Jason Cottrell",
+              "aliases": [
+                "Cottrell"
+              ],
+              "tier": 4,
+              "fact": "coach:jason-cottrell"
+            },
+            {
+              "name": "Allie Krakowiak",
+              "aliases": [
+                "Krakowiak"
+              ],
+              "tier": 4,
+              "fact": "coach:allie-krakowiak"
+            },
+            {
+              "name": "Dave Howson",
+              "aliases": [
+                "Howson"
+              ],
+              "tier": 5,
+              "fact": "coach:dave-howson"
+            }
+          ]
+        },
+        {
+          "id": "43f6baabef345c0e",
+          "day": 3,
+          "prompt": "From Revere’s staff directory, name a Revere Middle School music teacher.",
+          "category": "Teachers",
+          "difficulty": "medium",
+          "signature": "staff|staff-department-campus|0d75d3f0797d179834b29e3b1f7848bf94c519877c6bcd14ed3ad48694ca0f81",
+          "fingerprint": "from reveres staff directory name a revere middle school music teacher",
+          "verified": "2026-12-01",
+          "sources": [
+            "directory"
+          ],
+          "answers": [
+            {
+              "name": "Joshua Bowman",
+              "aliases": [
+                "Bowman"
+              ],
+              "tier": 1,
+              "fact": "staff:joshua-bowman"
+            },
+            {
+              "name": "Montana Fassnacht",
+              "aliases": [
+                "Fassnacht"
+              ],
+              "tier": 2,
+              "fact": "staff:montana-fassnacht"
+            },
+            {
+              "name": "Sierra Pabon",
+              "aliases": [
+                "Pabon"
+              ],
+              "tier": 3,
+              "fact": "staff:sierra-pabon"
+            },
+            {
+              "name": "Michael Wiley",
+              "aliases": [
+                "Wiley"
+              ],
+              "tier": 4,
+              "fact": "staff:michael-wiley"
+            },
+            {
+              "name": "Katie Pflueger",
+              "aliases": [
+                "Pflueger"
+              ],
+              "tier": 4,
+              "fact": "staff:katie-pflueger"
+            },
+            {
+              "name": "Tom Chiera",
+              "aliases": [
+                "Chiera"
+              ],
+              "tier": 5,
+              "fact": "staff:tom-chiera"
+            }
+          ]
+        },
+        {
+          "id": "83214bff0a04db9d",
+          "day": 3,
+          "prompt": "In Revere’s 2026–27 catalog, name an English elective.",
+          "category": "Electives",
+          "difficulty": "easy",
+          "signature": "course|course-department|a5122af8c6dae57389334dbb66b30d6aef2c528b5adf1ad48f60985ebe35928c",
+          "fingerprint": "in reveres 2026 27 catalog name an english elective",
+          "verified": "2026-12-01",
+          "sources": [
+            "catalog"
+          ],
+          "answers": [
+            {
+              "name": "Lantern Production",
+              "aliases": [
+                "Lantern",
+                "Journalism"
+              ],
+              "tier": 1,
+              "fact": "course:lantern-production"
+            },
+            {
+              "name": "Media Productions I",
+              "aliases": [],
+              "tier": 2,
+              "fact": "course:media-productions-i"
+            },
+            {
+              "name": "Speech",
+              "aliases": [],
+              "tier": 3,
+              "fact": "course:speech"
+            },
+            {
+              "name": "Media Productions II",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:media-productions-ii"
+            },
+            {
+              "name": "Yearbook Production",
+              "aliases": [
+                "Yearbook"
+              ],
+              "tier": 4,
+              "fact": "course:yearbook-production"
+            },
+            {
+              "name": "Drama",
+              "aliases": [],
+              "tier": 5,
+              "fact": "course:drama"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "date": null,
+      "questions": [
+        {
+          "id": "3d039b1d033ac7c1",
+          "day": 4,
+          "prompt": "In Revere’s 2026–27 catalog, name a math course.",
+          "category": "Academics",
+          "difficulty": "easy",
+          "signature": "course|course-department|aeccb4aac1fa38aedf9378256e2203f2cc3444b0c760eb0d550c680b3c7adaec",
+          "fingerprint": "in reveres 2026 27 catalog name a math course",
+          "verified": "2026-12-01",
+          "sources": [
+            "catalog"
+          ],
+          "answers": [
+            {
+              "name": "Comprehensive Algebra I",
+              "aliases": [],
+              "tier": 1,
+              "fact": "course:comprehensive-algebra-i"
+            },
+            {
+              "name": "Comprehensive Geometry",
+              "aliases": [],
+              "tier": 2,
+              "fact": "course:comprehensive-geometry"
+            },
+            {
+              "name": "Algebra II",
+              "aliases": [],
+              "tier": 3,
+              "fact": "course:algebra-ii"
+            },
+            {
+              "name": "AP Statistics",
+              "aliases": [
+                "AP Stats"
+              ],
+              "tier": 3,
+              "fact": "course:ap-statistics"
+            },
+            {
+              "name": "Honors Algebra II",
+              "aliases": [],
+              "tier": 3,
+              "fact": "course:honors-algebra-ii"
+            },
+            {
+              "name": "AP Calculus",
+              "aliases": [
+                "AP Calculus Lab"
+              ],
+              "tier": 4,
+              "fact": "course:ap-calculus"
+            },
+            {
+              "name": "Honors Pre-Calculus",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:honors-pre-calculus"
+            },
+            {
+              "name": "Comprehensive Algebra II",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:comprehensive-algebra-ii"
+            },
+            {
+              "name": "Honors Geometry",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:honors-geometry"
+            },
+            {
+              "name": "Honors Trigonometry",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:honors-trigonometry"
+            },
+            {
+              "name": "Pre-Calculus",
+              "aliases": [
+                "Precalc"
+              ],
+              "tier": 4,
+              "fact": "course:pre-calculus"
+            },
+            {
+              "name": "Calculus",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:calculus"
+            },
+            {
+              "name": "Algebra I Plus",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:algebra-i-plus"
+            },
+            {
+              "name": "Trigonometry",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:trigonometry"
+            },
+            {
+              "name": "Probability and Statistics",
+              "aliases": [
+                "Statistics",
+                "Stats"
+              ],
+              "tier": 4,
+              "fact": "course:probability-and-statistics"
+            },
+            {
+              "name": "Comprehensive Probability and Statistics",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:comprehensive-probability-and-statistics"
+            },
+            {
+              "name": "Geometry Plus",
+              "aliases": [],
+              "tier": 5,
+              "fact": "course:geometry-plus"
+            }
+          ]
+        },
+        {
+          "id": "916ae4f9f99372cf",
+          "day": 4,
+          "prompt": "From Revere’s staff directory, name a Revere teacher whose surname starts with H.",
+          "category": "Name challenge",
+          "difficulty": "medium",
+          "signature": "staff|staff-initial|f61c4a6f8981b64f0e9c935c7626696ec0bc4dcdb60399adf41e9abd05dcb97a",
+          "fingerprint": "from reveres staff directory name a revere teacher whose surname starts with h",
+          "verified": "2026-12-01",
+          "sources": [
+            "directory"
+          ],
+          "answers": [
+            {
+              "name": "David Heideman",
+              "aliases": [
+                "Heideman"
+              ],
+              "tier": 1,
+              "fact": "staff:david-heideman"
+            },
+            {
+              "name": "Amy Hiller",
+              "aliases": [
+                "Hiller"
+              ],
+              "tier": 2,
+              "fact": "staff:amy-hiller"
+            },
+            {
+              "name": "Leigh Haynam",
+              "aliases": [
+                "Haynam"
+              ],
+              "tier": 3,
+              "fact": "staff:leigh-haynam"
+            },
+            {
+              "name": "Mcclain Hayes",
+              "aliases": [
+                "Hayes"
+              ],
+              "tier": 3,
+              "fact": "staff:mcclain-hayes"
+            },
+            {
+              "name": "Dave Howson",
+              "aliases": [
+                "Howson"
+              ],
+              "tier": 4,
+              "fact": "staff:dave-howson"
+            },
+            {
+              "name": "Phillip Heyn",
+              "aliases": [
+                "Heyn"
+              ],
+              "tier": 4,
+              "fact": "staff:phillip-heyn"
+            },
+            {
+              "name": "Amanda Holzman",
+              "aliases": [
+                "Holzman"
+              ],
+              "tier": 4,
+              "fact": "staff:amanda-holzman"
+            },
+            {
+              "name": "Jodi Hetman",
+              "aliases": [
+                "Hetman"
+              ],
+              "tier": 4,
+              "fact": "staff:jodi-hetman"
+            },
+            {
+              "name": "Deidre Hichens",
+              "aliases": [
+                "Hichens"
+              ],
+              "tier": 4,
+              "fact": "staff:deidre-hichens"
+            },
+            {
+              "name": "Liz Harig",
+              "aliases": [
+                "Harig"
+              ],
+              "tier": 4,
+              "fact": "staff:liz-harig"
+            },
+            {
+              "name": "Ginny Habig",
+              "aliases": [
+                "Habig"
+              ],
+              "tier": 5,
+              "fact": "staff:ginny-habig"
+            }
+          ]
+        },
+        {
+          "id": "a34427d693b76073",
+          "day": 4,
+          "prompt": "From Revere High’s 2024–25 activities guide, name an activity whose name begins with R or S, ignoring “the”.",
+          "category": "Clubs & activities",
+          "difficulty": "medium",
+          "signature": "activity|clubs-letters|e0e47201e0b6501950d2a2fac6fe2ca7afb6893d43cc01d58fb05479fadc1897",
+          "fingerprint": "from revere highs 2024 25 activities guide name an activity whose name begins with r or s ignoring the",
+          "verified": "2026-12-01",
+          "sources": [
+            "activities"
+          ],
+          "answers": [
+            {
+              "name": "Revere Players",
+              "aliases": [
+                "Theater",
+                "Theatre"
+              ],
+              "tier": 1,
+              "fact": "activity:revere-players"
+            },
+            {
+              "name": "Student Council",
+              "aliases": [
+                "StuCo"
+              ],
+              "tier": 2,
+              "fact": "activity:student-council"
+            },
+            {
+              "name": "Senior Class Council",
+              "aliases": [],
+              "tier": 3,
+              "fact": "activity:senior-class-council"
+            },
+            {
+              "name": "Speech and Debate",
+              "aliases": [
+                "Speech & Debate",
+                "Debate"
+              ],
+              "tier": 3,
+              "fact": "activity:speech-and-debate"
+            },
+            {
+              "name": "Spanish Club",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:spanish-club"
+            },
+            {
+              "name": "Red Cross Club",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:red-cross-club"
+            },
+            {
+              "name": "Sophomore Class Council",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:sophomore-class-council"
+            },
+            {
+              "name": "Recycling Club",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:recycling-club"
+            },
+            {
+              "name": "Students Demand Action",
+              "aliases": [
+                "SDA"
+              ],
+              "tier": 4,
+              "fact": "activity:students-demand-action"
+            },
+            {
+              "name": "R Leadership Club",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:r-leadership-club"
+            },
+            {
+              "name": "Revere Fellowship of Christian Students",
+              "aliases": [
+                "Fellowship of Christian Students",
+                "FCS"
+              ],
+              "tier": 4,
+              "fact": "activity:revere-fellowship-of-christian-students"
+            },
+            {
+              "name": "Revere Student Voices",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:revere-student-voices"
+            },
+            {
+              "name": "Spectrum",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:spectrum"
+            },
+            {
+              "name": "Student Support Group",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:student-support-group"
+            },
+            {
+              "name": "Strong Teens Activity Nights",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:strong-teens-activity-nights"
+            },
+            {
+              "name": "Restorative Justice Club",
+              "aliases": [],
+              "tier": 5,
+              "fact": "activity:restorative-justice-club"
+            }
+          ]
+        },
+        {
+          "id": "dfc6156202d5525b",
+          "day": 4,
+          "prompt": "Name a listed Revere partner focused on community support or school safety.",
+          "category": "District life",
+          "difficulty": "hard",
+          "signature": "partner|district-partners|44e813f2087ba6ee09639b594457201557d257ab6e249094817d4bb8c067a7bb",
+          "fingerprint": "name a listed revere partner focused on community support or school safety",
+          "verified": "2026-12-01",
+          "sources": [
+            "partners"
+          ],
+          "answers": [
+            {
+              "name": "The Heart of Revere",
+              "aliases": [
+                "Heart of Revere"
+              ],
+              "tier": 1,
+              "fact": "partner:the-heart-of-revere"
+            },
+            {
+              "name": "Revere Power Pack",
+              "aliases": [
+                "Power Pack"
+              ],
+              "tier": 2,
+              "fact": "partner:revere-power-pack"
+            },
+            {
+              "name": "Revere Community C.A.R.E.",
+              "aliases": [
+                "Revere Community CARE"
+              ],
+              "tier": 3,
+              "fact": "partner:revere-community-c-a-r-e"
+            },
+            {
+              "name": "Bath Volunteers for Service",
+              "aliases": [
+                "BVS"
+              ],
+              "tier": 4,
+              "fact": "partner:bath-volunteers-for-service"
+            },
+            {
+              "name": "District School Safety Partnership",
+              "aliases": [],
+              "tier": 4,
+              "fact": "partner:district-school-safety-partnership"
+            },
+            {
+              "name": "Status Solutions",
+              "aliases": [],
+              "tier": 5,
+              "fact": "partner:status-solutions"
+            }
+          ]
+        },
+        {
+          "id": "82cf4f31767f39a0",
+          "day": 4,
+          "prompt": "In Revere’s 2026–27 catalog, name an AP course in science.",
+          "category": "Advanced Placement",
+          "difficulty": "medium",
+          "signature": "course|course-level-subject|edc8a79c13f5f253a32193b053c96ef7531092c8b0301a21246449b77e0a1aff",
+          "fingerprint": "in reveres 2026 27 catalog name an ap course in science",
+          "verified": "2026-12-01",
+          "sources": [
+            "catalog"
+          ],
+          "answers": [
+            {
+              "name": "AP Chemistry",
+              "aliases": [
+                "AP Chemistry Lab"
+              ],
+              "tier": 1,
+              "fact": "course:ap-chemistry"
+            },
+            {
+              "name": "AP Environmental Science",
+              "aliases": [
+                "APES",
+                "AP Environmental"
+              ],
+              "tier": 2,
+              "fact": "course:ap-environmental-science"
+            },
+            {
+              "name": "AP Biology",
+              "aliases": [
+                "AP Biology Lab"
+              ],
+              "tier": 3,
+              "fact": "course:ap-biology"
+            },
+            {
+              "name": "AP Physics I",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:ap-physics-i"
+            },
+            {
+              "name": "AP Physics II",
+              "aliases": [],
+              "tier": 5,
+              "fact": "course:ap-physics-ii"
+            }
+          ]
+        },
+        {
+          "id": "2341d3a66e58faba",
+          "day": 4,
+          "prompt": "From Revere’s staff directory, name a Revere High School math teacher.",
+          "category": "Teachers",
+          "difficulty": "medium",
+          "signature": "staff|staff-department-campus|85ff1f846165c93e9bedfde18d4cfbb8abf6bac7cbb16379c63c906304afe518",
+          "fingerprint": "from reveres staff directory name a revere high school math teacher",
+          "verified": "2026-12-01",
+          "sources": [
+            "directory"
+          ],
+          "answers": [
+            {
+              "name": "Tyler Pacifico",
+              "aliases": [
+                "Pacifico"
+              ],
+              "tier": 1,
+              "fact": "staff:tyler-pacifico"
+            },
+            {
+              "name": "Dan Mosher",
+              "aliases": [
+                "Mosher"
+              ],
+              "tier": 2,
+              "fact": "staff:dan-mosher"
+            },
+            {
+              "name": "Gary Getz",
+              "aliases": [
+                "Getz"
+              ],
+              "tier": 3,
+              "fact": "staff:gary-getz"
+            },
+            {
+              "name": "Hannah Grissom",
+              "aliases": [
+                "Grissom"
+              ],
+              "tier": 4,
+              "fact": "staff:hannah-grissom"
+            },
+            {
+              "name": "Brian Racin",
+              "aliases": [
+                "Racin"
+              ],
+              "tier": 4,
+              "fact": "staff:brian-racin"
+            },
+            {
+              "name": "Stephen Wido",
+              "aliases": [
+                "Wido"
+              ],
+              "tier": 4,
+              "fact": "staff:stephen-wido"
+            },
+            {
+              "name": "Jenna Repp",
+              "aliases": [
+                "Repp"
+              ],
+              "tier": 5,
+              "fact": "staff:jenna-repp"
+            }
+          ]
+        },
+        {
+          "id": "f35e82cf9664d427",
+          "day": 4,
+          "prompt": "From Revere’s staff directory, name a staff member with “director” in their title.",
+          "category": "District staff",
+          "difficulty": "hard",
+          "signature": "staff|staff-district-role|0e56b65af1c6e335fc527ff7dacae6175228ed748c00755bb38399bd25e48b5e",
+          "fingerprint": "from reveres staff directory name a staff member with director in their title",
+          "verified": "2026-12-01",
+          "sources": [
+            "directory"
+          ],
+          "answers": [
+            {
+              "name": "Ben Kobus",
+              "aliases": [
+                "Kobus"
+              ],
+              "tier": 1,
+              "fact": "staff:ben-kobus"
+            },
+            {
+              "name": "Nikki Campbell",
+              "aliases": [
+                "Campbell"
+              ],
+              "tier": 2,
+              "fact": "staff:nikki-campbell"
+            },
+            {
+              "name": "Bill Conley",
+              "aliases": [
+                "Conley"
+              ],
+              "tier": 3,
+              "fact": "staff:bill-conley"
+            },
+            {
+              "name": "Dan Oberhauser",
+              "aliases": [
+                "Oberhauser"
+              ],
+              "tier": 4,
+              "fact": "staff:dan-oberhauser"
+            },
+            {
+              "name": "Marcia Roach",
+              "aliases": [
+                "Roach"
+              ],
+              "tier": 5,
+              "fact": "staff:marcia-roach"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "date": null,
+      "questions": [
+        {
+          "id": "1c5e487f5c1cc1cc",
+          "day": 5,
+          "prompt": "From Revere’s staff directory, name a teacher anywhere in the district with exactly 6 letters in their surname.",
+          "category": "Name challenge",
+          "difficulty": "hard",
+          "signature": "staff|staff-district-surname-length|adea62b785727c242253673dc1bccc30d91cce1018ceefde54a2e3563bf0a09f",
+          "fingerprint": "from reveres staff directory name a teacher anywhere in the district with exactly 6 letters in their surname",
+          "verified": "2026-12-01",
+          "sources": [
+            "directory"
+          ],
+          "answers": [
+            {
+              "name": "Leigh Haynam",
+              "aliases": [
+                "Haynam"
+              ],
+              "tier": 1,
+              "fact": "staff:leigh-haynam"
+            },
+            {
+              "name": "Beth Matyja",
+              "aliases": [
+                "Matyja"
+              ],
+              "tier": 2,
+              "fact": "staff:beth-matyja"
+            },
+            {
+              "name": "Tom Chiera",
+              "aliases": [
+                "Chiera"
+              ],
+              "tier": 2,
+              "fact": "staff:tom-chiera"
+            },
+            {
+              "name": "Leah Parish",
+              "aliases": [
+                "Parish"
+              ],
+              "tier": 2,
+              "fact": "staff:leah-parish"
+            },
+            {
+              "name": "Lauren Duncan",
+              "aliases": [
+                "Duncan"
+              ],
+              "tier": 3,
+              "fact": "staff:lauren-duncan"
+            },
+            {
+              "name": "Paul Fisher",
+              "aliases": [
+                "Fisher"
+              ],
+              "tier": 3,
+              "fact": "staff:paul-fisher"
+            },
+            {
+              "name": "Jason Duncan",
+              "aliases": [
+                "Duncan"
+              ],
+              "tier": 3,
+              "fact": "staff:jason-duncan"
+            },
+            {
+              "name": "Joshua Bowman",
+              "aliases": [
+                "Bowman"
+              ],
+              "tier": 3,
+              "fact": "staff:joshua-bowman"
+            },
+            {
+              "name": "Meghan Lovaty",
+              "aliases": [
+                "Lovaty"
+              ],
+              "tier": 3,
+              "fact": "staff:meghan-lovaty"
+            },
+            {
+              "name": "Jeff Dallas",
+              "aliases": [
+                "Dallas"
+              ],
+              "tier": 3,
+              "fact": "staff:jeff-dallas"
+            },
+            {
+              "name": "Dan Mosher",
+              "aliases": [
+                "Mosher"
+              ],
+              "tier": 4,
+              "fact": "staff:dan-mosher"
+            },
+            {
+              "name": "Dave Howson",
+              "aliases": [
+                "Howson"
+              ],
+              "tier": 4,
+              "fact": "staff:dave-howson"
+            },
+            {
+              "name": "Joseph Susick",
+              "aliases": [
+                "Susick"
+              ],
+              "tier": 4,
+              "fact": "staff:joseph-susick"
+            },
+            {
+              "name": "Amy Hiller",
+              "aliases": [
+                "Hiller"
+              ],
+              "tier": 4,
+              "fact": "staff:amy-hiller"
+            },
+            {
+              "name": "Courtney Abbott",
+              "aliases": [
+                "Abbott"
+              ],
+              "tier": 4,
+              "fact": "staff:courtney-abbott"
+            },
+            {
+              "name": "Jill Burket",
+              "aliases": [
+                "Burket"
+              ],
+              "tier": 4,
+              "fact": "staff:jill-burket"
+            },
+            {
+              "name": "Robert Nickol",
+              "aliases": [
+                "Nickol"
+              ],
+              "tier": 4,
+              "fact": "staff:robert-nickol"
+            },
+            {
+              "name": "Sarah Zustin",
+              "aliases": [
+                "Zustin"
+              ],
+              "tier": 4,
+              "fact": "staff:sarah-zustin"
+            },
+            {
+              "name": "Kristen Turner",
+              "aliases": [
+                "Turner"
+              ],
+              "tier": 4,
+              "fact": "staff:kristen-turner"
+            },
+            {
+              "name": "Jennifer Lovsey",
+              "aliases": [
+                "Lovsey"
+              ],
+              "tier": 4,
+              "fact": "staff:jennifer-lovsey"
+            },
+            {
+              "name": "Traci Spaeth",
+              "aliases": [
+                "Spaeth"
+              ],
+              "tier": 4,
+              "fact": "staff:traci-spaeth"
+            },
+            {
+              "name": "Abby Knafel",
+              "aliases": [
+                "Knafel"
+              ],
+              "tier": 4,
+              "fact": "staff:abby-knafel"
+            },
+            {
+              "name": "Angeline Redman",
+              "aliases": [
+                "Redman"
+              ],
+              "tier": 4,
+              "fact": "staff:angeline-redman"
+            },
+            {
+              "name": "Jodi Hetman",
+              "aliases": [
+                "Hetman"
+              ],
+              "tier": 4,
+              "fact": "staff:jodi-hetman"
+            },
+            {
+              "name": "Jillian Newlan",
+              "aliases": [
+                "Newlan"
+              ],
+              "tier": 4,
+              "fact": "staff:jillian-newlan"
+            },
+            {
+              "name": "Alison Kilway",
+              "aliases": [
+                "Kilway"
+              ],
+              "tier": 4,
+              "fact": "staff:alison-kilway"
+            },
+            {
+              "name": "Lori Keaton",
+              "aliases": [
+                "Keaton"
+              ],
+              "tier": 4,
+              "fact": "staff:lori-keaton"
+            },
+            {
+              "name": "Linda Wolske",
+              "aliases": [
+                "Wolske"
+              ],
+              "tier": 4,
+              "fact": "staff:linda-wolske"
+            },
+            {
+              "name": "Katelyn Picone",
+              "aliases": [
+                "Picone"
+              ],
+              "tier": 4,
+              "fact": "staff:katelyn-picone"
+            },
+            {
+              "name": "Jamie Rankin",
+              "aliases": [
+                "Rankin"
+              ],
+              "tier": 4,
+              "fact": "staff:jamie-rankin"
+            },
+            {
+              "name": "Dawn Peters",
+              "aliases": [
+                "Peters"
+              ],
+              "tier": 4,
+              "fact": "staff:dawn-peters"
+            },
+            {
+              "name": "Anastasia Bohush",
+              "aliases": [
+                "Bohush"
+              ],
+              "tier": 4,
+              "fact": "staff:anastasia-bohush"
+            },
+            {
+              "name": "Hanna Reljin",
+              "aliases": [
+                "Reljin"
+              ],
+              "tier": 4,
+              "fact": "staff:hanna-reljin"
+            },
+            {
+              "name": "Michelle George",
+              "aliases": [
+                "George"
+              ],
+              "tier": 4,
+              "fact": "staff:michelle-george"
+            },
+            {
+              "name": "Stephanie Thonen",
+              "aliases": [
+                "Thonen"
+              ],
+              "tier": 4,
+              "fact": "staff:stephanie-thonen"
+            },
+            {
+              "name": "Rachel Alaimo",
+              "aliases": [
+                "Alaimo"
+              ],
+              "tier": 4,
+              "fact": "staff:rachel-alaimo"
+            },
+            {
+              "name": "Jennifer Jacoby",
+              "aliases": [
+                "Jacoby"
+              ],
+              "tier": 4,
+              "fact": "staff:jennifer-jacoby"
+            },
+            {
+              "name": "Emma Verhas",
+              "aliases": [
+                "Verhas"
+              ],
+              "tier": 5,
+              "fact": "staff:emma-verhas"
+            }
+          ]
+        },
+        {
+          "id": "2d8cbb7ca7c8fb84",
+          "day": 5,
+          "prompt": "From Revere’s staff directory, name a math teacher anywhere in the district.",
+          "category": "Teachers",
+          "difficulty": "easy",
+          "signature": "staff|staff-subject|44e9f1530eb14131045ab6bac4c656cfb5a74ab24be52e98f8818627026154eb",
+          "fingerprint": "from reveres staff directory name a math teacher anywhere in the district",
+          "verified": "2026-12-01",
+          "sources": [
+            "directory"
+          ],
+          "answers": [
+            {
+              "name": "Meredith Demarco",
+              "aliases": [
+                "Demarco"
+              ],
+              "tier": 1,
+              "fact": "staff:meredith-demarco"
+            },
+            {
+              "name": "Gary Getz",
+              "aliases": [
+                "Getz"
+              ],
+              "tier": 2,
+              "fact": "staff:gary-getz"
+            },
+            {
+              "name": "Stephen Wido",
+              "aliases": [
+                "Wido"
+              ],
+              "tier": 3,
+              "fact": "staff:stephen-wido"
+            },
+            {
+              "name": "Leah Parish",
+              "aliases": [
+                "Parish"
+              ],
+              "tier": 3,
+              "fact": "staff:leah-parish"
+            },
+            {
+              "name": "Alexis Medalis",
+              "aliases": [
+                "Medalis"
+              ],
+              "tier": 4,
+              "fact": "staff:alexis-medalis"
+            },
+            {
+              "name": "Tyler Pacifico",
+              "aliases": [
+                "Pacifico"
+              ],
+              "tier": 4,
+              "fact": "staff:tyler-pacifico"
+            },
+            {
+              "name": "Hannah Grissom",
+              "aliases": [
+                "Grissom"
+              ],
+              "tier": 4,
+              "fact": "staff:hannah-grissom"
+            },
+            {
+              "name": "Dave Howson",
+              "aliases": [
+                "Howson"
+              ],
+              "tier": 4,
+              "fact": "staff:dave-howson"
+            },
+            {
+              "name": "Beth Matyja",
+              "aliases": [
+                "Matyja"
+              ],
+              "tier": 4,
+              "fact": "staff:beth-matyja"
+            },
+            {
+              "name": "Amy Hiller",
+              "aliases": [
+                "Hiller"
+              ],
+              "tier": 4,
+              "fact": "staff:amy-hiller"
+            },
+            {
+              "name": "Kevin Somerville",
+              "aliases": [
+                "Somerville"
+              ],
+              "tier": 4,
+              "fact": "staff:kevin-somerville"
+            },
+            {
+              "name": "Jenna Repp",
+              "aliases": [
+                "Repp"
+              ],
+              "tier": 4,
+              "fact": "staff:jenna-repp"
+            },
+            {
+              "name": "Krista Rozek",
+              "aliases": [
+                "Rozek"
+              ],
+              "tier": 4,
+              "fact": "staff:krista-rozek"
+            },
+            {
+              "name": "Patrick Dicaprio",
+              "aliases": [
+                "Dicaprio"
+              ],
+              "tier": 4,
+              "fact": "staff:patrick-dicaprio"
+            },
+            {
+              "name": "Brian Racin",
+              "aliases": [
+                "Racin"
+              ],
+              "tier": 4,
+              "fact": "staff:brian-racin"
+            },
+            {
+              "name": "Dan Mosher",
+              "aliases": [
+                "Mosher"
+              ],
+              "tier": 5,
+              "fact": "staff:dan-mosher"
+            }
+          ]
+        },
+        {
+          "id": "fadc65b3c210854d",
+          "day": 5,
+          "prompt": "From Revere High’s 2024–25 activities guide, name an academic group or competition team.",
+          "category": "Clubs & activities",
+          "difficulty": "medium",
+          "signature": "activity|clubs-topics|5bf294ee5cf67a9c5befc3d8cd84dcdb89ea1011a92af2d33d63292559ca054b",
+          "fingerprint": "from revere highs 2024 25 activities guide name an academic group or competition team",
+          "verified": "2026-12-01",
+          "sources": [
+            "activities"
+          ],
+          "answers": [
+            {
+              "name": "National Honor Society",
+              "aliases": [
+                "NHS"
+              ],
+              "tier": 1,
+              "fact": "activity:national-honor-society"
+            },
+            {
+              "name": "Speech and Debate",
+              "aliases": [
+                "Speech & Debate",
+                "Debate"
+              ],
+              "tier": 2,
+              "fact": "activity:speech-and-debate"
+            },
+            {
+              "name": "Mock Trial",
+              "aliases": [],
+              "tier": 3,
+              "fact": "activity:mock-trial"
+            },
+            {
+              "name": "Academic Challenge",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:academic-challenge"
+            },
+            {
+              "name": "Chess Club",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:chess-club"
+            },
+            {
+              "name": "Coding Club",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:coding-club"
+            },
+            {
+              "name": "Mu Alpha Theta",
+              "aliases": [
+                "Mathematics Honor Society",
+                "MAT"
+              ],
+              "tier": 4,
+              "fact": "activity:mu-alpha-theta"
+            },
+            {
+              "name": "Investing Club",
+              "aliases": [],
+              "tier": 5,
+              "fact": "activity:investing-club"
+            }
+          ]
+        },
+        {
+          "id": "40c6bc049f1dee4e",
+          "day": 5,
+          "prompt": "In Revere’s 2026–27 catalog, name a music course freshmen can take according to its grade listing.",
+          "category": "Electives",
+          "difficulty": "medium",
+          "signature": "course|course-access|580ec91a21333696c18b49f634dd8631b99e02d86164bc49dbf56f08084144c7",
+          "fingerprint": "in reveres 2026 27 catalog name a music course freshmen can take according to its grade listing",
+          "verified": "2026-12-01",
+          "sources": [
+            "catalog"
+          ],
+          "answers": [
+            {
+              "name": "Guitar Foundations",
+              "aliases": [],
+              "tier": 1,
+              "fact": "course:guitar-foundations"
+            },
+            {
+              "name": "Orchestra",
+              "aliases": [],
+              "tier": 2,
+              "fact": "course:orchestra"
+            },
+            {
+              "name": "Colorguard (for Marching Band)",
+              "aliases": [
+                "Color Guard",
+                "Colorguard",
+                "Flag Line"
+              ],
+              "tier": 3,
+              "fact": "course:colorguard-for-marching-band"
+            },
+            {
+              "name": "Symphonic Choir",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:symphonic-choir"
+            },
+            {
+              "name": "Reverse A Cappella",
+              "aliases": [],
+              "tier": 5,
+              "fact": "course:reverse-a-cappella"
+            }
+          ]
+        },
+        {
+          "id": "28e6093cf299c42c",
+          "day": 5,
+          "prompt": "In Revere’s 2026–27 catalog, name a math course with at least three words in its title, ignoring the word “the”.",
+          "category": "Academics",
+          "difficulty": "hard",
+          "signature": "course|course-title|f2d2cc794bce25bdd58ff108f2550fd2071d647c3267e628eab150208cc9eb9b",
+          "fingerprint": "in reveres 2026 27 catalog name a math course with at least three words in its title ignoring the word the",
+          "verified": "2026-12-01",
+          "sources": [
+            "catalog"
+          ],
+          "answers": [
+            {
+              "name": "Comprehensive Algebra I",
+              "aliases": [],
+              "tier": 1,
+              "fact": "course:comprehensive-algebra-i"
+            },
+            {
+              "name": "Honors Pre-Calculus",
+              "aliases": [],
+              "tier": 2,
+              "fact": "course:honors-pre-calculus"
+            },
+            {
+              "name": "Honors Algebra II",
+              "aliases": [],
+              "tier": 3,
+              "fact": "course:honors-algebra-ii"
+            },
+            {
+              "name": "Comprehensive Algebra II",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:comprehensive-algebra-ii"
+            },
+            {
+              "name": "Comprehensive Probability and Statistics",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:comprehensive-probability-and-statistics"
+            },
+            {
+              "name": "Algebra I Plus",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:algebra-i-plus"
+            },
+            {
+              "name": "Probability and Statistics",
+              "aliases": [
+                "Statistics",
+                "Stats"
+              ],
+              "tier": 5,
+              "fact": "course:probability-and-statistics"
+            }
+          ]
+        },
+        {
+          "id": "22753c708a9725c7",
+          "day": 5,
+          "prompt": "From Revere High’s 2024–25 activities guide, name a coach of a court sport.",
+          "category": "Coaches",
+          "difficulty": "medium",
+          "signature": "coach|coaches|67a907a70d967685255b05498abb4675308433069f69aa4e1cb77c34fc22e6b9",
+          "fingerprint": "from revere highs 2024 25 activities guide name a of a court sport",
+          "verified": "2026-12-01",
+          "sources": [
+            "activities"
+          ],
+          "answers": [
+            {
+              "name": "Dean Rahas",
+              "aliases": [
+                "Rahas"
+              ],
+              "tier": 1,
+              "fact": "coach:dean-rahas"
+            },
+            {
+              "name": "Michael Coreno",
+              "aliases": [
+                "Coreno"
+              ],
+              "tier": 2,
+              "fact": "coach:michael-coreno"
+            },
+            {
+              "name": "Kathy Shisler",
+              "aliases": [
+                "Shisler"
+              ],
+              "tier": 3,
+              "fact": "coach:kathy-shisler"
+            },
+            {
+              "name": "Dave Heideman",
+              "aliases": [
+                "Heideman"
+              ],
+              "tier": 4,
+              "fact": "coach:dave-heideman"
+            },
+            {
+              "name": "Alanna Ramsey",
+              "aliases": [
+                "Ramsey"
+              ],
+              "tier": 5,
+              "fact": "coach:alanna-ramsey"
+            }
+          ]
+        },
+        {
+          "id": "65082df84c08da47",
+          "day": 5,
+          "prompt": "In Revere’s 2026–27 catalog, name an honors course in math, science, or technology.",
+          "category": "Honors",
+          "difficulty": "medium",
+          "signature": "course|course-level-subject|8b6a244faa89c6021ea36b664cb841c2ef35474d8da56a558c70c0c33254e3be",
+          "fingerprint": "in reveres 2026 27 catalog name an honors course in math science or technology",
+          "verified": "2026-12-01",
+          "sources": [
+            "catalog"
+          ],
+          "answers": [
+            {
+              "name": "Honors Algebra II",
+              "aliases": [],
+              "tier": 1,
+              "fact": "course:honors-algebra-ii"
+            },
+            {
+              "name": "Honors Physical Science (HPS)",
+              "aliases": [],
+              "tier": 2,
+              "fact": "course:honors-physical-science-hps"
+            },
+            {
+              "name": "Introduction to Engineering & Design (IED)",
+              "aliases": [
+                "IED",
+                "Intro to Engineering Design"
+              ],
+              "tier": 3,
+              "fact": "course:introduction-to-engineering-design-ied"
+            },
+            {
+              "name": "Honors Anatomy & Physiology",
+              "aliases": [
+                "Honors Anatomy"
+              ],
+              "tier": 3,
+              "fact": "course:honors-anatomy-physiology"
+            },
+            {
+              "name": "Civil Engineering/Architecture (CEA)",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:civil-engineering-architecture-cea"
+            },
+            {
+              "name": "Honors Chemistry",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:honors-chemistry"
+            },
+            {
+              "name": "Honors Trigonometry",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:honors-trigonometry"
+            },
+            {
+              "name": "Honors Pre-Calculus",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:honors-pre-calculus"
+            },
+            {
+              "name": "Engineering Design & Development (EDD)",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:engineering-design-development-edd"
+            },
+            {
+              "name": "Honors Geometry",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:honors-geometry"
+            },
+            {
+              "name": "Honors Biology",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:honors-biology"
+            },
+            {
+              "name": "Principles of Engineering (POE)",
+              "aliases": [],
+              "tier": 5,
+              "fact": "course:principles-of-engineering-poe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "date": null,
+      "questions": [
+        {
+          "id": "4ca1da21c1dfb87f",
+          "day": 6,
+          "prompt": "From Revere’s staff directory, name an eighth-grade teacher.",
+          "category": "District classrooms",
+          "difficulty": "medium",
+          "signature": "staff|staff-grade|247a5e3f9e2577a19845dfe6d45c36703b3024d490f104b18e7d032764d138e6",
+          "fingerprint": "from reveres staff directory name an eighth grade teacher",
+          "verified": "2026-12-01",
+          "sources": [
+            "directory"
+          ],
+          "answers": [
+            {
+              "name": "Meredith Demarco",
+              "aliases": [
+                "Demarco"
+              ],
+              "tier": 1,
+              "fact": "staff:meredith-demarco"
+            },
+            {
+              "name": "Nikki Bratt",
+              "aliases": [
+                "Bratt"
+              ],
+              "tier": 2,
+              "fact": "staff:nikki-bratt"
+            },
+            {
+              "name": "Kevin Somerville",
+              "aliases": [
+                "Somerville"
+              ],
+              "tier": 3,
+              "fact": "staff:kevin-somerville"
+            },
+            {
+              "name": "John Rorabaugh",
+              "aliases": [
+                "Rorabaugh"
+              ],
+              "tier": 4,
+              "fact": "staff:john-rorabaugh"
+            },
+            {
+              "name": "Courtney Abbott",
+              "aliases": [
+                "Abbott"
+              ],
+              "tier": 4,
+              "fact": "staff:courtney-abbott"
+            },
+            {
+              "name": "Annie Lochridge",
+              "aliases": [
+                "Lochridge"
+              ],
+              "tier": 4,
+              "fact": "staff:annie-lochridge"
+            },
+            {
+              "name": "Melanie Stuthard",
+              "aliases": [
+                "Stuthard"
+              ],
+              "tier": 4,
+              "fact": "staff:melanie-stuthard"
+            },
+            {
+              "name": "Russ Neubert",
+              "aliases": [
+                "Neubert"
+              ],
+              "tier": 5,
+              "fact": "staff:russ-neubert"
+            }
+          ]
+        },
+        {
+          "id": "54338ea8adcb32da",
+          "day": 6,
+          "prompt": "From Revere High’s 2024–25 activities guide, name an activity with exactly two words in its title, ignoring “the”.",
+          "category": "Clubs & activities",
+          "difficulty": "medium",
+          "signature": "activity|clubs-words|2c2ea8ca95582c63bfc3ab0b8786e5dc3b4625235972c147efa0d2f63e24a12b",
+          "fingerprint": "from revere highs 2024 25 activities guide name an activity with exactly two words in its title ignoring the",
+          "verified": "2026-12-01",
+          "sources": [
+            "activities"
+          ],
+          "answers": [
+            {
+              "name": "Revere Players",
+              "aliases": [
+                "Theater",
+                "Theatre"
+              ],
+              "tier": 1,
+              "fact": "activity:revere-players"
+            },
+            {
+              "name": "Student Council",
+              "aliases": [
+                "StuCo"
+              ],
+              "tier": 2,
+              "fact": "activity:student-council"
+            },
+            {
+              "name": "Chess Club",
+              "aliases": [],
+              "tier": 3,
+              "fact": "activity:chess-club"
+            },
+            {
+              "name": "Academic Challenge",
+              "aliases": [],
+              "tier": 3,
+              "fact": "activity:academic-challenge"
+            },
+            {
+              "name": "Mock Trial",
+              "aliases": [],
+              "tier": 3,
+              "fact": "activity:mock-trial"
+            },
+            {
+              "name": "Key Club",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:key-club"
+            },
+            {
+              "name": "Art Club",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:art-club"
+            },
+            {
+              "name": "International Club",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:international-club"
+            },
+            {
+              "name": "Investing Club",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:investing-club"
+            },
+            {
+              "name": "Active Minds",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:active-minds"
+            },
+            {
+              "name": "Pickleball Club",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:pickleball-club"
+            },
+            {
+              "name": "Recycling Club",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:recycling-club"
+            },
+            {
+              "name": "Spanish Club",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:spanish-club"
+            },
+            {
+              "name": "Coding Club",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:coding-club"
+            },
+            {
+              "name": "Teen Institute",
+              "aliases": [
+                "TI"
+              ],
+              "tier": 4,
+              "fact": "activity:teen-institute"
+            },
+            {
+              "name": "Minute Mentoring",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:minute-mentoring"
+            },
+            {
+              "name": "Empower Women",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:empower-women"
+            },
+            {
+              "name": "Project Love",
+              "aliases": [],
+              "tier": 4,
+              "fact": "activity:project-love"
+            },
+            {
+              "name": "Write On",
+              "aliases": [],
+              "tier": 5,
+              "fact": "activity:write-on"
+            }
+          ]
+        },
+        {
+          "id": "76855f635f23aeae",
+          "day": 6,
+          "prompt": "From Revere’s staff directory, name a teacher at Richfield Elementary.",
+          "category": "Teachers",
+          "difficulty": "easy",
+          "signature": "staff|staff-campus|4cf19354f8b4729f139ce2bfde4d8e060165dffdf90784213c21e156f62ad888",
+          "fingerprint": "from reveres staff directory name a teacher at richfield elementary",
+          "verified": "2026-12-01",
+          "sources": [
+            "directory"
+          ],
+          "answers": [
+            {
+              "name": "Kathleen Laviano",
+              "aliases": [
+                "Laviano"
+              ],
+              "tier": 1,
+              "fact": "staff:kathleen-laviano"
+            },
+            {
+              "name": "Liz Harig",
+              "aliases": [
+                "Harig"
+              ],
+              "tier": 2,
+              "fact": "staff:liz-harig"
+            },
+            {
+              "name": "Hanna Reljin",
+              "aliases": [
+                "Reljin"
+              ],
+              "tier": 2,
+              "fact": "staff:hanna-reljin"
+            },
+            {
+              "name": "Debbie Schwertner",
+              "aliases": [
+                "Schwertner"
+              ],
+              "tier": 3,
+              "fact": "staff:debbie-schwertner"
+            },
+            {
+              "name": "Angeline Redman",
+              "aliases": [
+                "Redman"
+              ],
+              "tier": 3,
+              "fact": "staff:angeline-redman"
+            },
+            {
+              "name": "Ana Melillo",
+              "aliases": [
+                "Melillo"
+              ],
+              "tier": 3,
+              "fact": "staff:ana-melillo"
+            },
+            {
+              "name": "Linda Wolske",
+              "aliases": [
+                "Wolske"
+              ],
+              "tier": 3,
+              "fact": "staff:linda-wolske"
+            },
+            {
+              "name": "Alison Kilway",
+              "aliases": [
+                "Kilway"
+              ],
+              "tier": 3,
+              "fact": "staff:alison-kilway"
+            },
+            {
+              "name": "Jennifer Silvidi",
+              "aliases": [
+                "Silvidi"
+              ],
+              "tier": 4,
+              "fact": "staff:jennifer-silvidi"
+            },
+            {
+              "name": "Tina Cowdery",
+              "aliases": [
+                "Cowdery"
+              ],
+              "tier": 4,
+              "fact": "staff:tina-cowdery"
+            },
+            {
+              "name": "Rachel Alaimo",
+              "aliases": [
+                "Alaimo"
+              ],
+              "tier": 4,
+              "fact": "staff:rachel-alaimo"
+            },
+            {
+              "name": "Amanda Ralston",
+              "aliases": [
+                "Ralston"
+              ],
+              "tier": 4,
+              "fact": "staff:amanda-ralston"
+            },
+            {
+              "name": "Shannon Tieland",
+              "aliases": [
+                "Tieland"
+              ],
+              "tier": 4,
+              "fact": "staff:shannon-tieland"
+            },
+            {
+              "name": "Abby Knafel",
+              "aliases": [
+                "Knafel"
+              ],
+              "tier": 4,
+              "fact": "staff:abby-knafel"
+            },
+            {
+              "name": "Jeff Johnson",
+              "aliases": [
+                "Johnson"
+              ],
+              "tier": 4,
+              "fact": "staff:jeff-johnson"
+            },
+            {
+              "name": "Lauryn Dies",
+              "aliases": [
+                "Dies"
+              ],
+              "tier": 4,
+              "fact": "staff:lauryn-dies"
+            },
+            {
+              "name": "Molly Brittain",
+              "aliases": [
+                "Brittain"
+              ],
+              "tier": 4,
+              "fact": "staff:molly-brittain"
+            },
+            {
+              "name": "Dawn Peters",
+              "aliases": [
+                "Peters"
+              ],
+              "tier": 4,
+              "fact": "staff:dawn-peters"
+            },
+            {
+              "name": "Rebecca Dilauro",
+              "aliases": [
+                "Dilauro"
+              ],
+              "tier": 4,
+              "fact": "staff:rebecca-dilauro"
+            },
+            {
+              "name": "Elli Trimble",
+              "aliases": [
+                "Trimble"
+              ],
+              "tier": 4,
+              "fact": "staff:elli-trimble"
+            },
+            {
+              "name": "Traci Spaeth",
+              "aliases": [
+                "Spaeth"
+              ],
+              "tier": 4,
+              "fact": "staff:traci-spaeth"
+            },
+            {
+              "name": "Melissa Catanese",
+              "aliases": [
+                "Catanese"
+              ],
+              "tier": 4,
+              "fact": "staff:melissa-catanese"
+            },
+            {
+              "name": "Melissa Yoder",
+              "aliases": [
+                "Yoder"
+              ],
+              "tier": 4,
+              "fact": "staff:melissa-yoder"
+            },
+            {
+              "name": "Ginny Habig",
+              "aliases": [
+                "Habig"
+              ],
+              "tier": 4,
+              "fact": "staff:ginny-habig"
+            },
+            {
+              "name": "Kelly Glimpse",
+              "aliases": [
+                "Glimpse"
+              ],
+              "tier": 4,
+              "fact": "staff:kelly-glimpse"
+            },
+            {
+              "name": "Adena Schneider",
+              "aliases": [
+                "Schneider"
+              ],
+              "tier": 4,
+              "fact": "staff:adena-schneider"
+            },
+            {
+              "name": "Sandy Kennedy",
+              "aliases": [
+                "Kennedy"
+              ],
+              "tier": 4,
+              "fact": "staff:sandy-kennedy"
+            },
+            {
+              "name": "Taylor Coppedge",
+              "aliases": [
+                "Coppedge"
+              ],
+              "tier": 4,
+              "fact": "staff:taylor-coppedge"
+            },
+            {
+              "name": "Jade Watts",
+              "aliases": [
+                "Watts"
+              ],
+              "tier": 4,
+              "fact": "staff:jade-watts"
+            },
+            {
+              "name": "Samer Rinehart",
+              "aliases": [
+                "Rinehart"
+              ],
+              "tier": 4,
+              "fact": "staff:samer-rinehart"
+            },
+            {
+              "name": "Katelyn Picone",
+              "aliases": [
+                "Picone"
+              ],
+              "tier": 4,
+              "fact": "staff:katelyn-picone"
+            },
+            {
+              "name": "Anastasia Bohush",
+              "aliases": [
+                "Bohush"
+              ],
+              "tier": 4,
+              "fact": "staff:anastasia-bohush"
+            },
+            {
+              "name": "Emma Verhas",
+              "aliases": [
+                "Verhas"
+              ],
+              "tier": 5,
+              "fact": "staff:emma-verhas"
+            }
+          ]
+        },
+        {
+          "id": "9cc10dab0813b2c8",
+          "day": 6,
+          "prompt": "In Revere’s 2026–27 catalog, name a world language course that lasts two semesters.",
+          "category": "Academics",
+          "difficulty": "medium",
+          "signature": "course|course-length|5ebc85b4177d6880df270cd2ceca8f56fdd60c4afff9e90ca86d573e8366a48c",
+          "fingerprint": "in reveres 2026 27 catalog name a world language course that lasts two semesters",
+          "verified": "2026-12-01",
+          "sources": [
+            "catalog"
+          ],
+          "answers": [
+            {
+              "name": "Spanish I",
+              "aliases": [],
+              "tier": 1,
+              "fact": "course:spanish-i"
+            },
+            {
+              "name": "AP Spanish",
+              "aliases": [],
+              "tier": 2,
+              "fact": "course:ap-spanish"
+            },
+            {
+              "name": "French I",
+              "aliases": [],
+              "tier": 3,
+              "fact": "course:french-i"
+            },
+            {
+              "name": "Honors French III",
+              "aliases": [],
+              "tier": 3,
+              "fact": "course:honors-french-iii"
+            },
+            {
+              "name": "Honors French II",
+              "aliases": [],
+              "tier": 3,
+              "fact": "course:honors-french-ii"
+            },
+            {
+              "name": "Latin II",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:latin-ii"
+            },
+            {
+              "name": "Honors Spanish IV",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:honors-spanish-iv"
+            },
+            {
+              "name": "French II",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:french-ii"
+            },
+            {
+              "name": "Spanish II",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:spanish-ii"
+            },
+            {
+              "name": "Latin I",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:latin-i"
+            },
+            {
+              "name": "AP French",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:ap-french"
+            },
+            {
+              "name": "Honors French IV",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:honors-french-iv"
+            },
+            {
+              "name": "AP Latin",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:ap-latin"
+            },
+            {
+              "name": "Honors Spanish III",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:honors-spanish-iii"
+            },
+            {
+              "name": "Honors Latin IV",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:honors-latin-iv"
+            },
+            {
+              "name": "Honors Latin II",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:honors-latin-ii"
+            },
+            {
+              "name": "Honors Latin III",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:honors-latin-iii"
+            },
+            {
+              "name": "Honors Spanish II",
+              "aliases": [],
+              "tier": 5,
+              "fact": "course:honors-spanish-ii"
+            }
+          ]
+        },
+        {
+          "id": "4f390071c936bf3d",
+          "day": 6,
+          "prompt": "In Revere’s 2026–27 catalog, name a visual arts course with at least three words in its title, ignoring the word “the”.",
+          "category": "Electives",
+          "difficulty": "hard",
+          "signature": "course|course-title|ce0088f3e60dba2d9ec6855b6d93b20e032b82f08ec19510e00b120dea85604e",
+          "fingerprint": "in reveres 2026 27 catalog name a visual arts course with at least three words in its title ignoring the word the",
+          "verified": "2026-12-01",
+          "sources": [
+            "catalog"
+          ],
+          "answers": [
+            {
+              "name": "Elements of Art",
+              "aliases": [],
+              "tier": 1,
+              "fact": "course:elements-of-art"
+            },
+            {
+              "name": "AP Studio Art Drawing",
+              "aliases": [
+                "AP Drawing"
+              ],
+              "tier": 2,
+              "fact": "course:ap-studio-art-drawing"
+            },
+            {
+              "name": "Digital Art & Design",
+              "aliases": [
+                "Digital Art"
+              ],
+              "tier": 3,
+              "fact": "course:digital-art-design"
+            },
+            {
+              "name": "AP 3D Design",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:ap-3d-design"
+            },
+            {
+              "name": "AP Studio Art 2D Design",
+              "aliases": [
+                "AP 2D Art",
+                "AP 2D Design"
+              ],
+              "tier": 4,
+              "fact": "course:ap-studio-art-2d-design"
+            },
+            {
+              "name": "Drawing & Design: Objective",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:drawing-design-objective"
+            },
+            {
+              "name": "Advanced 3D Art",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:advanced-3d-art"
+            },
+            {
+              "name": "Drawing & Design: Life Drawing",
+              "aliases": [],
+              "tier": 5,
+              "fact": "course:drawing-design-life-drawing"
+            }
+          ]
+        },
+        {
+          "id": "3494af7aef72ec98",
+          "day": 6,
+          "prompt": "From Revere’s staff directory, name a teacher anywhere in the district with exactly 9 letters in their surname.",
+          "category": "Name challenge",
+          "difficulty": "hard",
+          "signature": "staff|staff-district-surname-length|a1dae5f90bd40b7f8dba1d754573aebccd6c173cae5e2aaab77eea6e8ac07e4b",
+          "fingerprint": "from reveres staff directory name a teacher anywhere in the district with exactly 9 letters in their surname",
+          "verified": "2026-12-01",
+          "sources": [
+            "directory"
+          ],
+          "answers": [
+            {
+              "name": "Montana Fassnacht",
+              "aliases": [
+                "Fassnacht"
+              ],
+              "tier": 1,
+              "fact": "staff:montana-fassnacht"
+            },
+            {
+              "name": "Olivia Pettigrew",
+              "aliases": [
+                "Pettigrew"
+              ],
+              "tier": 2,
+              "fact": "staff:olivia-pettigrew"
+            },
+            {
+              "name": "Joseph Silvestri",
+              "aliases": [
+                "Silvestri"
+              ],
+              "tier": 3,
+              "fact": "staff:joseph-silvestri"
+            },
+            {
+              "name": "John Rorabaugh",
+              "aliases": [
+                "Rorabaugh"
+              ],
+              "tier": 4,
+              "fact": "staff:john-rorabaugh"
+            },
+            {
+              "name": "Annie Lochridge",
+              "aliases": [
+                "Lochridge"
+              ],
+              "tier": 4,
+              "fact": "staff:annie-lochridge"
+            },
+            {
+              "name": "Michele Delahunty",
+              "aliases": [
+                "Delahunty"
+              ],
+              "tier": 4,
+              "fact": "staff:michele-delahunty"
+            },
+            {
+              "name": "Angela Andreatta",
+              "aliases": [
+                "Andreatta"
+              ],
+              "tier": 4,
+              "fact": "staff:angela-andreatta"
+            },
+            {
+              "name": "Adena Schneider",
+              "aliases": [
+                "Schneider"
+              ],
+              "tier": 5,
+              "fact": "staff:adena-schneider"
+            }
+          ]
+        },
+        {
+          "id": "2a2226d460ee3073",
+          "day": 6,
+          "prompt": "Name a student performance or performance audition on a Revere school calendar in December 2026.",
+          "category": "School events",
+          "difficulty": "medium",
+          "signature": "event|district-events|ae14e6f8bba95d71026456f8b4f8ddaec528825e661214fefb71ac1ae381244c",
+          "fingerprint": "name a student performance or performance audition on a revere school calendar in december 2026",
+          "verified": "2026-12-01",
+          "sources": [
+            "events"
+          ],
+          "answers": [
+            {
+              "name": "Orchestra Concert",
+              "aliases": [],
+              "tier": 1,
+              "fact": "event:orchestra-concert"
+            },
+            {
+              "name": "RMS Band Holiday Concert",
+              "aliases": [
+                "Middle School Band Concert"
+              ],
+              "tier": 2,
+              "fact": "event:rms-band-holiday-concert"
+            },
+            {
+              "name": "HS Band Concert",
+              "aliases": [
+                "High School Band Concert"
+              ],
+              "tier": 3,
+              "fact": "event:hs-band-concert"
+            },
+            {
+              "name": "RMS Holiday Choir Concert",
+              "aliases": [
+                "Middle School Choir Concert",
+                "Choir Concert"
+              ],
+              "tier": 4,
+              "fact": "event:rms-holiday-choir-concert"
+            },
+            {
+              "name": "Variety Show Auditions",
+              "aliases": [
+                "Variety Show"
+              ],
+              "tier": 5,
+              "fact": "event:variety-show-auditions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "date": null,
+      "questions": [
+        {
+          "id": "eb1584e3c1c6932f",
+          "day": 7,
+          "prompt": "Name a school that moved into the Suburban League after Revere joined in 1958, as listed in the district’s league history.",
+          "category": "District history",
+          "difficulty": "hard",
+          "signature": "league|league-history|3ac290f77455928e87067b1f35fecca93fb45be384ee8cf865363a7a0dbd37b3",
+          "fingerprint": "name a school that moved into the suburban league after revere joined in 1958 as listed in the districts league history",
+          "verified": "2026-12-01",
+          "sources": [
+            "rival_history"
+          ],
+          "answers": [
+            {
+              "name": "Highland",
+              "aliases": [],
+              "tier": 1,
+              "fact": "league:highland"
+            },
+            {
+              "name": "Wadsworth",
+              "aliases": [],
+              "tier": 2,
+              "fact": "league:wadsworth"
+            },
+            {
+              "name": "Tallmadge",
+              "aliases": [],
+              "tier": 3,
+              "fact": "league:tallmadge"
+            },
+            {
+              "name": "Barberton",
+              "aliases": [],
+              "tier": 4,
+              "fact": "league:barberton"
+            },
+            {
+              "name": "Cloverleaf",
+              "aliases": [],
+              "tier": 4,
+              "fact": "league:cloverleaf"
+            },
+            {
+              "name": "Coventry",
+              "aliases": [],
+              "tier": 4,
+              "fact": "league:coventry"
+            },
+            {
+              "name": "Norton",
+              "aliases": [],
+              "tier": 4,
+              "fact": "league:norton"
+            },
+            {
+              "name": "Field",
+              "aliases": [],
+              "tier": 5,
+              "fact": "league:field"
+            }
+          ]
+        },
+        {
+          "id": "36604c6c420f80ca",
+          "day": 7,
+          "prompt": "From Revere’s staff directory, name a custodian at Richfield Elementary.",
+          "category": "School staff",
+          "difficulty": "medium",
+          "signature": "staff|staff-roles|1004238ce4598c02497cedb7f69e0b73b9cf9f82ee9baf59d339031d59cb822c",
+          "fingerprint": "from reveres staff directory name a custodian at richfield elementary",
+          "verified": "2026-12-01",
+          "sources": [
+            "directory"
+          ],
+          "answers": [
+            {
+              "name": "Phoebe Vajen",
+              "aliases": [
+                "Vajen"
+              ],
+              "tier": 1,
+              "fact": "staff:phoebe-vajen"
+            },
+            {
+              "name": "Ernesto Alessio",
+              "aliases": [
+                "Alessio"
+              ],
+              "tier": 2,
+              "fact": "staff:ernesto-alessio"
+            },
+            {
+              "name": "Dennis Flick",
+              "aliases": [
+                "Flick"
+              ],
+              "tier": 3,
+              "fact": "staff:dennis-flick"
+            },
+            {
+              "name": "Kevin Paulett",
+              "aliases": [
+                "Paulett"
+              ],
+              "tier": 5,
+              "fact": "staff:kevin-paulett"
+            }
+          ]
+        },
+        {
+          "id": "e0032950de72e6f6",
+          "day": 7,
+          "prompt": "From Revere’s staff directory, name a Revere High School social studies teacher.",
+          "category": "Teachers",
+          "difficulty": "medium",
+          "signature": "staff|staff-department-campus|2c1fe7108d2afc192d1e43a651858eae3615ceed455822aff086d4aa369f1da3",
+          "fingerprint": "from reveres staff directory name a revere high school social studies teacher",
+          "verified": "2026-12-01",
+          "sources": [
+            "directory"
+          ],
+          "answers": [
+            {
+              "name": "Rachel Walgate",
+              "aliases": [
+                "Walgate"
+              ],
+              "tier": 1,
+              "fact": "staff:rachel-walgate"
+            },
+            {
+              "name": "Robert Nickol",
+              "aliases": [
+                "Nickol"
+              ],
+              "tier": 2,
+              "fact": "staff:robert-nickol"
+            },
+            {
+              "name": "Phillip Heyn",
+              "aliases": [
+                "Heyn"
+              ],
+              "tier": 3,
+              "fact": "staff:phillip-heyn"
+            },
+            {
+              "name": "Jason Duncan",
+              "aliases": [
+                "Duncan"
+              ],
+              "tier": 4,
+              "fact": "staff:jason-duncan"
+            },
+            {
+              "name": "Jeff Fry",
+              "aliases": [
+                "Fry"
+              ],
+              "tier": 4,
+              "fact": "staff:jeff-fry"
+            },
+            {
+              "name": "Sandor Jakab",
+              "aliases": [
+                "Jakab"
+              ],
+              "tier": 5,
+              "fact": "staff:sandor-jakab"
+            }
+          ]
+        },
+        {
+          "id": "fcd4d2f0a5380b69",
+          "day": 7,
+          "prompt": "Name one of Revere Local Schools’ four school buildings.",
+          "category": "District life",
+          "difficulty": "easy",
+          "signature": "school|district-schools|c7438b5ad4cab8a2ac74afa5851360a5949249c0a9882a46ab3441c46169a6c8",
+          "fingerprint": "name one of revere local schools four school buildings",
+          "verified": "2026-12-01",
+          "sources": [
+            "building"
+          ],
+          "answers": [
+            {
+              "name": "Revere High School",
+              "aliases": [
+                "RHS",
+                "High School"
+              ],
+              "tier": 1,
+              "fact": "school:revere-high-school"
+            },
+            {
+              "name": "Revere Middle School",
+              "aliases": [
+                "RMS",
+                "Middle School"
+              ],
+              "tier": 2,
+              "fact": "school:revere-middle-school"
+            },
+            {
+              "name": "Richfield Elementary",
+              "aliases": [
+                "RES",
+                "Richfield Elementary School"
+              ],
+              "tier": 3,
+              "fact": "school:richfield-elementary"
+            },
+            {
+              "name": "Bath Elementary",
+              "aliases": [
+                "BES",
+                "Bath Elementary School",
+                "Bath"
+              ],
+              "tier": 5,
+              "fact": "school:bath-elementary"
+            }
+          ]
+        },
+        {
+          "id": "b33c2910a6bcd6ea",
+          "day": 7,
+          "prompt": "From Revere’s staff directory, name a principal or assistant principal at one of the four schools.",
+          "category": "District staff",
+          "difficulty": "easy",
+          "signature": "staff|staff-district-role|c3bbb6c5a8a8d5c06002380c36efc7de616c4291283efba70dfcd9fd5ce9e241",
+          "fingerprint": "from reveres staff directory name a principal or assistant principal at one of the four schools",
+          "verified": "2026-12-01",
+          "sources": [
+            "directory"
+          ],
+          "answers": [
+            {
+              "name": "Doug Faris",
+              "aliases": [
+                "Faris"
+              ],
+              "tier": 1,
+              "fact": "staff:doug-faris"
+            },
+            {
+              "name": "Tom Johnsen",
+              "aliases": [
+                "Johnsen"
+              ],
+              "tier": 2,
+              "fact": "staff:tom-johnsen"
+            },
+            {
+              "name": "Tiffany Tuma",
+              "aliases": [
+                "Tuma"
+              ],
+              "tier": 3,
+              "fact": "staff:tiffany-tuma"
+            },
+            {
+              "name": "Bryan Petsche",
+              "aliases": [
+                "Petsche"
+              ],
+              "tier": 4,
+              "fact": "staff:bryan-petsche"
+            },
+            {
+              "name": "Kirk Pavelich",
+              "aliases": [
+                "Pavelich"
+              ],
+              "tier": 4,
+              "fact": "staff:kirk-pavelich"
+            },
+            {
+              "name": "Angela Smith",
+              "aliases": [
+                "Smith"
+              ],
+              "tier": 4,
+              "fact": "staff:angela-smith"
+            },
+            {
+              "name": "Dan Fry",
+              "aliases": [
+                "Fry"
+              ],
+              "tier": 5,
+              "fact": "staff:dan-fry"
+            }
+          ]
+        },
+        {
+          "id": "05c10ff260581aaf",
+          "day": 7,
+          "prompt": "In Revere’s 2026–27 catalog, name a math course that lasts two semesters.",
+          "category": "Academics",
+          "difficulty": "medium",
+          "signature": "course|course-length|b8a0afb03d4a4f5321022a321b4d6729cb694481b73f7d26a8e50c22c7307ddb",
+          "fingerprint": "in reveres 2026 27 catalog name a math course that lasts two semesters",
+          "verified": "2026-12-01",
+          "sources": [
+            "catalog"
+          ],
+          "answers": [
+            {
+              "name": "Comprehensive Geometry",
+              "aliases": [],
+              "tier": 1,
+              "fact": "course:comprehensive-geometry"
+            },
+            {
+              "name": "Algebra II",
+              "aliases": [],
+              "tier": 2,
+              "fact": "course:algebra-ii"
+            },
+            {
+              "name": "Comprehensive Algebra I",
+              "aliases": [],
+              "tier": 3,
+              "fact": "course:comprehensive-algebra-i"
+            },
+            {
+              "name": "Honors Algebra II",
+              "aliases": [],
+              "tier": 3,
+              "fact": "course:honors-algebra-ii"
+            },
+            {
+              "name": "AP Statistics",
+              "aliases": [
+                "AP Stats"
+              ],
+              "tier": 4,
+              "fact": "course:ap-statistics"
+            },
+            {
+              "name": "Honors Geometry",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:honors-geometry"
+            },
+            {
+              "name": "AP Calculus",
+              "aliases": [
+                "AP Calculus Lab"
+              ],
+              "tier": 4,
+              "fact": "course:ap-calculus"
+            },
+            {
+              "name": "Honors Pre-Calculus",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:honors-pre-calculus"
+            },
+            {
+              "name": "Comprehensive Algebra II",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:comprehensive-algebra-ii"
+            },
+            {
+              "name": "Geometry Plus",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:geometry-plus"
+            },
+            {
+              "name": "Pre-Calculus",
+              "aliases": [
+                "Precalc"
+              ],
+              "tier": 4,
+              "fact": "course:pre-calculus"
+            },
+            {
+              "name": "Calculus",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:calculus"
+            },
+            {
+              "name": "Algebra I Plus",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:algebra-i-plus"
+            },
+            {
+              "name": "Probability and Statistics",
+              "aliases": [
+                "Statistics",
+                "Stats"
+              ],
+              "tier": 5,
+              "fact": "course:probability-and-statistics"
+            }
+          ]
+        },
+        {
+          "id": "0bbdedef46532ec3",
+          "day": 7,
+          "prompt": "In Revere’s 2026–27 catalog, name a course worth exactly a quarter credit.",
+          "category": "Course catalog",
+          "difficulty": "hard",
+          "signature": "course|course-cross-catalog|66251fe2ea6171d3b2ecd4a35c6c8a945f3d1d738e19254b0fa9f007426f61d5",
+          "fingerprint": "in reveres 2026 27 catalog name a course worth exactly a quarter credit",
+          "verified": "2026-12-01",
+          "sources": [
+            "catalog"
+          ],
+          "answers": [
+            {
+              "name": "Physical Education II: Maintaining Fitness & Wellness",
+              "aliases": [
+                "PE II",
+                "PE 2",
+                "Gym II"
+              ],
+              "tier": 1,
+              "fact": "course:physical-education-ii-maintaining-fitness-wellness"
+            },
+            {
+              "name": "Yoga & Self-Defense",
+              "aliases": [],
+              "tier": 2,
+              "fact": "course:yoga-self-defense"
+            },
+            {
+              "name": "Physical Education I: Fundamentals of Fitness & Wellness",
+              "aliases": [
+                "PE I",
+                "PE 1",
+                "Gym I"
+              ],
+              "tier": 3,
+              "fact": "course:physical-education-i-fundamentals-of-fitness-wellness"
+            },
+            {
+              "name": "Strength & Conditioning",
+              "aliases": [],
+              "tier": 5,
+              "fact": "course:strength-conditioning"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "registry": [
+    {
+      "id": "54a74869dd0c8a56",
+      "fingerprint": "in reveres 2026 27 catalog name an english language arts course outside the ap honors and college credit plus tracks",
+      "signature": "course|course-standard|3cae777569d53f93ac54f0ed9d9d04fb0bc82c0c9279cde1d5cee78ffc84bbcb",
+      "day": 1,
+      "date": null
+    },
+    {
+      "id": "ceb95ffb042a13cb",
+      "fingerprint": "from reveres staff directory name a seventh grade teacher",
+      "signature": "staff|staff-grade|09b2419f5a6c483131022645ae3fbc55ddb983646c2ba1c61b20f14f81972811",
+      "day": 1,
+      "date": null
+    },
+    {
+      "id": "a60d9d76f07d3206",
+      "fingerprint": "from reveres staff directory name a teacher whose surname has the same letter twice in a row",
+      "signature": "staff|staff-wordplay|c736ea8a5deadf9e2355beed77b4111c91c3900027452a827e63ec95ccd48efe",
+      "day": 1,
+      "date": null
+    },
+    {
+      "id": "28862a02ea73cfd4",
+      "fingerprint": "from revere highs 2024 25 activities guide name an activity with club in its name",
+      "signature": "activity|clubs-words|522ac4a7c8fbf792e7583e40bbebea916f60c4496f04d2b77632fa4b5408f27b",
+      "day": 1,
+      "date": null
+    },
+    {
+      "id": "f4d1ad3b4930132c",
+      "fingerprint": "in reveres 2026 27 catalog name an ap course outside math science and technology",
+      "signature": "course|course-level-subject|a9461857bd24b6af84d341dd1b816cc825b065c336d337da396dbf028d1de14b",
+      "day": 1,
+      "date": null
+    },
+    {
+      "id": "a55f31a2574ebc9b",
+      "fingerprint": "from reveres staff directory name an art teacher anywhere in the district",
+      "signature": "staff|staff-subject|91d01e3550117cb8f9acbb527635badc9ab89884295d62754adfd2fd2adc0d33",
+      "day": 1,
+      "date": null
+    },
+    {
+      "id": "4a61cad895764850",
+      "fingerprint": "from revere highs 2024 25 activities guide name a listed for a boys team",
+      "signature": "coach|coaches|92130ee6e2cde210504308a0bb9ef56ac0195f1f49afc2de84e4fd47cf90fbe3",
+      "day": 1,
+      "date": null
+    },
+    {
+      "id": "0ebcd10881ef70d0",
+      "fingerprint": "from reveres staff directory name a staff member at revere middle school whose listed title does not include teacher",
+      "signature": "staff|staff-campus|c154625ab9ffad4a19d1a6ba35c02d56771b9875d8761f774eb1a4df6fc4bd27",
+      "day": 2,
+      "date": null
+    },
+    {
+      "id": "cd94fd7cfe8f201b",
+      "fingerprint": "in reveres 2026 27 catalog name a course whose title ends with the roman numeral i",
+      "signature": "course|course-cross-catalog|769c473ad6269e675d1eadd4f6d4e44822d54f4d3eeb47d87bc0fec0c79710d2",
+      "day": 2,
+      "date": null
+    },
+    {
+      "id": "f4a016fcdffbfb4b",
+      "fingerprint": "in reveres 2026 27 catalog name an ap course",
+      "signature": "course|course-level|542594c9773cf2d39bd0183b08c6e2dbbe65fa50ec20d6dc5224e01943c2f9aa",
+      "day": 2,
+      "date": null
+    },
+    {
+      "id": "2b59aa34a5355b48",
+      "fingerprint": "name a club meeting concert or community activity on reveres december 2026 school calendars",
+      "signature": "event|district-events|97996a191e177eeb82c56005f01a4b894806ec1717bd6237ad65831723e3d2c1",
+      "day": 2,
+      "date": null
+    },
+    {
+      "id": "9695c765d5b9b81f",
+      "fingerprint": "name a sport in revere highs 2024 25 guide played on a court field or diamond",
+      "signature": "sport|athletics-play|510fde3f655114182e87810d710a4190825d90c59ccaae794fbfe62dbf8bb680",
+      "day": 2,
+      "date": null
+    },
+    {
+      "id": "9d6de7ed09c0b810",
+      "fingerprint": "from reveres staff directory name a teacher with exactly 4 vowels in their surname counting a e i o and u",
+      "signature": "staff|staff-vowels|633dc99993dba95720ead95bafdac8a4c1ef2e0e81482ffc2e331d54e6a9c47f",
+      "day": 2,
+      "date": null
+    },
+    {
+      "id": "2d4961ce21bf4f21",
+      "fingerprint": "in reveres 2026 27 catalog name a world language course freshmen can take according to its grade listing",
+      "signature": "course|course-access|e96dc3e2be665335c3b8ad703bdd22a99a974939cd2ec37096f6fc0e56f4645c",
+      "day": 2,
+      "date": null
+    },
+    {
+      "id": "a332df9a69ebb1fd",
+      "fingerprint": "name a road with one of reveres four school street addresses",
+      "signature": "road|district-geography|c518d200972e786dc433e89ecdc88a253f803ec86ad9371fb5e15ab3cc30f0a9",
+      "day": 3,
+      "date": null
+    },
+    {
+      "id": "794930a4fd8c7ca7",
+      "fingerprint": "from reveres staff directory name a teacher anywhere in the district with exactly 10 letters in their surname",
+      "signature": "staff|staff-district-surname-length|1b430d94c5fc682f6bc9241233bc3cf4a2f45ee2c62f1e35eebfd68f3d47efa4",
+      "day": 3,
+      "date": null
+    },
+    {
+      "id": "9d756b7cb3be7098",
+      "fingerprint": "from reveres staff directory name a staff member at revere high school whose listed title does not include teacher",
+      "signature": "staff|staff-campus|9d8020e2e61b1df519cf3fd0503de49d1bb5c8d6237b771828a3ecd00c2ff28e",
+      "day": 3,
+      "date": null
+    },
+    {
+      "id": "bbaa5548b49d4f23",
+      "fingerprint": "in reveres 2026 27 catalog name an elective from either the business or the career academy section",
+      "signature": "course|course-cross-catalog|44e2958030940f0aa4fe6fbddb57017948bd362ec77f64d7a7b19403fdf7689f",
+      "day": 3,
+      "date": null
+    },
+    {
+      "id": "297fe1e8ef8b4a2b",
+      "fingerprint": "from revere highs 2024 25 activities guide name a of a sport played on a field or diamond",
+      "signature": "coach|coaches|c66eb138c10248b767d9197049fde990bf1561510f04f14f4b54ecf643d2b3c6",
+      "day": 3,
+      "date": null
+    },
+    {
+      "id": "43f6baabef345c0e",
+      "fingerprint": "from reveres staff directory name a revere middle school music teacher",
+      "signature": "staff|staff-department-campus|0d75d3f0797d179834b29e3b1f7848bf94c519877c6bcd14ed3ad48694ca0f81",
+      "day": 3,
+      "date": null
+    },
+    {
+      "id": "83214bff0a04db9d",
+      "fingerprint": "in reveres 2026 27 catalog name an english elective",
+      "signature": "course|course-department|a5122af8c6dae57389334dbb66b30d6aef2c528b5adf1ad48f60985ebe35928c",
+      "day": 3,
+      "date": null
+    },
+    {
+      "id": "3d039b1d033ac7c1",
+      "fingerprint": "in reveres 2026 27 catalog name a math course",
+      "signature": "course|course-department|aeccb4aac1fa38aedf9378256e2203f2cc3444b0c760eb0d550c680b3c7adaec",
+      "day": 4,
+      "date": null
+    },
+    {
+      "id": "916ae4f9f99372cf",
+      "fingerprint": "from reveres staff directory name a revere teacher whose surname starts with h",
+      "signature": "staff|staff-initial|f61c4a6f8981b64f0e9c935c7626696ec0bc4dcdb60399adf41e9abd05dcb97a",
+      "day": 4,
+      "date": null
+    },
+    {
+      "id": "a34427d693b76073",
+      "fingerprint": "from revere highs 2024 25 activities guide name an activity whose name begins with r or s ignoring the",
+      "signature": "activity|clubs-letters|e0e47201e0b6501950d2a2fac6fe2ca7afb6893d43cc01d58fb05479fadc1897",
+      "day": 4,
+      "date": null
+    },
+    {
+      "id": "dfc6156202d5525b",
+      "fingerprint": "name a listed revere partner focused on community support or school safety",
+      "signature": "partner|district-partners|44e813f2087ba6ee09639b594457201557d257ab6e249094817d4bb8c067a7bb",
+      "day": 4,
+      "date": null
+    },
+    {
+      "id": "82cf4f31767f39a0",
+      "fingerprint": "in reveres 2026 27 catalog name an ap course in science",
+      "signature": "course|course-level-subject|edc8a79c13f5f253a32193b053c96ef7531092c8b0301a21246449b77e0a1aff",
+      "day": 4,
+      "date": null
+    },
+    {
+      "id": "2341d3a66e58faba",
+      "fingerprint": "from reveres staff directory name a revere high school math teacher",
+      "signature": "staff|staff-department-campus|85ff1f846165c93e9bedfde18d4cfbb8abf6bac7cbb16379c63c906304afe518",
+      "day": 4,
+      "date": null
+    },
+    {
+      "id": "f35e82cf9664d427",
+      "fingerprint": "from reveres staff directory name a staff member with director in their title",
+      "signature": "staff|staff-district-role|0e56b65af1c6e335fc527ff7dacae6175228ed748c00755bb38399bd25e48b5e",
+      "day": 4,
+      "date": null
+    },
+    {
+      "id": "1c5e487f5c1cc1cc",
+      "fingerprint": "from reveres staff directory name a teacher anywhere in the district with exactly 6 letters in their surname",
+      "signature": "staff|staff-district-surname-length|adea62b785727c242253673dc1bccc30d91cce1018ceefde54a2e3563bf0a09f",
+      "day": 5,
+      "date": null
+    },
+    {
+      "id": "2d8cbb7ca7c8fb84",
+      "fingerprint": "from reveres staff directory name a math teacher anywhere in the district",
+      "signature": "staff|staff-subject|44e9f1530eb14131045ab6bac4c656cfb5a74ab24be52e98f8818627026154eb",
+      "day": 5,
+      "date": null
+    },
+    {
+      "id": "fadc65b3c210854d",
+      "fingerprint": "from revere highs 2024 25 activities guide name an academic group or competition team",
+      "signature": "activity|clubs-topics|5bf294ee5cf67a9c5befc3d8cd84dcdb89ea1011a92af2d33d63292559ca054b",
+      "day": 5,
+      "date": null
+    },
+    {
+      "id": "40c6bc049f1dee4e",
+      "fingerprint": "in reveres 2026 27 catalog name a music course freshmen can take according to its grade listing",
+      "signature": "course|course-access|580ec91a21333696c18b49f634dd8631b99e02d86164bc49dbf56f08084144c7",
+      "day": 5,
+      "date": null
+    },
+    {
+      "id": "28e6093cf299c42c",
+      "fingerprint": "in reveres 2026 27 catalog name a math course with at least three words in its title ignoring the word the",
+      "signature": "course|course-title|f2d2cc794bce25bdd58ff108f2550fd2071d647c3267e628eab150208cc9eb9b",
+      "day": 5,
+      "date": null
+    },
+    {
+      "id": "22753c708a9725c7",
+      "fingerprint": "from revere highs 2024 25 activities guide name a of a court sport",
+      "signature": "coach|coaches|67a907a70d967685255b05498abb4675308433069f69aa4e1cb77c34fc22e6b9",
+      "day": 5,
+      "date": null
+    },
+    {
+      "id": "65082df84c08da47",
+      "fingerprint": "in reveres 2026 27 catalog name an honors course in math science or technology",
+      "signature": "course|course-level-subject|8b6a244faa89c6021ea36b664cb841c2ef35474d8da56a558c70c0c33254e3be",
+      "day": 5,
+      "date": null
+    },
+    {
+      "id": "4ca1da21c1dfb87f",
+      "fingerprint": "from reveres staff directory name an eighth grade teacher",
+      "signature": "staff|staff-grade|247a5e3f9e2577a19845dfe6d45c36703b3024d490f104b18e7d032764d138e6",
+      "day": 6,
+      "date": null
+    },
+    {
+      "id": "54338ea8adcb32da",
+      "fingerprint": "from revere highs 2024 25 activities guide name an activity with exactly two words in its title ignoring the",
+      "signature": "activity|clubs-words|2c2ea8ca95582c63bfc3ab0b8786e5dc3b4625235972c147efa0d2f63e24a12b",
+      "day": 6,
+      "date": null
+    },
+    {
+      "id": "76855f635f23aeae",
+      "fingerprint": "from reveres staff directory name a teacher at richfield elementary",
+      "signature": "staff|staff-campus|4cf19354f8b4729f139ce2bfde4d8e060165dffdf90784213c21e156f62ad888",
+      "day": 6,
+      "date": null
+    },
+    {
+      "id": "9cc10dab0813b2c8",
+      "fingerprint": "in reveres 2026 27 catalog name a world language course that lasts two semesters",
+      "signature": "course|course-length|5ebc85b4177d6880df270cd2ceca8f56fdd60c4afff9e90ca86d573e8366a48c",
+      "day": 6,
+      "date": null
+    },
+    {
+      "id": "4f390071c936bf3d",
+      "fingerprint": "in reveres 2026 27 catalog name a visual arts course with at least three words in its title ignoring the word the",
+      "signature": "course|course-title|ce0088f3e60dba2d9ec6855b6d93b20e032b82f08ec19510e00b120dea85604e",
+      "day": 6,
+      "date": null
+    },
+    {
+      "id": "3494af7aef72ec98",
+      "fingerprint": "from reveres staff directory name a teacher anywhere in the district with exactly 9 letters in their surname",
+      "signature": "staff|staff-district-surname-length|a1dae5f90bd40b7f8dba1d754573aebccd6c173cae5e2aaab77eea6e8ac07e4b",
+      "day": 6,
+      "date": null
+    },
+    {
+      "id": "2a2226d460ee3073",
+      "fingerprint": "name a student performance or performance audition on a revere school calendar in december 2026",
+      "signature": "event|district-events|ae14e6f8bba95d71026456f8b4f8ddaec528825e661214fefb71ac1ae381244c",
+      "day": 6,
+      "date": null
+    },
+    {
+      "id": "eb1584e3c1c6932f",
+      "fingerprint": "name a school that moved into the suburban league after revere joined in 1958 as listed in the districts league history",
+      "signature": "league|league-history|3ac290f77455928e87067b1f35fecca93fb45be384ee8cf865363a7a0dbd37b3",
+      "day": 7,
+      "date": null
+    },
+    {
+      "id": "36604c6c420f80ca",
+      "fingerprint": "from reveres staff directory name a custodian at richfield elementary",
+      "signature": "staff|staff-roles|1004238ce4598c02497cedb7f69e0b73b9cf9f82ee9baf59d339031d59cb822c",
+      "day": 7,
+      "date": null
+    },
+    {
+      "id": "e0032950de72e6f6",
+      "fingerprint": "from reveres staff directory name a revere high school social studies teacher",
+      "signature": "staff|staff-department-campus|2c1fe7108d2afc192d1e43a651858eae3615ceed455822aff086d4aa369f1da3",
+      "day": 7,
+      "date": null
+    },
+    {
+      "id": "fcd4d2f0a5380b69",
+      "fingerprint": "name one of revere local schools four school buildings",
+      "signature": "school|district-schools|c7438b5ad4cab8a2ac74afa5851360a5949249c0a9882a46ab3441c46169a6c8",
+      "day": 7,
+      "date": null
+    },
+    {
+      "id": "b33c2910a6bcd6ea",
+      "fingerprint": "from reveres staff directory name a principal or assistant principal at one of the four schools",
+      "signature": "staff|staff-district-role|c3bbb6c5a8a8d5c06002380c36efc7de616c4291283efba70dfcd9fd5ce9e241",
+      "day": 7,
+      "date": null
+    },
+    {
+      "id": "05c10ff260581aaf",
+      "fingerprint": "in reveres 2026 27 catalog name a math course that lasts two semesters",
+      "signature": "course|course-length|b8a0afb03d4a4f5321022a321b4d6729cb694481b73f7d26a8e50c22c7307ddb",
+      "day": 7,
+      "date": null
+    },
+    {
+      "id": "0bbdedef46532ec3",
+      "fingerprint": "in reveres 2026 27 catalog name a course worth exactly a quarter credit",
+      "signature": "course|course-cross-catalog|66251fe2ea6171d3b2ecd4a35c6c8a945f3d1d738e19254b0fa9f007426f61d5",
+      "day": 7,
+      "date": null
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { questionsFrom } from './questions.mjs';
+import { rankAnswers } from '../src/game.js';
+import { seasonConfig } from '../season.config.js';
+
+const count = process.argv.includes('--first-week') ? 7 : seasonConfig.days;
+const { facts, sources } = JSON.parse(readFileSync(new URL('../data/facts.json', import.meta.url), 'utf8'));
+const difficulties = ['easy', 'medium', 'hard'];
+const all = questionsFrom(facts);
+const shortId = text => createHash('sha256').update(text).digest('hex').slice(0, 16);
+const random = seed => () => ((seed = (Math.imul(seed, 1664525) + 1013904223) | 0) >>> 0) / 4294967296;
+const shuffle = (items, rand) => items.map(item => [rand(), item]).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
+const family = q => q.group.startsWith('staff') ? 'staff' : q.group.startsWith('course') ? 'course' : 'other';
+
+function makeSchedule() {
+  const essential = all.filter(q => q.category !== 'Name challenge');
+  const nameChoices = all.filter(q => q.category === 'Name challenge' && !['staff-surname-range', 'staff-surname-length'].includes(q.group));
+  const leftover = all.filter(q => q.category === 'Name challenge' && !nameChoices.includes(q));
+  const choose = random(8721843);
+  const priority = [...essential, ...shuffle(nameChoices, choose), ...shuffle(leftover, choose)];
+  const chosen = priority.slice(0, seasonConfig.days * 7);
+  if (chosen.length !== seasonConfig.days * 7) throw new Error('Not enough distinct verified questions for the season.');
+  const totals = Object.fromEntries(difficulties.map(level => [level, chosen.filter(q => q.difficulty === level).length]));
+
+  for (let attempt = 0; attempt < 350; attempt++) {
+    const rand = random(19487 + attempt * 9151);
+    const slots = Array.from({ length: seasonConfig.days }, () => ({ easy: 1, medium: 2, hard: 1 }));
+    let left = Object.fromEntries(difficulties.map(level => [level, totals[level] - slots.reduce((sum, slot) => sum + slot[level], 0)]));
+    if (Object.values(left).some(n => n < 0)) throw new Error('Difficulty allocation cannot fill thirty balanced Dives.');
+    let quotasWork = true;
+    for (const slot of shuffle(slots, rand)) {
+      for (let open = 0; open < 3; open++) {
+        const eligible = shuffle(difficulties, rand).filter(level => left[level] > 0 && slot[level] < (level === 'medium' ? 4 : 3));
+        if (!eligible.length) { quotasWork = false; break; }
+        const [level] = eligible.sort((a, b) => left[b] - left[a]);
+        slot[level]++;
+        left[level]--;
+      }
+      if (!quotasWork) break;
+    }
+    if (!quotasWork || Object.values(left).some(n => n)) continue;
+    const days = slots.map(quota => ({ quota, list: [] }));
+    let success = true;
+    const popularity = Object.fromEntries([...new Set(chosen.map(q => q.category))].map(category => [category, chosen.filter(q => q.category === category).length]));
+    const queue = shuffle(chosen, rand).sort((a, b) => popularity[b.category] - popularity[a.category]);
+    for (const question of queue) {
+      const related = family(question);
+      const candidates = days.filter(({quota, list}) => quota[question.difficulty] > 0 &&
+        !list.some(q => q.category === question.category || q.group === question.group) &&
+        list.filter(q => family(q) === related).length < (related === 'other' ? 4 : 3));
+      if (!candidates.length) { success = false; break; }
+      const [target] = shuffle(candidates, rand).sort((a, b) =>
+        a.list.filter(q => family(q) === related).length - b.list.filter(q => family(q) === related).length ||
+        a.list.length - b.list.length);
+      target.list.push(question);
+      target.quota[question.difficulty]--;
+    }
+    if (success) return days.map(({list}) => shuffle(list, rand));
+  }
+  throw new Error('Could not allocate thirty balanced, diverse Dives.');
+}
+
+function serialize(question, slot) {
+  const id = shortId(question.signature);
+  const preference = new Map(question.prefer.map((name, i) => [name, 100 - i]));
+  const familiarity = item => preference.get(item.name) ?? item.familiarity;
+  const answers = rankAnswers([...question.answers].sort((a, b) => familiarity(b) - familiarity(a) ||
+    shortId(id + a.id).localeCompare(shortId(id + b.id), 'en')));
+  return {
+    id, day: slot, prompt: question.prompt, category: question.category, difficulty: question.difficulty,
+    signature: question.signature, fingerprint: question.fingerprint,
+    verified: [...new Set(answers.map(a => sources[a.source].verified))].sort().at(-1),
+    sources: [...new Set(answers.flatMap(a => [a.source, ...(a.also ?? [])]))].sort(),
+    answers: answers.map(({ name, aliases, tier, id }) => ({ name, aliases, tier, fact: id }))
+  };
+}
+
+const days = makeSchedule().slice(0, count).map((list, i) => list.map(question => serialize(question, i + 1)));
+const previewPrompts = [
+  'Name a sport in Revere High’s 2024–25 guide that does not use a ball.',
+  'In Revere’s 2026–27 catalog, name a math course.',
+  'From Revere High’s 2024–25 activities guide, name a student leadership organization or class council.',
+  'From Revere’s staff directory, name a fifth-grade teacher.',
+  'In Revere’s 2026–27 catalog, name an AP course outside the science department.',
+  'Name one of Revere Local Schools’ four school buildings.',
+  'Name a high school Revere was scheduled to face in basketball on the district’s December 2026 calendar.'
+];
+const preview = previewPrompts.map(prompt => {
+  const question = all.find(q => q.prompt === prompt);
+  if (!question) throw new Error('Missing preview question: ' + prompt);
+  return serialize(question, null);
+});
+const banner = '// Generated by scripts/build-season.mjs. Edit the factual records or question rules instead.\n';
+writeFileSync(new URL('../data/bank.js', import.meta.url),
+  banner + 'export const diveBank = ' + JSON.stringify(days.map(day => day.map(({ id, prompt, category, difficulty, answers }) =>
+    ({ id, prompt, category, difficulty, answers: answers.map(({ fact, ...answer }) => answer) })))) + ';\n' +
+  'export const previewBank = ' + JSON.stringify(preview.map(({id,prompt,category,difficulty,answers}) =>
+    ({id,prompt,category,difficulty,answers: answers.map(({ fact, ...answer }) => answer)}))) + ';\n');
+const date = i => seasonConfig.launchDate ? new Date(Date.parse(seasonConfig.launchDate + 'T00:00:00Z') + i * 86400000).toISOString().slice(0,10) : null;
+const schedule = {
+  season: 1, timeZone: seasonConfig.timeZone, launchDate: seasonConfig.launchDate,
+  dives: days.map((questions, i) => ({ number: i + 1, date: date(i), questions })),
+  registry: days.flat().map(({ id, fingerprint, signature, day }) => ({ id, fingerprint, signature, day, date: date(day - 1) }))
+};
+writeFileSync(new URL('../data/schedule.json', import.meta.url), JSON.stringify(schedule, null, 2) + '\n');
+console.log('Prepared ' + days.length + ' Dives and ' + days.flat().length + ' sourced questions.');

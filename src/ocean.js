@@ -132,8 +132,8 @@ export class Ocean {
     const plunge = this.tween && !this.reduce() ? 1 : 0;
     const camera = depth * .24;
     const background = ctx.createLinearGradient(0, 0, 0, h);
-    background.addColorStop(0, 'hsl(' + (202 + deep * 25) + ', 71%, ' + (27 - deep * 17) + '%)');
-    background.addColorStop(.39, 'hsl(' + (209 + deep * 14) + ', 77%, ' + (18 - deep * 9) + '%)');
+    background.addColorStop(0, 'hsl(' + (216 + deep * 13) + ', 71%, ' + (27 - deep * 17) + '%)');
+    background.addColorStop(.39, 'hsl(' + (220 + deep * 9) + ', 77%, ' + (18 - deep * 9) + '%)');
     background.addColorStop(1, '#020916');
     ctx.fillStyle = background;
     ctx.fillRect(0, 0, w, h);
@@ -141,7 +141,7 @@ export class Ocean {
     const topY = Math.max(-h, -camera * .5);
     const halo = ctx.createRadialGradient(lightX, topY, 1, lightX, topY, Math.max(w * .68, h * .7));
     halo.addColorStop(0, 'rgba(117,233,250,' + (.68 - deep * .52) + ')');
-    halo.addColorStop(.43, 'rgba(40,139,191,' + (.27 - deep * .12) + ')');
+    halo.addColorStop(.43, 'rgba(34,103,219,' + (.27 - deep * .12) + ')');
     halo.addColorStop(1, 'rgba(0,33,71,0)');
     ctx.fillStyle = halo;
     ctx.fillRect(0, 0, w, h);
