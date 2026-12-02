@@ -4,7 +4,7 @@ Revillion is an unofficial student-created trivia game about Revere Local School
 
 ## Play the development preview
 
-Download `Revillion.html` from the [development preview release](https://github.com/PeterPablo5007/Revillion/releases/tag/development-preview) and open it in a browser. It includes the game, trivia, artwork, fonts, and sound effects in one file. For local development, run `npm run serve` and visit `http://localhost:3000/`.
+Download the [development preview ZIP](https://github.com/PeterPablo5007/Revillion/raw/refs/heads/main/downloads/Revillion.zip), unzip it, and open `Revillion.html` in a browser. It includes the game, trivia, artwork, fonts, and sound effects in one file. For local development, run `npm run serve` and visit `http://localhost:3000/`.
 
 ## Season One
 
