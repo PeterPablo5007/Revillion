@@ -5,7 +5,6 @@ import { Sound } from './sound.js';
 import { dailyDive, easternDate, nextMidnight, offsetDate, preview, seasonStatus } from './schedule.js';
 import { activeKey, getPreferences, personalStats, read, restore, save, write } from './storage.js';
 import { answerCountText, answerStatsEnabled, reportAnswerStats } from './answer-stats.js';
-import { mountAds } from './ads.js';
 import { seasonConfig } from '../season.config.js';
 
 const screen = document.querySelector('#screen');
@@ -512,7 +511,6 @@ addEventListener('storage', event => {
 });
 
 preferences();
-mountAds(screen);
 const activeId = read(activeKey);
 const activeDive = activeId === preview.id ? preview : typeof activeId === 'string' && /^s1-\d{4}-\d{2}-\d{2}$/.test(activeId)
   ? dailyDive(activeId.slice(3)) : null;

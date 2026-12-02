@@ -26,14 +26,6 @@ On the public site, a finished official Dive sends the date, its anonymous recei
 
 The Revillion Answer Stats Site keeps the `answer_counts` and `daily_totals` tables for later rarity review. Divide each answer's picks by the number of completed Dives for that date and check sample size before adjusting rankings. Published scores stay fixed.
 
-## Ads
-
-Two display ad placements sit below the home screen and one sits below Dive Complete. They are disabled until an approved publisher and three distinct responsive display ad units are configured in `season.config.js`.
-
-During AdSense setup, use the site hostname `peterpablo5007.github.io` and follow Google's verification instructions. If you verify by meta tag, add the tag Google provides to the homepage it asks you to verify. Serve any required `ads.txt` at the hostname root. [AdSense site setup](https://support.google.com/adsense/answer/12169212)
-
-When the site is ready to serve ads, keep Auto ads off and set `ads` to an object with `publisherId` containing the public `ca-pub-…` ID and `homeFirst`, `homeSecond`, and `results` containing the three ad unit IDs as strings. Complete the privacy disclosures and consent setup required by your ad provider before enabling ad serving. [Display ad units](https://support.google.com/adsense/answer/9274025) · [Auto ads settings](https://support.google.com/adsense/answer/9305577)
-
 ## Checks and source
 
 - `npm test` checks answer matching, timer and scoring rules, season scheduling, question provenance and uniqueness, and local progress.
