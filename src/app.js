@@ -1,6 +1,8 @@
 import { fixture } from '../data/fixtures.js';
 import { advance, GUESS_MS, newDive, reveal, score, submit, tick, TIERS } from './game.js';
 import { icon } from './icons.js';
+import { Ocean } from './ocean.js';
+import { Sound } from './sound.js';
 
 const screen = document.querySelector('#screen');
 const options = document.querySelector('#options');
@@ -12,7 +14,9 @@ const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
 let state = null;
 let timer = 0;
 let prefs = read('preferences', { sound: true });
-let returning = false;
+const brand = document.querySelector('#brand');
+const sound = new Sound(() => prefs.sound);
+const ocean = new Ocean(document.querySelector('#ocean'), reduced);
 
 function read(key, fallback) {
   try { return JSON.parse(localStorage.getItem('revillion:' + key)) ?? fallback; }
@@ -49,6 +53,7 @@ function preferences() {
   muteButton.title = label;
   soundPref.checked = prefs.sound;
   motionPref.checked = reduced();
+  sound.applyPreference();
   document.documentElement.classList.toggle('reduce-motion', reduced());
 }
 
@@ -60,18 +65,27 @@ function updatePrefs(patch) {
 
 settingsButton.innerHTML = icon('settings');
 settingsButton.addEventListener('click', () => options.showModal());
-muteButton.addEventListener('click', () => updatePrefs({ sound: !prefs.sound }));
-soundPref.addEventListener('change', () => updatePrefs({ sound: soundPref.checked }));
+muteButton.addEventListener('click', () => {
+  updatePrefs({ sound: !prefs.sound });
+  sound.unlock();
+});
+soundPref.addEventListener('change', () => {
+  updatePrefs({ sound: soundPref.checked });
+  sound.unlock();
+});
 motionPref.addEventListener('change', () => updatePrefs({ motion: motionPref.checked }));
 motionQuery.addEventListener('change', preferences);
-document.querySelector('#brand').addEventListener('click', () => {
-  returning = !!state && state.phase !== 'done';
-  if (returning) return;
-  home();
-});
+brand.addEventListener('click', home);
+window.visualViewport?.addEventListener('resize', () => {
+  if (document.activeElement?.id === 'answer' && visualViewport.height < innerHeight - 90) {
+    document.querySelector('#guess-form')?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  }
+}, { passive: true });
 
 function home() {
   document.body.dataset.view = 'home';
+  brand.disabled = false;
+  ocean.setDepth(0);
   screen.innerHTML = `
     <section class="launch" aria-labelledby="title">
       <div class="eyebrow season-label"><i></i> SEASON ONE <i></i></div>
@@ -87,6 +101,7 @@ function home() {
       <div><span class="how-icon">${icon('depth')}</span><p><strong>Rare goes deeper</strong><small>Less common answers score more.</small></p></div>
     </section>`;
   document.querySelector('#play').addEventListener('click', () => {
+    sound.unlock();
     state = newDive(fixture);
     renderRound();
   });
@@ -112,6 +127,8 @@ function gameHeader(points) {
 function renderRound() {
   clearInterval(timer);
   document.body.dataset.view = 'game';
+  brand.disabled = true;
+  let shownSeconds = null;
   const question = state.dive.questions[state.round];
   screen.innerHTML = `
     <section class="game-shell">
@@ -136,6 +153,7 @@ function renderRound() {
     const result = submit(state, input.value, Date.now());
     if (result === 'accepted') return descent();
     if (result === 'invalid') {
+      sound.play('wrong');
       input.value = '';
       input.classList.remove('invalid');
       void input.offsetWidth;
@@ -146,44 +164,67 @@ function renderRound() {
   });
   updateTimer();
   if (state.phase === 'preview' || state.phase === 'guess') timer = setInterval(updateTimer, 50);
-}
 
-function updateTimer() {
-  const now = Date.now();
-  const previous = state.phase;
-  if (tick(state, now) === 'accepted') return descent();
-  const guessing = state.phase === 'guess';
-  const remaining = Math.max(0, (guessing ? state.deadline : state.previewEnd) - now);
-  const input = document.querySelector('#answer');
-  if (guessing && input.disabled) {
-    input.disabled = false;
-    document.querySelector('#dive').disabled = false;
-    document.querySelector('#round-hint').textContent = 'Unlimited guesses. The first accepted answer counts.';
-    if (matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
+  function updateTimer() {
+    const now = Date.now();
+    if (tick(state, now) === 'accepted') return descent();
+    const guessing = state.phase === 'guess';
+    const remaining = Math.max(0, (guessing ? state.deadline : state.previewEnd) - now);
+    const input = document.querySelector('#answer');
+    if (guessing && input.disabled) {
+      input.disabled = false;
+      document.querySelector('#dive').disabled = false;
+      document.querySelector('#round-hint').textContent = 'Unlimited guesses. The first accepted answer counts.';
+      if (matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
+    }
+    const seconds = Math.ceil(remaining / 1000);
+    if (shownSeconds !== seconds) {
+      document.querySelector('#timer-label').textContent = guessing ? 'TIME LEFT' : 'GET READY';
+      document.querySelector('#seconds').textContent = String(seconds).padStart(2, '0');
+      if (!guessing || seconds === 25 || seconds <= 5) sound.play(!guessing ? 'ready' : seconds === 25 ? 'start' : 'hurry');
+      shownSeconds = seconds;
+    }
+    document.querySelector('#timer-bar').style.transform = 'scaleX(' + remaining / (guessing ? GUESS_MS : 2000) + ')';
+    document.querySelector('#timer').classList.toggle('urgent', guessing && remaining < 6000);
   }
-  if (previous !== state.phase) document.querySelector('#timer').classList.add('live');
-  document.querySelector('#timer-label').textContent = guessing ? 'TIME LEFT' : 'GET READY';
-  document.querySelector('#seconds').textContent = String(Math.ceil(remaining / 1000)).padStart(2, '0');
-  document.querySelector('#timer-bar').style.transform = 'scaleX(' + remaining / (guessing ? GUESS_MS : 2000) + ')';
-  document.querySelector('#timer').classList.toggle('urgent', guessing && remaining < 6000);
 }
 
 function descent() {
   clearInterval(timer);
   const result = state.results.at(-1);
   const total = score(state.results.slice(0, -1));
-  const tier = TIERS[result.tier];
+  if (result.answer) sound.play('correct');
   screen.innerHTML = `<section class="game-shell">${gameHeader(total)}
     <div class="descent-panel">
       <div class="eyebrow"><i></i> ${result.answer ? 'ANSWER LOCKED' : 'TIME EXPIRED'}</div>
       <h1>${result.answer ? escape(result.answer) : 'No answer accepted'}</h1>
-      <div class="descent-meter" aria-hidden="true"><i></i></div>
-      <p class="round-hint">Measuring depth…</p>
+      <div class="depth-readout" id="drop-depth" aria-hidden="true">0 m</div>
+      <div class="descent-meter" aria-hidden="true"><i id="drop-bar"></i>${TIERS.slice(1).map(tier => `<b style="left:${tier.points}%"></b>`).join('')}</div>
+      <p class="round-hint" id="drop-hint">${result.answer ? 'Descending…' : 'Returning to the Dive'}</p>
     </div></section>`;
-  setTimeout(() => {
-    reveal(state);
-    renderReveal();
-  }, reduced() ? 200 : tier.time);
+  const depthReadout = document.querySelector('#drop-depth');
+  const bar = document.querySelector('#drop-bar');
+  const hint = document.querySelector('#drop-hint');
+  let previous = 0;
+  ocean.descend({
+    base: total * 10,
+    tier: result.tier,
+    update(distance, passed) {
+      depthReadout.textContent = Math.floor(distance).toLocaleString('en-US') + ' m';
+      bar.style.transform = 'scaleX(' + distance / 1000 + ')';
+      if (passed > previous) {
+        hint.textContent = 'Passing ' + TIERS[passed].name;
+        hint.style.color = TIERS[passed].color;
+        sound.play('threshold');
+        previous = passed;
+      }
+    },
+    complete() {
+      reveal(state);
+      sound.play(result.tier);
+      renderReveal();
+    }
+  });
 }
 
 function renderReveal() {
@@ -199,7 +240,10 @@ function renderReveal() {
     </div></section>`;
   document.querySelector('#next').addEventListener('click', () => {
     if (!advance(state)) return;
-    if (state.phase === 'done') results();
+    if (state.phase === 'done') {
+      sound.play('finish');
+      results();
+    }
     else renderRound();
   });
   if (matchMedia('(pointer: fine)').matches) document.querySelector('#next').focus({ preventScroll: true });
@@ -207,6 +251,7 @@ function renderReveal() {
 
 function results() {
   document.body.dataset.view = 'results';
+  brand.disabled = false;
   const points = score(state.results);
   screen.innerHTML = `<section class="results" aria-labelledby="result-title">
     <div class="eyebrow">${displayDive(state.dive)} <span>·</span> DEVELOPMENT PREVIEW</div>

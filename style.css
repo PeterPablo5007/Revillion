@@ -142,3 +142,12 @@ dialog input { width: 21px; height: 21px; accent-color: #ff8294; }
   .guess-form .primary { padding: 0 11px; gap: 4px; }
 }
 @media (max-height: 570px) { body[data-view="game"] #screen { justify-content: flex-start; padding-top: 17px; } }
+
+.launch h1 { text-shadow: 0 3px 0 #96c8e033, 0 7px 38px #061329e0; }
+.launch h1 span { text-shadow: 0 0 24px #fa637c60; }
+.depth-readout { color: #b6e9ff; font: 700 29px var(--mono); font-variant-numeric: tabular-nums; }
+.descent-meter { position: relative; overflow: visible; width: min(255px, 85%); margin-bottom: 1px; }
+.descent-meter i { width: 100%; transform: scaleX(0); transform-origin: left; animation: none; }
+.descent-meter b { position: absolute; height: 9px; top: -3px; width: 1px; background: #c2e8ff85; }
+.reveal-panel .rarity-emblem { animation: emblem .5s cubic-bezier(.12,.8,.22,1.5) both; }
+@keyframes emblem { from { opacity: 0; transform: scale(.72) rotate(-14deg); } }
