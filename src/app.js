@@ -89,7 +89,7 @@ function currentKey(status) {
 
 function launchTiming(status) {
   if (status.next) {
-    const label = status.kind === 'active' ? 'Next Dive in' : 'Season starts in';
+    const label = status.kind === 'active' ? (status.dive.number === seasonConfig.days ? 'Season ends in' : 'Next Dive in') : 'Season starts in';
     return '<span class="launch-timing"><span class="pulse"></span> ' + label +
       ' <b data-countdown="' + status.next + '">' + countdownText(status.next, Date.now()) + '</b></span>';
   }
@@ -203,7 +203,7 @@ function wallClock() {
   if (coming && !state.dive.preview) {
     coming.textContent = status.kind === 'ended' ? 'Season One complete'
       : status.today !== state.dive.date ? 'A new Dive is available'
-      : 'Next Dive in ' + countdownText(nextMidnight(now), now);
+      : (state.dive.number === seasonConfig.days ? 'Season ends in ' : 'Next Dive in ') + countdownText(nextMidnight(now), now);
   }
 }
 
