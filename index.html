@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#071b30">
+  <meta name="description" content="Revillion is an unofficial Revere trivia game. Seven rounds, one daily Dive.">
+  <title>Revillion — Season One</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <canvas id="ocean" aria-hidden="true"></canvas>
+  <div id="app">
+    <header class="topbar">
+      <button class="brand" id="brand" aria-label="Revillion home"><img src="./mark.svg" alt=""><span>REVILLION</span></button>
+      <div class="top-actions">
+        <button type="button" class="icon-button" id="mute" aria-label="Mute sound" title="Mute sound"></button>
+        <button type="button" class="icon-button" id="settings" aria-label="Settings" title="Settings"></button>
+      </div>
+    </header>
+    <main id="screen"></main>
+    <footer class="page-footer">
+      <span>Unofficial student-created game · Revere Local Schools, Ohio</span>
+      <span class="footer-season">REVILLION / S01</span>
+    </footer>
+  </div>
+  <dialog id="options">
+    <form method="dialog">
+      <div class="dialog-head"><h2>Settings</h2><button class="icon-button close-button" aria-label="Close settings" autofocus>×</button></div>
+      <label><span>Sound effects</span><input type="checkbox" id="sound-pref" role="switch"></label>
+      <label><span>Reduce motion</span><input type="checkbox" id="motion-pref" role="switch"></label>
+    </form>
+  </dialog>
+  <noscript>Revillion requires JavaScript to play.</noscript>
+</body>
+</html>
