@@ -5,8 +5,8 @@ import { diveBank, previewBank } from '../data/bank.js';
 import { seasonConfig } from '../season.config.js';
 import { activeWindow, easternDate, midnight, nextMidnight, offsetDate, dailyDive, seasonStatus } from '../src/schedule.js';
 import { personalStats, save, restore, read, progressKey, activeKey } from '../src/storage.js';
-import { newDive, submit, tick } from '../src/game.js';
-import { normalize } from '../src/match.js';
+import { newDive, rankedQuestion, score, submit, tick } from '../src/game.js';
+import { matchAnswer, normalize } from '../src/match.js';
 
 const fullBank = Array.from({ length: 30 }, (_, i) => diveBank[i] ?? diveBank[i % diveBank.length]);
 const config = { ...seasonConfig, launchDate: '2026-03-07' };
@@ -98,6 +98,55 @@ test('saved progress restores the original deadline and rejects stale writers', 
   assert.equal(restore(dive), null);
   assert.equal(save(newDive(dive)), true);
   delete globalThis.localStorage;
+});
+
+test('question examples are Freshman answers or only show how the rule works', () => {
+  const questions = [...diveBank.flat(), ...previewBank];
+  const examples = questions.filter(question => question.example);
+  assert.ok(examples.some(question => question.example.tier === 0));
+  assert.deepEqual(previewBank[2].example, { guess: 'Student Council', text: 'Student Council', tier: 1 });
+  for (const rankingVersion of [1, 2]) {
+    const dive = { questions };
+    for (const [index] of questions.entries()) {
+      const { example, answers, prompt } = rankedQuestion({ dive, rankingVersion }, index);
+      if (!example) continue;
+      assert.ok(example.tier === 0 || example.tier === 1, prompt);
+      for (const value of [example.guess, example.text]) {
+        assert.equal(matchAnswer(value, answers)?.tier ?? 0, example.tier, prompt);
+      }
+    }
+  }
+});
+
+test('saved Dives keep their original rarities and new Dives use the reviewed rankings', () => {
+  const storage = new Map();
+  globalThis.localStorage = { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) };
+  try {
+    const dive = { id: 'verified-preview-1', questions: previewBank };
+    const original = newDive(dive, 0);
+    original.rankingVersion = 1;
+    tick(original, original.previewEnd);
+    assert.equal(submit(original, 'Swimming', original.previewEnd), 'accepted');
+    const current = newDive(dive, 0);
+    tick(current, current.previewEnd);
+    assert.equal(submit(current, 'Swimming', current.previewEnd), 'accepted');
+    assert.equal(score(original.results), 100);
+    assert.equal(score(current.results), 30);
+
+    save(original);
+    const key = 'revillion:' + progressKey(dive.id);
+    const oldRecord = JSON.parse(storage.get(key));
+    delete oldRecord.rankingVersion;
+    storage.set(key, JSON.stringify(oldRecord));
+    const resumed = restore(dive);
+    assert.equal(score(resumed.results), 100);
+    assert.equal(rankedQuestion(resumed).answers.find(answer => answer.name === 'Swimming')?.tier, 5);
+    current.revision = resumed.revision;
+    save(current);
+    assert.equal(score(restore(dive).results), 30);
+  } finally {
+    delete globalThis.localStorage;
+  }
 });
 
 test('statistics measure daily streaks without letting a gap erase records', () => {

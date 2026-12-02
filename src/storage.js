@@ -1,4 +1,4 @@
-import { score, TIERS } from './game.js';
+import { rankedQuestion, RANKING_VERSION, score, TIERS } from './game.js';
 import { offsetDate } from './schedule.js';
 
 const namespace = 'revillion:';
@@ -26,24 +26,26 @@ export function restore(dive) {
   if (!early && !['descent', 'reveal', 'done'].includes(data.phase)) return null;
   if (!Array.isArray(data.results) || data.results.length !== data.round + (early ? 0 : 1) ||
       (data.phase === 'done' && data.results.length !== dive.questions.length)) return null;
+  const rankingVersion = data.rankingVersion ?? 1;
+  if (rankingVersion !== 1 && rankingVersion !== RANKING_VERSION) return null;
   const valid = data.results.every((result, i) => result && Number.isInteger(result.tier) &&
     TIERS[result.tier] && (result.tier === 0 ? result.answer === null :
-      dive.questions[i].answers.some(a => a.tier === result.tier && a.name === result.answer)));
+      rankedQuestion({ dive, rankingVersion }, i).answers.some(a => a.tier === result.tier && a.name === result.answer)));
   if (!valid) return null;
   return {
-    dive, phase: data.phase, round: data.round, results: data.results,
+    dive, rankingVersion, phase: data.phase, round: data.round, results: data.results,
     previewEnd: data.previewEnd, deadline: data.deadline, input: typeof data.input === 'string' ? data.input.slice(0, 100) : '',
     revision: data.revision
   };
 }
 
 export function save(state) {
-  const { dive, phase, round, results, previewEnd, deadline, input } = state;
+  const { dive, rankingVersion, phase, round, results, previewEnd, deadline, input } = state;
   const key = progressKey(dive.id);
   const previous = restore(dive);
   if ((previous?.revision ?? 0) > (state.revision ?? 0)) return false;
   state.revision = (state.revision ?? 0) + 1;
-  write(key, { version: 1, revision: state.revision, phase, round, results, previewEnd, deadline, input,
+  write(key, { version: 1, rankingVersion, revision: state.revision, phase, round, results, previewEnd, deadline, input,
     questions: dive.questions.map(q => q.id) });
   if (phase !== 'done') write(activeKey, dive.id);
   else if (read(activeKey) === dive.id) write(activeKey, null);

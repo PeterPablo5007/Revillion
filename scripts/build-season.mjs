@@ -1,7 +1,9 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { questionsFrom } from './questions.mjs';
+import { familiarityFor } from './rankings.mjs';
 import { rankAnswers } from '../src/game.js';
+import { matchAnswer } from '../src/match.js';
 import { seasonConfig } from '../season.config.js';
 
 const count = process.argv.includes('--first-week') ? 7 : seasonConfig.days;
@@ -13,16 +15,16 @@ const random = seed => () => ((seed = (Math.imul(seed, 1664525) + 1013904223) | 
 const shuffle = (items, rand) => items.map(item => [rand(), item]).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
 const family = q => q.group.startsWith('staff') ? 'staff' : q.group.startsWith('course') ? 'course' : 'other';
 
-const previewPrompts = [
-  'Name a sport in Revere High’s 2024–25 guide that does not use a ball.',
-  'In Revere’s 2026–27 catalog, name a math course.',
-  'From Revere High’s 2024–25 activities guide, name a student leadership organization or class council.',
-  'From Revere’s staff directory, name a fifth-grade teacher.',
-  'In Revere’s 2026–27 catalog, name an AP course outside the science department.',
-  'Name one of Revere Local Schools’ four school buildings.',
-  'Name a high school Revere was scheduled to face in basketball on the district’s December 2026 calendar.'
+const previewIds = [
+  '0cba271c81af2549', // Non-ball sports
+  '3d039b1d033ac7c1', // Math classes
+  '4bb98c1c804184ec', // Student leadership groups
+  '7fd1d8d70a766e8e', // Fifth-grade teachers
+  '30aae20d36ba31c5', // AP outside science
+  'fcd4d2f0a5380b69', // Revere schools
+  '396afb1d9171de59'  // December basketball opponents
 ];
-const seasonQuestions = all.filter(q => !previewPrompts.includes(q.prompt));
+const seasonQuestions = all.filter(q => !previewIds.includes(shortId(q.signature)));
 
 function makeSchedule() {
   const essential = seasonQuestions.filter(q => q.category !== 'Name challenge');
@@ -72,33 +74,55 @@ function makeSchedule() {
   throw new Error('Could not allocate thirty balanced, diverse Dives.');
 }
 
+function chooseExample(question, answers) {
+  const sample = question.example;
+  if (!sample) return undefined;
+  if (sample !== 'freshman' && !matchAnswer(sample.guess, answers) && !matchAnswer(sample.text, answers)) {
+    return { ...sample, tier: 0 };
+  }
+  // A rule example that autocorrects to a real answer is replaced by a known Freshman answer.
+  const freshman = answers.find(answer => answer.tier === 1 && matchAnswer(answer.name, answers)?.tier === 1);
+  if (!freshman) throw new Error('No safe example for: ' + question.prompt);
+  return { guess: freshman.name, text: freshman.name, tier: 1 };
+}
+
 function serialize(question, slot) {
   const id = shortId(question.signature);
   const preference = new Map(question.prefer.map((name, i) => [name, 100 - i]));
-  const familiarity = item => preference.get(item.name) ?? item.familiarity;
-  const answers = rankAnswers([...question.answers].sort((a, b) => familiarity(b) - familiarity(a) ||
+  const originalFamiliarity = item => preference.get(item.name) ?? item.familiarity;
+  const original = rankAnswers([...question.answers].sort((a, b) => originalFamiliarity(b) - originalFamiliarity(a) ||
     shortId(id + a.id).localeCompare(shortId(id + b.id), 'en')));
+  const originalTiers = new Map(original.map(answer => [answer.id, answer.tier]));
+  const apQuestion = question.category === 'Advanced Placement' || question.answers.every(answer => answer.ap);
+  const familiarity = item => preference.has(item.name) ? 1000 + preference.get(item.name) : familiarityFor(item, question);
+  const answers = apQuestion ? original : rankAnswers([...question.answers].sort((a, b) =>
+    familiarity(b) - familiarity(a) || a.name.localeCompare(b.name, 'en')));
   return {
-    id, day: slot, prompt: question.prompt, category: question.category, difficulty: question.difficulty,
+    id, day: slot, prompt: question.prompt, context: question.context, example: chooseExample(question, answers),
+    category: question.category, difficulty: question.difficulty,
     signature: question.signature, fingerprint: question.fingerprint,
     verified: [...new Set(answers.map(a => sources[a.source].verified))].sort().at(-1),
     sources: [...new Set(answers.flatMap(a => [a.source, ...(a.also ?? [])]))].sort(),
-    answers: answers.map(({ name, aliases, tier, id }) => ({ name, aliases, tier, fact: id }))
+    answers: answers.map(({ name, aliases, tier, id }) => {
+      const previousTier = originalTiers.get(id);
+      return { name, aliases, tier, previousTier: previousTier === tier ? undefined : previousTier, fact: id };
+    })
   };
 }
 
 const days = makeSchedule().slice(0, count).map((list, i) => list.map(question => serialize(question, i + 1)));
-const preview = previewPrompts.map(prompt => {
-  const question = all.find(q => q.prompt === prompt);
-  if (!question) throw new Error('Missing preview question: ' + prompt);
+const preview = previewIds.map(id => {
+  const question = all.find(q => shortId(q.signature) === id);
+  if (!question) throw new Error('Missing preview question: ' + id);
   return serialize(question, null);
 });
+function publicQuestion({ id, prompt, context, example, category, difficulty, answers }) {
+  return { id, prompt, context, example, category, difficulty, answers: answers.map(({ fact, ...answer }) => answer) };
+}
 const banner = '// Generated by scripts/build-season.mjs. Edit the factual records or question rules instead.\n';
 writeFileSync(new URL('../data/bank.js', import.meta.url),
-  banner + 'export const diveBank = ' + JSON.stringify(days.map(day => day.map(({ id, prompt, category, difficulty, answers }) =>
-    ({ id, prompt, category, difficulty, answers: answers.map(({ fact, ...answer }) => answer) })))) + ';\n' +
-  'export const previewBank = ' + JSON.stringify(preview.map(({id,prompt,category,difficulty,answers}) =>
-    ({id,prompt,category,difficulty,answers: answers.map(({ fact, ...answer }) => answer)}))) + ';\n');
+  banner + 'export const diveBank = ' + JSON.stringify(days.map(day => day.map(publicQuestion))) + ';\n' +
+  'export const previewBank = ' + JSON.stringify(preview.map(publicQuestion)) + ';\n');
 const date = i => seasonConfig.launchDate ? new Date(Date.parse(seasonConfig.launchDate + 'T00:00:00Z') + i * 86400000).toISOString().slice(0,10) : null;
 const schedule = {
   season: 1, timeZone: seasonConfig.timeZone, launchDate: seasonConfig.launchDate,

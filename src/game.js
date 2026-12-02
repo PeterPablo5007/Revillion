@@ -3,6 +3,7 @@ import { matchAnswer } from './match.js';
 export const PREVIEW_MS = 2000;
 export const GUESS_MS = 25000;
 export const ROUNDS = 7;
+export const RANKING_VERSION = 2;
 export const TIERS = [
   { name: 'Unanswered', points: 0, time: 320, color: '#93a9bd', emoji: '⬛' },
   { name: 'Freshman', points: 10, time: 800, color: '#d4e2e9', emoji: '⬜' },
@@ -29,15 +30,28 @@ export function rankAnswers(answers) {
 export function newDive(dive, now = Date.now()) {
   if (dive.questions.length !== ROUNDS) throw new Error('A Dive needs seven questions.');
   return {
-    dive, phase: 'preview', round: 0, results: [], input: '',
+    dive, rankingVersion: RANKING_VERSION, phase: 'preview', round: 0, results: [], input: '',
     previewEnd: now + PREVIEW_MS, deadline: now + PREVIEW_MS + GUESS_MS
   };
+}
+
+export function rankedQuestion(state, index = state.round) {
+  const question = state.dive.questions[index];
+  if (state.rankingVersion !== 1) return question;
+
+  const answers = question.answers.map(answer => answer.previousTier === undefined ? answer : { ...answer, tier: answer.previousTier });
+  let example = question.example;
+  if (example?.tier === 1 && !answers.some(answer => answer.name === example.guess && answer.tier === 1)) {
+    const freshman = answers.find(answer => answer.tier === 1);
+    example = freshman ? { guess: freshman.name, text: freshman.name, tier: 1 } : undefined;
+  }
+  return { ...question, answers, example };
 }
 
 export function submit(state, value, now) {
   if (state.phase !== 'guess') return 'locked';
   const timedOut = now >= state.deadline;
-  const answer = matchAnswer(value, state.dive.questions[state.round].answers);
+  const answer = matchAnswer(value, rankedQuestion(state).answers);
   if (!answer && !timedOut) {
     state.input = '';
     return 'invalid';

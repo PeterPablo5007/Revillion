@@ -83,6 +83,9 @@ button, input { -webkit-tap-highlight-color: transparent; }
 .totals small { font-size: 12px; color: var(--muted); }
 .round-panel, .descent-panel, .reveal-panel { text-align: center; min-height: 392px; padding: 38px 0 20px; display: flex; flex-direction: column; align-items: center; }
 .game-shell h1 { font-family: var(--heading); margin: 12px auto 20px; max-width: 730px; font-size: clamp(1.8rem, 5.2vw, 3.2rem); line-height: 1.08; letter-spacing: -.045em; text-wrap: balance; }
+.question-example { margin: 0 0 16px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font-size: 14px; }
+.question-example strong { display: inline-block; margin-right: 5px; color: var(--sky); }
+.round-panel .question-example { margin-top: -5px; }
 .timer { width: min(100%, 243px); display: grid; justify-items: center; gap: 1px; color: #a9e3ff; }
 .timer > span { color: var(--muted); font: 700 12px var(--mono); letter-spacing: .16em; }
 .timer > b { font: 700 clamp(2.5rem, 8vw, 4.6rem)/1.05 var(--mono); letter-spacing: -.09em; padding-right: .09em; }
@@ -128,6 +131,7 @@ button, input { -webkit-tap-highlight-color: transparent; }
 .round-results summary svg { color: var(--sky); transition: transform .18s; }
 .round-results details[open] summary svg { transform: rotate(180deg); }
 .answer-review { padding: 14px clamp(10px, 3vw, 20px) 17px; background: var(--panel); }
+.review-context { margin: 0 0 5px; color: var(--muted); font-size: 12px; }
 .answer-review h2 { margin: 0 0 16px; font: 700 1rem/1.35 var(--heading); }
 .answer-tier + .answer-tier { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 .answer-tier h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 5px; color: var(--answer-tier); font-size: 14px; }

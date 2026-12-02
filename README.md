@@ -1,6 +1,6 @@
 # Revillion
 
-Revillion is an unofficial student-created trivia game about Revere Local Schools in Ohio. Each Dive has seven questions. Read each prompt for two seconds, then take up to 25 seconds to submit a valid answer. The first answer the game recognizes locks in. Less familiar answers earn more points and send you deeper. On the Dive Complete screen, open any question to see its accepted answers by rarity.
+Revillion is an unofficial student-created trivia game about Revere Local Schools in Ohio. Each Dive has seven questions. Read each prompt for two seconds, then take up to 25 seconds to submit a valid answer. Some prompts include a rule example or a Freshman answer. The first answer the game recognizes locks in. Less familiar answers earn more points and send you deeper. On the Dive Complete screen, open any question to see its accepted answers by rarity.
 
 ## Play the development preview
 
@@ -8,7 +8,9 @@ Download the [development preview ZIP](https://github.com/PeterPablo5007/Revilli
 
 ## Season One
 
-The preview has its own seven sourced questions. The official reserve has 210 different questions scheduled across 30 Dives. Each scheduled answer links to a factual record and a verification date in `data/facts.json`. Only Revere Local Schools and The Revere Lantern were used as trivia sources. Rarity reflects estimated familiarity.
+The preview has its own seven sourced questions. The official reserve has 210 different questions scheduled across 30 Dives. Each scheduled answer links to a factual record and a verification date in `data/facts.json`. Only Revere Local Schools and The Revere Lantern were used as trivia sources.
+
+Rarity estimates how likely a Revere High student is to think of an answer to that specific question. The rankings use course pathways, public school roles, activity listings, calendars, and sports coverage. When the available clues give answers equal weight, the game breaks ties consistently. A saved Dive uses the rankings it started with. [Revere High activities](https://rhs.revereschools.org/families) · [District math pathways](https://www.revereschools.org/administration/teaching-and-learning/math-pathways) · [District staff directory](https://www.revereschools.org/staff-embed) · [The Lantern’s sports coverage](https://reverelantern.com/category/sports/)
 
 `season.config.js` ships with `launchDate: null`. Once the owner chooses an official launch date, set it to a future Eastern calendar date in `YYYY-MM-DD` format, run `npm run build:season`, and commit the config and generated data together. Keep the published question order and answer assignments fixed once the season starts.
 

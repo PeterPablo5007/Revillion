@@ -1,4 +1,4 @@
-import { advance, GUESS_MS, newDive, reveal, score, submit, tick, TIERS } from './game.js';
+import { advance, GUESS_MS, newDive, rankedQuestion, reveal, score, submit, tick, TIERS } from './game.js';
 import { icon } from './icons.js';
 import { Ocean } from './ocean.js';
 import { Sound } from './sound.js';
@@ -227,18 +227,25 @@ function gameHeader(points) {
   return `<div class="game-head"><div><p class="eyebrow">${displayDive(state.dive)} <span>·</span> ROUND ${state.round + 1} / 7</p><div class="rounds" aria-label="Round ${state.round + 1} of 7">${roundsMarkup()}</div></div>${totals(points)}</div>`;
 }
 
+function questionExample(example) {
+  if (!example) return '';
+  const label = example.tier === 1 ? 'Freshman example' : 'Rule example';
+  return `<p class="question-example"><strong>${label}</strong> ${escape(example.text)}</p>`;
+}
+
 function renderRound() {
   clearInterval(timer);
   document.body.dataset.view = 'game';
   brand.disabled = true;
   let shownSeconds = null;
-  const question = state.dive.questions[state.round];
+  const question = rankedQuestion(state);
   screen.innerHTML = `
     <section class="game-shell">
       ${gameHeader(score(state.results))}
       <div class="round-panel">
-        <div class="eyebrow question-category"><i></i> ${escape(question.category)}</div>
+        <div class="eyebrow question-category"><i></i> ${escape(question.context ?? question.category)}</div>
         <h1>${escape(question.prompt)}</h1>
+        ${questionExample(question.example)}
         <div class="timer" id="timer" role="timer"><span id="timer-label"></span><b id="seconds"></b><div class="timer-track"><i id="timer-bar"></i></div></div>
         <form id="guess-form" class="guess-form" autocomplete="off">
           <label class="sr" for="answer">Your answer</label>
@@ -393,7 +400,9 @@ function roundReview(question, result, number) {
         ${icon('down')}
       </summary>
       <section class="answer-review" aria-labelledby="review-question-${number}">
+        ${question.context ? `<p class="review-context">${escape(question.context)}</p>` : ''}
         <h2 id="review-question-${number}">${escape(question.prompt)}</h2>
+        ${questionExample(question.example)}
         ${groups}
       </section>
     </details>
@@ -415,7 +424,7 @@ function results() {
     <div class="final-totals">${totals(points)}</div>
     <p class="achievement">${points === best ? 'Personal best' : 'Personal best · ' + best + ' / 700'}${legendary ? ' · ' + legendary + ' legendary' : ''}</p>
     <p class="review-guide">Select a question to see all accepted answers by rarity.</p>
-    <ol class="round-results" role="list">${state.results.map((result, i) => roundReview(state.dive.questions[i], result, i + 1)).join('')}</ol>
+    <ol class="round-results" role="list">${state.results.map((result, i) => roundReview(rankedQuestion(state, i), result, i + 1)).join('')}</ol>
     ${stats ? statsMarkup(stats) : ''}
     <div class="result-actions"><button id="copy" class="primary">${icon('copy')} Copy results</button><button id="again" class="secondary">Back to surface</button></div>
     <p id="results-timing" class="launch-timing">${state.dive.preview ? 'Season launch date pending' : ''}</p>
