@@ -13,10 +13,21 @@ const random = seed => () => ((seed = (Math.imul(seed, 1664525) + 1013904223) | 
 const shuffle = (items, rand) => items.map(item => [rand(), item]).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
 const family = q => q.group.startsWith('staff') ? 'staff' : q.group.startsWith('course') ? 'course' : 'other';
 
+const previewPrompts = [
+  'Name a sport in Revere High’s 2024–25 guide that does not use a ball.',
+  'In Revere’s 2026–27 catalog, name a math course.',
+  'From Revere High’s 2024–25 activities guide, name a student leadership organization or class council.',
+  'From Revere’s staff directory, name a fifth-grade teacher.',
+  'In Revere’s 2026–27 catalog, name an AP course outside the science department.',
+  'Name one of Revere Local Schools’ four school buildings.',
+  'Name a high school Revere was scheduled to face in basketball on the district’s December 2026 calendar.'
+];
+const seasonQuestions = all.filter(q => !previewPrompts.includes(q.prompt));
+
 function makeSchedule() {
-  const essential = all.filter(q => q.category !== 'Name challenge');
-  const nameChoices = all.filter(q => q.category === 'Name challenge' && !['staff-surname-range', 'staff-surname-length'].includes(q.group));
-  const leftover = all.filter(q => q.category === 'Name challenge' && !nameChoices.includes(q));
+  const essential = seasonQuestions.filter(q => q.category !== 'Name challenge');
+  const nameChoices = seasonQuestions.filter(q => q.category === 'Name challenge' && !['staff-surname-range', 'staff-surname-length'].includes(q.group));
+  const leftover = seasonQuestions.filter(q => q.category === 'Name challenge' && !nameChoices.includes(q));
   const choose = random(8721843);
   const priority = [...essential, ...shuffle(nameChoices, choose), ...shuffle(leftover, choose)];
   const chosen = priority.slice(0, seasonConfig.days * 7);
@@ -77,15 +88,6 @@ function serialize(question, slot) {
 }
 
 const days = makeSchedule().slice(0, count).map((list, i) => list.map(question => serialize(question, i + 1)));
-const previewPrompts = [
-  'Name a sport in Revere High’s 2024–25 guide that does not use a ball.',
-  'In Revere’s 2026–27 catalog, name a math course.',
-  'From Revere High’s 2024–25 activities guide, name a student leadership organization or class council.',
-  'From Revere’s staff directory, name a fifth-grade teacher.',
-  'In Revere’s 2026–27 catalog, name an AP course outside the science department.',
-  'Name one of Revere Local Schools’ four school buildings.',
-  'Name a high school Revere was scheduled to face in basketball on the district’s December 2026 calendar.'
-];
 const preview = previewPrompts.map(prompt => {
   const question = all.find(q => q.prompt === prompt);
   if (!question) throw new Error('Missing preview question: ' + prompt);

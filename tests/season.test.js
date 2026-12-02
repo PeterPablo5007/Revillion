@@ -46,6 +46,7 @@ test('verified schedule has no repeat prompts or equivalent answer banks', () =>
   const questions = schedule.dives.flatMap(d => d.questions);
   assert.equal(schedule.dives.length, diveBank.length);
   assert.equal(previewBank.length, 7);
+  assert.ok(previewBank.every(q => !questions.some(official => official.id === q.id)));
   assert.equal(questions.length, diveBank.length * 7);
   assert.equal(schedule.registry.length, questions.length);
   for (const dive of schedule.dives) {
