@@ -2,9 +2,9 @@
 
 Revillion is an unofficial student-created trivia game about Revere Local Schools in Ohio. Each Dive has seven questions. Read each prompt for two seconds, then take up to 25 seconds to answer. An exact answer locks in on the first press. Close guesses show a suggestion above the answer box. Press Enter or tap Confirm to use it before time runs out. Less familiar answers earn more points and send you deeper. On the Dive Complete screen, open any question to see its accepted answers by rarity.
 
-## Play the development preview
+## Play Revillion
 
-Download the [development preview ZIP](https://github.com/PeterPablo5007/Revillion/raw/refs/heads/main/downloads/Revillion.zip), unzip it, and open `Revillion.html` in a browser. It includes the game, trivia, artwork, fonts, and sound effects in one file. For local development, run `npm run serve` and visit `http://localhost:3000/`.
+Unzip the game and open `Revillion.html` in a browser. It includes the daily schedule, trivia, artwork, fonts, and sound effects. For local development, run `npm run serve` and visit `http://localhost:3000/`. [Download the Season One ZIP](https://github.com/PeterPablo5007/Revillion/raw/refs/heads/main/downloads/Revillion.zip)
 
 ## Season One
 
@@ -12,7 +12,7 @@ The preview has its own seven sourced questions. The official reserve has 210 di
 
 Rarity estimates how likely a Revere High student is to think of an answer to that specific question. The rankings use course pathways, public school roles, activity listings, calendars, and sports coverage. When the available clues give answers equal weight, the game breaks ties consistently. A saved Dive uses the rankings it started with. [Revere High activities](https://rhs.revereschools.org/families) · [District math pathways](https://www.revereschools.org/administration/teaching-and-learning/math-pathways) · [District staff directory](https://www.revereschools.org/staff-embed) · [The Lantern’s sports coverage](https://reverelantern.com/category/sports/)
 
-`season.config.js` ships with `launchDate: null`. Once the owner chooses an official launch date, set it to a future Eastern calendar date in `YYYY-MM-DD` format, run `npm run build:season`, and commit the config and generated data together. Keep the published question order and answer assignments fixed once the season starts.
+Season One starts on December 2, 2026, at 12:00 a.m. Eastern Time. Day 30 is December 31, 2026. The launch date is set in `season.config.js` and the dated schedule is in `data/schedule.json`.
 
 The site opens the next Dive at midnight in America/New_York, including daylight saving changes. The active window is that day's Dive plus the next six. Past Dives retire from new play by date. A Dive already in progress can finish after midnight. Reserve and retired records remain in the static files and Git history. At the end of Day 30, the site disables new play and retains personal statistics in the browser.
 

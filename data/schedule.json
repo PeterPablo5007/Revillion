@@ -1,11 +1,11 @@
 {
   "season": 1,
   "timeZone": "America/New_York",
-  "launchDate": null,
+  "launchDate": "2026-12-02",
   "dives": [
     {
       "number": 1,
-      "date": null,
+      "date": "2026-12-02",
       "questions": [
         {
           "id": "615c0af95d681def",
@@ -1228,7 +1228,7 @@
     },
     {
       "number": 2,
-      "date": null,
+      "date": "2026-12-03",
       "questions": [
         {
           "id": "8e4f8cba48f7c5e9",
@@ -1971,7 +1971,7 @@
     },
     {
       "number": 3,
-      "date": null,
+      "date": "2026-12-04",
       "questions": [
         {
           "id": "f68589157ed4785f",
@@ -2849,7 +2849,7 @@
     },
     {
       "number": 4,
-      "date": null,
+      "date": "2026-12-05",
       "questions": [
         {
           "id": "c081eb0653db815f",
@@ -3429,7 +3429,7 @@
     },
     {
       "number": 5,
-      "date": null,
+      "date": "2026-12-06",
       "questions": [
         {
           "id": "c976f352f6fdad67",
@@ -4040,7 +4040,7 @@
     },
     {
       "number": 6,
-      "date": null,
+      "date": "2026-12-07",
       "questions": [
         {
           "id": "3b862d427197875b",
@@ -4735,7 +4735,7 @@
     },
     {
       "number": 7,
-      "date": null,
+      "date": "2026-12-08",
       "questions": [
         {
           "id": "5f8591b0d43d6fcc",
@@ -5628,7 +5628,7 @@
     },
     {
       "number": 8,
-      "date": null,
+      "date": "2026-12-09",
       "questions": [
         {
           "id": "b779e3caf7328c63",
@@ -6176,7 +6176,7 @@
     },
     {
       "number": 9,
-      "date": null,
+      "date": "2026-12-10",
       "questions": [
         {
           "id": "abfa3bb89847572a",
@@ -6891,7 +6891,7 @@
     },
     {
       "number": 10,
-      "date": null,
+      "date": "2026-12-11",
       "questions": [
         {
           "id": "39e7717196d95797",
@@ -7374,7 +7374,7 @@
     },
     {
       "number": 11,
-      "date": null,
+      "date": "2026-12-12",
       "questions": [
         {
           "id": "9d756b7cb3be7098",
@@ -8462,7 +8462,7 @@
     },
     {
       "number": 12,
-      "date": null,
+      "date": "2026-12-13",
       "questions": [
         {
           "id": "489153b747b8f8a0",
@@ -9032,7 +9032,7 @@
     },
     {
       "number": 13,
-      "date": null,
+      "date": "2026-12-14",
       "questions": [
         {
           "id": "54338ea8adcb32da",
@@ -9766,7 +9766,7 @@
     },
     {
       "number": 14,
-      "date": null,
+      "date": "2026-12-15",
       "questions": [
         {
           "id": "a25e5ea055282f92",
@@ -10512,7 +10512,7 @@
     },
     {
       "number": 15,
-      "date": null,
+      "date": "2026-12-16",
       "questions": [
         {
           "id": "74e48fad27b2b895",
@@ -11417,7 +11417,7 @@
     },
     {
       "number": 16,
-      "date": null,
+      "date": "2026-12-17",
       "questions": [
         {
           "id": "48dec7279ae0d627",
@@ -11987,7 +11987,7 @@
     },
     {
       "number": 17,
-      "date": null,
+      "date": "2026-12-18",
       "questions": [
         {
           "id": "bcf4e0fbc78382df",
@@ -12794,7 +12794,7 @@
     },
     {
       "number": 18,
-      "date": null,
+      "date": "2026-12-19",
       "questions": [
         {
           "id": "794930a4fd8c7ca7",
@@ -13316,7 +13316,7 @@
     },
     {
       "number": 19,
-      "date": null,
+      "date": "2026-12-20",
       "questions": [
         {
           "id": "0053ed7558ac5477",
@@ -14144,7 +14144,7 @@
     },
     {
       "number": 20,
-      "date": null,
+      "date": "2026-12-21",
       "questions": [
         {
           "id": "f5a977216fd150bb",
@@ -14906,7 +14906,7 @@
     },
     {
       "number": 21,
-      "date": null,
+      "date": "2026-12-22",
       "questions": [
         {
           "id": "2ece2fac838c2d7a",
@@ -16236,7 +16236,7 @@
     },
     {
       "number": 22,
-      "date": null,
+      "date": "2026-12-23",
       "questions": [
         {
           "id": "571163a3422769ed",
@@ -16795,7 +16795,7 @@
     },
     {
       "number": 23,
-      "date": null,
+      "date": "2026-12-24",
       "questions": [
         {
           "id": "8bcab7a53a292599",
@@ -17503,7 +17503,7 @@
     },
     {
       "number": 24,
-      "date": null,
+      "date": "2026-12-25",
       "questions": [
         {
           "id": "7929612a4d3bd545",
@@ -17868,7 +17868,7 @@
     },
     {
       "number": 25,
-      "date": null,
+      "date": "2026-12-26",
       "questions": [
         {
           "id": "b33c2910a6bcd6ea",
@@ -18400,7 +18400,7 @@
     },
     {
       "number": 26,
-      "date": null,
+      "date": "2026-12-27",
       "questions": [
         {
           "id": "9d6de7ed09c0b810",
@@ -19051,7 +19051,7 @@
     },
     {
       "number": 27,
-      "date": null,
+      "date": "2026-12-28",
       "questions": [
         {
           "id": "67a8e7c474875eac",
@@ -19868,7 +19868,7 @@
     },
     {
       "number": 28,
-      "date": null,
+      "date": "2026-12-29",
       "questions": [
         {
           "id": "c04abd50dbe63e94",
@@ -20550,7 +20550,7 @@
     },
     {
       "number": 29,
-      "date": null,
+      "date": "2026-12-30",
       "questions": [
         {
           "id": "0e057c15210f9993",
@@ -21273,7 +21273,7 @@
     },
     {
       "number": 30,
-      "date": null,
+      "date": "2026-12-31",
       "questions": [
         {
           "id": "cf30a5cdf0312fc4",
@@ -21875,1470 +21875,1470 @@
       "fingerprint": "name a school on reveres december 2026 girls varsity basketball schedule",
       "signature": "opponent|revere-opponents|86777d60d49e279b2f3fa76678ef13094df9d8846f423c5b478a1197edcd43ca",
       "day": 1,
-      "date": null
+      "date": "2026-12-02"
     },
     {
       "id": "fa2b1313f294e023",
       "fingerprint": "name someone who works at revere middle school and another revere school",
       "signature": "staff|staff-cross-campus|1d52b6899cdd19702caf59549fd0db05bf7370c3bf6933929dda05c92133fe20",
       "day": 1,
-      "date": null
+      "date": "2026-12-02"
     },
     {
       "id": "2808d8c2fc5dc3ab",
       "fingerprint": "name an english class",
       "signature": "course|course-department|0cc9995bd87acdb08cd61a444cc60e77327d5884620c7bf7c87cf627148b6eca",
       "day": 1,
-      "date": null
+      "date": "2026-12-02"
     },
     {
       "id": "afc36232f4c9d128",
       "fingerprint": "name a technology specialist or supervisor",
       "signature": "staff|staff-district-role|a50d2961175fcbd895355a8326ec35ce05e42c12730bbdf6663d8f37b1445334",
       "day": 1,
-      "date": null
+      "date": "2026-12-02"
     },
     {
       "id": "c4c3c90fe41e83d1",
       "fingerprint": "name a teacher with exactly 2 vowels in their last name count a e i o and u",
       "signature": "staff|staff-vowels|0b18686c6bded6d5698ce1f24a28f3d99f7c9f63bb1270993f6f836e0edea7e4",
       "day": 1,
-      "date": null
+      "date": "2026-12-02"
     },
     {
       "id": "68e634a8d8135154",
       "fingerprint": "name an activity with national society or revere in its name",
       "signature": "activity|clubs-words|4a8677fdb6e5622c37ebbe58ee7e5f03e7025cbd54239ffcadd6b469afcaa122",
       "day": 1,
-      "date": null
+      "date": "2026-12-02"
     },
     {
       "id": "65082df84c08da47",
       "fingerprint": "name an honors class in math science or tech",
       "signature": "course|course-level-subject|8b6a244faa89c6021ea36b664cb841c2ef35474d8da56a558c70c0c33254e3be",
       "day": 1,
-      "date": null
+      "date": "2026-12-02"
     },
     {
       "id": "8e4f8cba48f7c5e9",
       "fingerprint": "name a teacher at bath elementary",
       "signature": "staff|staff-campus|342cd0741077f16ac960f697cd1fd9956a4837560f88992c3141c0fb5c230477",
       "day": 2,
-      "date": null
+      "date": "2026-12-03"
     },
     {
       "id": "6f25eea8071d9182",
       "fingerprint": "name a revere sport the lantern covered in its fall roundup",
       "signature": "sport|athletics-calendar|0efb5fbefa100fee66be4dd59cf4fe6c88a18f4c5db3a818bb2d0358665dcca4",
       "day": 2,
-      "date": null
+      "date": "2026-12-03"
     },
     {
       "id": "d0c42509706d41ca",
       "fingerprint": "name a first grade teacher",
       "signature": "staff|staff-grade|82719eccdf620e1c7f90bc9038ebfe06c29ef8c9ac8ecdacdf49f85cd3c28955",
       "day": 2,
-      "date": null
+      "date": "2026-12-03"
     },
     {
       "id": "1babe4c328dd0404",
       "fingerprint": "name a revere teacher whose last name starts with w",
       "signature": "staff|staff-initial|33d351ed15dea7fffb0c2ff9221b0d3f00491bb81affa69cfa8b4347935fc061",
       "day": 2,
-      "date": null
+      "date": "2026-12-03"
     },
     {
       "id": "cd94fd7cfe8f201b",
       "fingerprint": "name a class whose name ends in i 1",
       "signature": "course|course-cross-catalog|769c473ad6269e675d1eadd4f6d4e44822d54f4d3eeb47d87bc0fec0c79710d2",
       "day": 2,
-      "date": null
+      "date": "2026-12-03"
     },
     {
       "id": "1df07dea5c5b42a6",
       "fingerprint": "name a world language class that is regular level no ap honors or college credit plus",
       "signature": "course|course-standard|207f10319900ea31c6ecce203d649846d03aa99314d9db0be58926d52f9a061c",
       "day": 2,
-      "date": null
+      "date": "2026-12-03"
     },
     {
       "id": "e5986942329ee59a",
       "fingerprint": "name a school on reveres december 2026 boys varsity basketball schedule",
       "signature": "opponent|revere-opponents|84d9b6f6268d06ac16f128c8425b8072da2686eb8cb5e87d5b74f9dcda3d0b4c",
       "day": 2,
-      "date": null
+      "date": "2026-12-03"
     },
     {
       "id": "f68589157ed4785f",
       "fingerprint": "name someone who works at richfield elementary and another revere school",
       "signature": "staff|staff-cross-campus|5fd9233e011654d3b857f40e2a7fbf7814f711d7b456be7b9f0498ed995018e4",
       "day": 3,
-      "date": null
+      "date": "2026-12-04"
     },
     {
       "id": "d00c04e5fb364fbb",
       "fingerprint": "name a stem or tech class 9th graders can take",
       "signature": "course|course-access|05fbc83552e9b27054321d5397a24e1b4ab373d0e768c7c0daef34f7effcb7f5",
       "day": 3,
-      "date": null
+      "date": "2026-12-04"
     },
     {
       "id": "a027e1c4597c1301",
       "fingerprint": "name a science teacher at revere middle school",
       "signature": "staff|staff-department-campus|81a6cd9a92be4f0f189b43f6a67e97d2cb1279cbbe8fffee163aefb98a8c529f",
       "day": 3,
-      "date": null
+      "date": "2026-12-04"
     },
     {
       "id": "f4d1ad3b4930132c",
       "fingerprint": "name an ap class in a subject other than math science or tech",
       "signature": "course|course-level-subject|a9461857bd24b6af84d341dd1b816cc825b065c336d337da396dbf028d1de14b",
       "day": 3,
-      "date": null
+      "date": "2026-12-04"
     },
     {
       "id": "03b5e52153f28d23",
       "fingerprint": "name a revere teacher with exactly 4 letters in their last name",
       "signature": "staff|staff-district-surname-length|96c3ec211c70f765624c6c72b5e7ed1420d09929af3d98e6680cfae773e531af",
       "day": 3,
-      "date": null
+      "date": "2026-12-04"
     },
     {
       "id": "838953b321f0326d",
       "fingerprint": "name a of cross country golf or tennis",
       "signature": "coach|coaches|b37a058c96d7ee4a90ef01ee801d2e9a911542f6c3b82ce131a8f8a40a1fe655",
       "day": 3,
-      "date": null
+      "date": "2026-12-04"
     },
     {
       "id": "221a6c57d7a84c9b",
       "fingerprint": "name a class 10th graders can take that lasts all year",
       "signature": "course|course-cross-catalog|ec596dd452780e864b8a72ffff10f4f8a62842ecba9d1778e49c082bf114bb3b",
       "day": 3,
-      "date": null
+      "date": "2026-12-04"
     },
     {
       "id": "c081eb0653db815f",
       "fingerprint": "name a revere high sport with 10 or more letters in its name count letters only",
       "signature": "sport|athletics-name|73ef880184cac2907caf6d50eaf346a3b6ee4be2e467dd7a5c1510afe6ce7a69",
       "day": 4,
-      "date": null
+      "date": "2026-12-05"
     },
     {
       "id": "242c0ec62631670f",
       "fingerprint": "name a class with design in its name",
       "signature": "course|course-cross-catalog|8c523cddec1b590a371e08377da30dc30be2de8892b48a0b4fe2c9380d00f90d",
       "day": 4,
-      "date": null
+      "date": "2026-12-05"
     },
     {
       "id": "b7ec6d57da4e58b1",
       "fingerprint": "name a revere high for a sport played without a ball",
       "signature": "coach|coaches|616f105e36f1ba56b4370b2aefb87c4fc58d968e5c404093e65788cd497d4ece",
       "day": 4,
-      "date": null
+      "date": "2026-12-05"
     },
     {
       "id": "30ea5984016aee18",
       "fingerprint": "name a speech language pathologist they help students with speech and language",
       "signature": "staff|staff-district-role|299ad2794d88393ea10c3711167f3cdac644e26cdca4bb1839e20860a1f8b55c",
       "day": 4,
-      "date": null
+      "date": "2026-12-05"
     },
     {
       "id": "9087a9f16802f043",
       "fingerprint": "name a math class that is regular level no ap honors or college credit plus",
       "signature": "course|course-standard|2bbc0181c3c3f5f72f9fa52682ce249e4b6621d7c08b8f8fc13ba9f28ae421dd",
       "day": 4,
-      "date": null
+      "date": "2026-12-05"
     },
     {
       "id": "dd106eb7ee96b83a",
       "fingerprint": "name an intervention specialist at revere middle school they help kids who need extra support",
       "signature": "staff|staff-roles|3e56c76f6e0f15c0c86039b51e3af3b375baa4533eb02681a21f4572b39450f1",
       "day": 4,
-      "date": null
+      "date": "2026-12-05"
     },
     {
       "id": "cdb9b4eb706f34ec",
       "fingerprint": "name a science teacher at any revere school",
       "signature": "staff|staff-subject|85b5125d211755ba996549ac65be03280bf676231bbbcc3ac94b09170c21b175",
       "day": 4,
-      "date": null
+      "date": "2026-12-05"
     },
     {
       "id": "c976f352f6fdad67",
       "fingerprint": "name a class about cooking baking or healthy eating",
       "signature": "course|course-cross-catalog|39a09f2d98aeb660f56eba67b96833fa3650ec460c2e9b742496187e4b3865b7",
       "day": 5,
-      "date": null
+      "date": "2026-12-06"
     },
     {
       "id": "bf63a7554369b7de",
       "fingerprint": "name a group or school publication that also has a revere class in 2026 27",
       "signature": "activity|clubs-courses|93a6510933b2072fc053f756aa44b4aec13f4297dd87b71fcb1147b25cb417fe",
       "day": 5,
-      "date": null
+      "date": "2026-12-06"
     },
     {
       "id": "94e94f70e257caca",
       "fingerprint": "name a world language class",
       "signature": "course|course-department|bf258ddff734470c5c8f6fce52f00feec13ec527ae8859e2e82d6ad0049e9e6b",
       "day": 5,
-      "date": null
+      "date": "2026-12-06"
     },
     {
       "id": "297fe1e8ef8b4a2b",
       "fingerprint": "name a revere high for a sport played on a field or baseball diamond",
       "signature": "coach|coaches|c66eb138c10248b767d9197049fde990bf1561510f04f14f4b54ecf643d2b3c6",
       "day": 5,
-      "date": null
+      "date": "2026-12-06"
     },
     {
       "id": "e9e7c0f6f95caba9",
       "fingerprint": "name a revere teacher whose last name starts with m",
       "signature": "staff|staff-initial|17e37107f2e40f63e101f61ad85452fe19f05a2063324f9a62b3016aad39e786",
       "day": 5,
-      "date": null
+      "date": "2026-12-06"
     },
     {
       "id": "cf75e3456a4c0e98",
       "fingerprint": "name an honors class 9th graders can take",
       "signature": "course|course-level-access|0a312063b22c9c962b882609f46f75d35180ee1b7617721ea3e9f9dac5be114d",
       "day": 5,
-      "date": null
+      "date": "2026-12-06"
     },
     {
       "id": "c62d0ec74a4f7b17",
       "fingerprint": "name an english teacher at revere middle school",
       "signature": "staff|staff-department-campus|79728da63b8d0196a81dd733754fe763192c2f9f7ffb529531ed1159b357205f",
       "day": 5,
-      "date": null
+      "date": "2026-12-06"
     },
     {
       "id": "3b862d427197875b",
       "fingerprint": "name a revere school partner with revere in its name",
       "signature": "partner|district-partners|b9b05fc389bd49a7b10e3cacfe60b04bbdaceb65f2013af9dabc31d103bd42d6",
       "day": 6,
-      "date": null
+      "date": "2026-12-07"
     },
     {
       "id": "34b26a57198ef7a4",
       "fingerprint": "name a class with level iii 3 or iv 4 in its name",
       "signature": "course|course-cross-catalog|0386fccfa33bfaec16102ee2882fffdadfe00cfbb63dbb5c8f6388b7794b9021",
       "day": 6,
-      "date": null
+      "date": "2026-12-07"
     },
     {
       "id": "05c10ff260581aaf",
       "fingerprint": "name a math class that lasts the whole school year",
       "signature": "course|course-length|b8a0afb03d4a4f5321022a321b4d6729cb694481b73f7d26a8e50c22c7307ddb",
       "day": 6,
-      "date": null
+      "date": "2026-12-07"
     },
     {
       "id": "1b383c28239fe731",
       "fingerprint": "name a revere high boys sport that uses a ball",
       "signature": "sport|athletics-teams|2d8c41da63d181801a60743ec1c8148abf37ad91add857b9a06c9d65577fbca9",
       "day": 6,
-      "date": null
+      "date": "2026-12-07"
     },
     {
       "id": "9add11e86c3075b7",
       "fingerprint": "name a town or city mentioned at the start of reveres school history",
       "signature": "place|district-geography|59aec3ee52641fad8a27310d94f5c1963d95fa469955bf7d86ce3e3260aaa1af",
       "day": 6,
-      "date": null
+      "date": "2026-12-07"
     },
     {
       "id": "b03863e5e7c7b219",
       "fingerprint": "name someone at bath elementary with a cafeteria or food service job title",
       "signature": "staff|staff-roles|2a31b5a9f9fffc8e3a5904f5c1e8003f4de3c9da04c9a7bde5f0fbb240bde357",
       "day": 6,
-      "date": null
+      "date": "2026-12-07"
     },
     {
       "id": "76855f635f23aeae",
       "fingerprint": "name a teacher at richfield elementary",
       "signature": "staff|staff-campus|4cf19354f8b4729f139ce2bfde4d8e060165dffdf90784213c21e156f62ad888",
       "day": 6,
-      "date": null
+      "date": "2026-12-07"
     },
     {
       "id": "5f8591b0d43d6fcc",
       "fingerprint": "name a teacher at revere middle school",
       "signature": "staff|staff-campus|d4327b40f8fd031e73c260dae3f363386c35eddf578194c84130123fd2c6b90a",
       "day": 7,
-      "date": null
+      "date": "2026-12-08"
     },
     {
       "id": "fd273434e4d14955",
       "fingerprint": "name an honors class in a subject other than math science or tech",
       "signature": "course|course-level-subject|0179dc8ba1c41b5158fe84f45406e3b654946b1c2db4bf66ca53749f4f14c324",
       "day": 7,
-      "date": null
+      "date": "2026-12-08"
     },
     {
       "id": "aa7445326c88119d",
       "fingerprint": "name an intervention specialist at revere high school they help kids who need extra support",
       "signature": "staff|staff-roles|cbcdf3244e5a660d25cf6b464f0452b277259c91c0b35f72489076727012ec35",
       "day": 7,
-      "date": null
+      "date": "2026-12-08"
     },
     {
       "id": "4a6ba3ae148375cf",
       "fingerprint": "name a school counselor",
       "signature": "staff|staff-district-role|cb715d0c4ff623180797f5098c6c0934d1045a45bf9f7db7f9b6022dc2b527f9",
       "day": 7,
-      "date": null
+      "date": "2026-12-08"
     },
     {
       "id": "68e3c6906a4ff10d",
       "fingerprint": "name a social studies class with 3 or more words in its name skip the when you count",
       "signature": "course|course-title|af5b93fb79b78635292fea1084ff5ccb906e1837207b8dab0ea156693e653b14",
       "day": 7,
-      "date": null
+      "date": "2026-12-08"
     },
     {
       "id": "8d37180f5540be97",
       "fingerprint": "name an activity whose name starts with a e i o or u skip the",
       "signature": "activity|clubs-letters|646cea9e0dcb91dad90a6e0bfc59bb8a9fbe991bbb2fea4f3cc81d3647603c77",
       "day": 7,
-      "date": null
+      "date": "2026-12-08"
     },
     {
       "id": "dfc6156202d5525b",
       "fingerprint": "name a revere school partner that helps the community or keeps schools safe",
       "signature": "partner|district-partners|44e813f2087ba6ee09639b594457201557d257ab6e249094817d4bb8c067a7bb",
       "day": 7,
-      "date": null
+      "date": "2026-12-08"
     },
     {
       "id": "b779e3caf7328c63",
       "fingerprint": "name a sport that has its own section in reveres suburban league history",
       "signature": "archive-sport|archive-sports|26ea775d82cb094892b40c6cdff0c204e41c3c191256a031a7e4d073d8aa6cc4",
       "day": 8,
-      "date": null
+      "date": "2026-12-09"
     },
     {
       "id": "e47d504da909c9b7",
       "fingerprint": "name a revere high girls sport that uses a ball",
       "signature": "sport|athletics-teams|2cf0e355560925c8be3bbf27f0834802631e336f9c9d485b34d6f82147e2592e",
       "day": 8,
-      "date": null
+      "date": "2026-12-09"
     },
     {
       "id": "7d489a1f93be0b26",
       "fingerprint": "name a third grade teacher",
       "signature": "staff|staff-grade|07b9e1222638650232b7baa2e293191687c258d7ed000949f75847cbce31e75e",
       "day": 8,
-      "date": null
+      "date": "2026-12-09"
     },
     {
       "id": "9b4f0a392b1935a6",
       "fingerprint": "name a revere teacher whose last name starts with k",
       "signature": "staff|staff-initial|8a285aa9b178fa10af5e373a4b268060662a0a6d0b93b1a3cdf14a129b0f1772",
       "day": 8,
-      "date": null
+      "date": "2026-12-09"
     },
     {
       "id": "e0032950de72e6f6",
       "fingerprint": "name a social studies teacher at revere high school",
       "signature": "staff|staff-department-campus|2c1fe7108d2afc192d1e43a651858eae3615ceed455822aff086d4aa369f1da3",
       "day": 8,
-      "date": null
+      "date": "2026-12-09"
     },
     {
       "id": "02394d2f9f5a80a6",
       "fingerprint": "name a science class with a one word name",
       "signature": "course|course-title|0d3e8f11730802dc4f1f549fe1ec78bcf9d5650c3c43a3b1c880e9693230196e",
       "day": 8,
-      "date": null
+      "date": "2026-12-09"
     },
     {
       "id": "7454a4f4ea5b0a66",
       "fingerprint": "name a class that lasts one semester and is worth 1 credit",
       "signature": "course|course-cross-catalog|ec5b3cf8f16695e086f5abcda6fb6434349b368665e3c515559d4c12ac8cec6a",
       "day": 8,
-      "date": null
+      "date": "2026-12-09"
     },
     {
       "id": "abfa3bb89847572a",
       "fingerprint": "name a teacher with exactly 3 vowels in their last name count a e i o and u",
       "signature": "staff|staff-vowels|b48d3c05ea31d2778fa2af46f7821b380fe1f8909f7e66e09468d0ee909e178d",
       "day": 9,
-      "date": null
+      "date": "2026-12-10"
     },
     {
       "id": "188824b7c81210c4",
       "fingerprint": "name a social studies class that is regular level no ap honors or college credit plus",
       "signature": "course|course-standard|8a38747cf9954ebebff8f9dfb502e55cf1340358fc202a9e5983c11e98a0ae02",
       "day": 9,
-      "date": null
+      "date": "2026-12-10"
     },
     {
       "id": "38148f9ba9161d0a",
       "fingerprint": "name an activity whose name starts with m n o or p skip the",
       "signature": "activity|clubs-letters|79e2a6cc64ab9e0a4fc8bc6b222c44d6aebdcaf2020e1be43c8db732c4271ca1",
       "day": 9,
-      "date": null
+      "date": "2026-12-10"
     },
     {
       "id": "7255e63c2981ef8a",
       "fingerprint": "name an art class",
       "signature": "course|course-department|6a342d27486532e5372d6545ae568549f48fb34c2708f23c4011d71acb073625",
       "day": 9,
-      "date": null
+      "date": "2026-12-10"
     },
     {
       "id": "8578bba1d2b0647c",
       "fingerprint": "name a sport honored in reveres 2026 athletic hall of fame",
       "signature": "hall|hall-of-fame|17e08e9136e67da94b4f5fcee2cfedb13959c94cc571664fb16cd74e5dbc2676",
       "day": 9,
-      "date": null
+      "date": "2026-12-10"
     },
     {
       "id": "fc4682d7779379be",
       "fingerprint": "name a language teacher at any revere school",
       "signature": "staff|staff-subject|a2e368039c604dc499554f134554e13df38be738cb9783916f02f1fb30f2a673",
       "day": 9,
-      "date": null
+      "date": "2026-12-10"
     },
     {
       "id": "a332df9a69ebb1fd",
       "fingerprint": "name a road in a revere schools street address",
       "signature": "road|district-geography|c518d200972e786dc433e89ecdc88a253f803ec86ad9371fb5e15ab3cc30f0a9",
       "day": 9,
-      "date": null
+      "date": "2026-12-10"
     },
     {
       "id": "39e7717196d95797",
       "fingerprint": "name a revere teacher whose last name starts with l",
       "signature": "staff|staff-initial|b5dcf956f46cdea1bff23908263ff732933f8a6c3d6296c7a332a38f444a5131",
       "day": 10,
-      "date": null
+      "date": "2026-12-11"
     },
     {
       "id": "3a49df3b2a1d5f7b",
       "fingerprint": "name another school that joined the suburban league in 1958 the same year as revere",
       "signature": "league|league-history|263de96ef952340a258a3a8e557b0c8589c3a4c24ca012cce6bcac83f9f0373b",
       "day": 10,
-      "date": null
+      "date": "2026-12-11"
     },
     {
       "id": "1b0f4463ab73c034",
       "fingerprint": "name a music class where students perform",
       "signature": "course|course-cross-catalog|5f167c6e06db17c6a8c13be529ad556ccd90663ed075f5ae06ea1949c78bd97e",
       "day": 10,
-      "date": null
+      "date": "2026-12-11"
     },
     {
       "id": "dab5ddaa0437da29",
       "fingerprint": "name an english class that lasts the whole school year",
       "signature": "course|course-length|42987bb347eabd2677119e7018990ba374e6c97e73653c32a1301bb930517286",
       "day": 10,
-      "date": null
+      "date": "2026-12-11"
     },
     {
       "id": "98ef395fbaabff9e",
       "fingerprint": "name a revere high sport that uses a bat golf club or lacrosse stick",
       "signature": "sport|athletics-equipment|912a3bc0edb3e23bcdbd655a9a9243add737f05a2771c6f7004a21514e022cc5",
       "day": 10,
-      "date": null
+      "date": "2026-12-11"
     },
     {
       "id": "fc26cb899de8b373",
       "fingerprint": "name a revere school partner with a name that leaves out revere",
       "signature": "partner|district-partners|f8bd4883c4567d23e30dc34142dad8ac8512685c3544fbdce1191e780215b31f",
       "day": 10,
-      "date": null
+      "date": "2026-12-11"
     },
     {
       "id": "160b24b27814f280",
       "fingerprint": "name a math teacher at revere middle school",
       "signature": "staff|staff-department-campus|c792d83a8c029f18d459c809a2f482ce1a740d69549b7d4437cc556bc83de490",
       "day": 10,
-      "date": null
+      "date": "2026-12-11"
     },
     {
       "id": "9d756b7cb3be7098",
       "fingerprint": "name someone on staff at revere high school their job title must leave out teacher",
       "signature": "staff|staff-campus|9d8020e2e61b1df519cf3fd0503de49d1bb5c8d6237b771828a3ecd00c2ff28e",
       "day": 11,
-      "date": null
+      "date": "2026-12-12"
     },
     {
       "id": "f8346c36dae23117",
       "fingerprint": "name one of reveres elementary schools",
       "signature": "school|district-schools|50e42849199394599ca2cabeec05d59c5f07c216175a5f3dc943c8c0087ab12f",
       "day": 11,
-      "date": null
+      "date": "2026-12-12"
     },
     {
       "id": "c81a24dec9c3cd6a",
       "fingerprint": "name a sport reveres suburban league history lists for both boys and girls",
       "signature": "archive-sport|archive-sports|0b5f045c457b211a9c4eb360d4c60aaef709208e830a3f9463feb876fceead1a",
       "day": 11,
-      "date": null
+      "date": "2026-12-12"
     },
     {
       "id": "c654c50aa6595b5c",
       "fingerprint": "name a student club that revere schools or the lantern shared news about in fall 2026",
       "signature": "activity|clubs-historical|249dd88ac971ee73952f50e7ad95733a2bd8e357a767a067f02a99169ac9eb7f",
       "day": 11,
-      "date": null
+      "date": "2026-12-12"
     },
     {
       "id": "4f390071c936bf3d",
       "fingerprint": "name an art class with 3 or more words in its name skip the when you count",
       "signature": "course|course-title|ce0088f3e60dba2d9ec6855b6d93b20e032b82f08ec19510e00b120dea85604e",
       "day": 11,
-      "date": null
+      "date": "2026-12-12"
     },
     {
       "id": "2385da963caef54e",
       "fingerprint": "name a revere teacher with exactly 7 letters in their last name",
       "signature": "staff|staff-district-surname-length|2c736913261a53d3edc72cd0a5b8082f4bcb133caad9cd0a244adde915128476",
       "day": 11,
-      "date": null
+      "date": "2026-12-12"
     },
     {
       "id": "2d4961ce21bf4f21",
       "fingerprint": "name a world language class 9th graders can take",
       "signature": "course|course-access|e96dc3e2be665335c3b8ad703bdd22a99a974939cd2ec37096f6fc0e56f4645c",
       "day": 11,
-      "date": null
+      "date": "2026-12-12"
     },
     {
       "id": "489153b747b8f8a0",
       "fingerprint": "name a revere teacher whose last name starts with g",
       "signature": "staff|staff-initial|b82fd692d2403adb868d7d0cf8e5df48ce856519ddd01da9bc338e41df2d4f39",
       "day": 12,
-      "date": null
+      "date": "2026-12-13"
     },
     {
       "id": "8272bf6d1e0cac3f",
       "fingerprint": "name an english class for 11th or 12th graders only",
       "signature": "course|course-access|ea4ab5c4b413b34b748b6c0b7c3d812cbfcc5590e7b966693770222049e322d4",
       "day": 12,
-      "date": null
+      "date": "2026-12-13"
     },
     {
       "id": "2d8cbb7ca7c8fb84",
       "fingerprint": "name a math teacher at any revere school",
       "signature": "staff|staff-subject|44e9f1530eb14131045ab6bac4c656cfb5a74ab24be52e98f8818627026154eb",
       "day": 12,
-      "date": null
+      "date": "2026-12-13"
     },
     {
       "id": "7284fe5d847342e0",
       "fingerprint": "name a revere sport with a ball from the lanterns fall roundup",
       "signature": "sport|athletics-calendar|2569578430a686c24f9a76da3187f90ae8225f3e35cd9b142503a580e6cbd775",
       "day": 12,
-      "date": null
+      "date": "2026-12-13"
     },
     {
       "id": "20db47dcd1e39fe3",
       "fingerprint": "name a class with history in its name",
       "signature": "course|course-cross-catalog|f5b424707391e88bdc6984c70eb66517f20a67d3f6985ab711687b234e593e28",
       "day": 12,
-      "date": null
+      "date": "2026-12-13"
     },
     {
       "id": "78c60486538accfe",
       "fingerprint": "name an ap class in social studies",
       "signature": "course|course-level-subject|a1891623f0595dd37329ae63d6d45c067f1bb8ab79e698ca81f91073945a53b9",
       "day": 12,
-      "date": null
+      "date": "2026-12-13"
     },
     {
       "id": "4ca1da21c1dfb87f",
       "fingerprint": "name an eighth grade teacher",
       "signature": "staff|staff-grade|247a5e3f9e2577a19845dfe6d45c36703b3024d490f104b18e7d032764d138e6",
       "day": 12,
-      "date": null
+      "date": "2026-12-13"
     },
     {
       "id": "54338ea8adcb32da",
       "fingerprint": "name an activity with exactly 2 words in its name skip the",
       "signature": "activity|clubs-words|2c2ea8ca95582c63bfc3ab0b8786e5dc3b4625235972c147efa0d2f63e24a12b",
       "day": 13,
-      "date": null
+      "date": "2026-12-14"
     },
     {
       "id": "7d461fb9c8c5ef01",
       "fingerprint": "name a science class",
       "signature": "course|course-department|f454ad58a2269c0c86d2c418b925294d6cc562de94a6fcfb5aabe8679c7b15e1",
       "day": 13,
-      "date": null
+      "date": "2026-12-14"
     },
     {
       "id": "40c6bc049f1dee4e",
       "fingerprint": "name a music class 9th graders can take",
       "signature": "course|course-access|580ec91a21333696c18b49f634dd8631b99e02d86164bc49dbf56f08084144c7",
       "day": 13,
-      "date": null
+      "date": "2026-12-14"
     },
     {
       "id": "3494af7aef72ec98",
       "fingerprint": "name a revere teacher with exactly 9 letters in their last name",
       "signature": "staff|staff-district-surname-length|a1dae5f90bd40b7f8dba1d754573aebccd6c173cae5e2aaab77eea6e8ac07e4b",
       "day": 13,
-      "date": null
+      "date": "2026-12-14"
     },
     {
       "id": "51ea3cf00394bfad",
       "fingerprint": "name a social studies teacher at any revere school",
       "signature": "staff|staff-subject|0710a42efbf652b411fe719252273150262b9026a2dfadd1e57ea752590721ab",
       "day": 13,
-      "date": null
+      "date": "2026-12-14"
     },
     {
       "id": "e7307ac858baeb12",
       "fingerprint": "name a classroom helper with the job title educational aide or instructional assistant",
       "signature": "staff|staff-district-role|267c4c2d8a8355d2b233286b86b1bdc6c8a3737160a6119a566265fef6a33169",
       "day": 13,
-      "date": null
+      "date": "2026-12-14"
     },
     {
       "id": "6e22c3172f5e83f9",
       "fingerprint": "name a school that helped start the suburban league in 1949",
       "signature": "league|league-history|43a607da0395a5c5b701c3457e6c7d6d8869bf09afd4af5182d6ce79c5bb0b54",
       "day": 13,
-      "date": null
+      "date": "2026-12-14"
     },
     {
       "id": "a25e5ea055282f92",
       "fingerprint": "name a custodian at revere high school",
       "signature": "staff|staff-roles|b5627b67fc079f03158929e338ad92c4ccff435d1e90e8bb57b8199140394a64",
       "day": 14,
-      "date": null
+      "date": "2026-12-15"
     },
     {
       "id": "45bbe7d8566e1988",
       "fingerprint": "name a school revere played in football boys soccer or volleyball in the lanterns fall 2025 recap",
       "signature": "fall-opponent|fall-opponents|8ba491d11335deddbde13cc780480b21e3bda9bbff18f0e9302af5bf1a5b4076",
       "day": 14,
-      "date": null
+      "date": "2026-12-15"
     },
     {
       "id": "3e267470de92a7f3",
       "fingerprint": "name a social studies class for 11th or 12th graders only",
       "signature": "course|course-access|bb00764314e23a9169b7057d6bf405a6a5ac1d2fa5c3cda2cae584d221399c54",
       "day": 14,
-      "date": null
+      "date": "2026-12-15"
     },
     {
       "id": "83214bff0a04db9d",
       "fingerprint": "name an optional english class",
       "signature": "course|course-department|a5122af8c6dae57389334dbb66b30d6aef2c528b5adf1ad48f60985ebe35928c",
       "day": 14,
-      "date": null
+      "date": "2026-12-15"
     },
     {
       "id": "33c981c918360e72",
       "fingerprint": "name a group about a language a culture or a shared identity",
       "signature": "activity|clubs-topics|6f1d9112abaa5c13af3af18aa3b399e95e705ba9e3f86695baf247fffb976918",
       "day": 14,
-      "date": null
+      "date": "2026-12-15"
     },
     {
       "id": "80ecf4b6c2f0942f",
       "fingerprint": "name a sports at revere high",
       "signature": "coach|coaches|202165ddbc4993ea7973f99224d33c9936aa9770371ed0af6cef9ad20d7499b9",
       "day": 14,
-      "date": null
+      "date": "2026-12-15"
     },
     {
       "id": "a60d9d76f07d3206",
       "fingerprint": "name a teacher with a double letter in their last name",
       "signature": "staff|staff-wordplay|c736ea8a5deadf9e2355beed77b4111c91c3900027452a827e63ec95ccd48efe",
       "day": 14,
-      "date": null
+      "date": "2026-12-15"
     },
     {
       "id": "74e48fad27b2b895",
       "fingerprint": "name a school revere was set to visit for a varsity basketball game in december 2026",
       "signature": "opponent|revere-opponents|205897f0a4896178adbca95c4c0735881dd97a32e286cdf3defec3c6e5d6697e",
       "day": 15,
-      "date": null
+      "date": "2026-12-16"
     },
     {
       "id": "c58f23b643dff94c",
       "fingerprint": "name a revere teacher whose last name starts with r",
       "signature": "staff|staff-initial|262f8119f915d3001957e00cf934e07a13d5ddf714028f64fa2f543ca6e45170",
       "day": 15,
-      "date": null
+      "date": "2026-12-16"
     },
     {
       "id": "0ebcd10881ef70d0",
       "fingerprint": "name someone on staff at revere middle school their job title must leave out teacher",
       "signature": "staff|staff-campus|c154625ab9ffad4a19d1a6ba35c02d56771b9875d8761f774eb1a4df6fc4bd27",
       "day": 15,
-      "date": null
+      "date": "2026-12-16"
     },
     {
       "id": "fe27fde663b92186",
       "fingerprint": "name a social studies class",
       "signature": "course|course-department|3f5e4dee94361bb059eca7bcff331caf760795486db80d12cf75aca5251be562",
       "day": 15,
-      "date": null
+      "date": "2026-12-16"
     },
     {
       "id": "f35e82cf9664d427",
       "fingerprint": "name a staff member with director in their job title",
       "signature": "staff|staff-district-role|0e56b65af1c6e335fc527ff7dacae6175228ed748c00755bb38399bd25e48b5e",
       "day": 15,
-      "date": null
+      "date": "2026-12-16"
     },
     {
       "id": "9c09d3ccf3b33742",
       "fingerprint": "name an optional art or music class worth half a credit",
       "signature": "course|course-cross-catalog|2cdd1d5b163db310af6b28677a351cb0f9bc2da546d9c1eda6540d37f14ba05a",
       "day": 15,
-      "date": null
+      "date": "2026-12-16"
     },
     {
       "id": "9695c765d5b9b81f",
       "fingerprint": "name a revere high sport played on a court field or baseball diamond",
       "signature": "sport|athletics-play|510fde3f655114182e87810d710a4190825d90c59ccaae794fbfe62dbf8bb680",
       "day": 15,
-      "date": null
+      "date": "2026-12-16"
     },
     {
       "id": "48dec7279ae0d627",
       "fingerprint": "name a math class for 11th or 12th graders only",
       "signature": "course|course-access|d6cf8687507712114440c6c4f5bd2588a52db60c76126545692e7e41ac8f0d86",
       "day": 16,
-      "date": null
+      "date": "2026-12-17"
     },
     {
       "id": "6b1615ff904348cb",
       "fingerprint": "name a math contest listed on reveres mu alpha theta practice page",
       "signature": "contest|math-events|363e57e1da272841e19d8aa4a0db20232fb27281a68efe4546b4cd77da700783",
       "day": 16,
-      "date": null
+      "date": "2026-12-17"
     },
     {
       "id": "ceb95ffb042a13cb",
       "fingerprint": "name a seventh grade teacher",
       "signature": "staff|staff-grade|09b2419f5a6c483131022645ae3fbc55ddb983646c2ba1c61b20f14f81972811",
       "day": 16,
-      "date": null
+      "date": "2026-12-17"
     },
     {
       "id": "de40b03d66ed8a57",
       "fingerprint": "name an art class that lasts one semester",
       "signature": "course|course-length|3af6b9b1baa0da0a21ba131f5e395bd5bfb58ada10dbb58c58a7ea37d2f60496",
       "day": 16,
-      "date": null
+      "date": "2026-12-17"
     },
     {
       "id": "230c91cb37f5b704",
       "fingerprint": "name a music teacher at revere high school",
       "signature": "staff|staff-department-campus|f50c86678d5202e1a0f38c94bcf43e0e5247d068b0026d6c090d4c6c7c2c2e0e",
       "day": 16,
-      "date": null
+      "date": "2026-12-17"
     },
     {
       "id": "28862a02ea73cfd4",
       "fingerprint": "name an activity with club in its name",
       "signature": "activity|clubs-words|522ac4a7c8fbf792e7583e40bbebea916f60c4496f04d2b77632fa4b5408f27b",
       "day": 16,
-      "date": null
+      "date": "2026-12-17"
     },
     {
       "id": "9f501754f5aba676",
       "fingerprint": "name an intervention specialist at bath elementary they help kids who need extra support",
       "signature": "staff|staff-roles|65d94d15c3dc2413d1a66f0f80c75684c040a9a0d98f56f8a2eaab7aed96d579",
       "day": 16,
-      "date": null
+      "date": "2026-12-17"
     },
     {
       "id": "bcf4e0fbc78382df",
       "fingerprint": "name a math class with probability or statistics in its name",
       "signature": "course|course-cross-catalog|97260c06b4484a1277a71be06933db7b6516e344db1716af436ebb2b221b0d9b",
       "day": 17,
-      "date": null
+      "date": "2026-12-18"
     },
     {
       "id": "3dccc5e37dc0c99f",
       "fingerprint": "name someone on staff at bath elementary their job title must leave out teacher",
       "signature": "staff|staff-campus|e6db1918a6d4950c9c19e1eee4f8f146050b4026df774ed4a4759dd99c7a50bc",
       "day": 17,
-      "date": null
+      "date": "2026-12-18"
     },
     {
       "id": "a3a5edf836958d27",
       "fingerprint": "name a science class with 3 or more words in its name skip the when you count",
       "signature": "course|course-title|5ba78c1b398d80c09aa71503905c443483111d5feef7efb2d288b71c4984686e",
       "day": 17,
-      "date": null
+      "date": "2026-12-18"
     },
     {
       "id": "746348974d379560",
       "fingerprint": "name a sixth grade teacher",
       "signature": "staff|staff-grade|5a796b213269722c9fa544bcc4bc8073dcb9a38eca62a9773b8567abf75aa072",
       "day": 17,
-      "date": null
+      "date": "2026-12-18"
     },
     {
       "id": "13732bf637cd9bbe",
       "fingerprint": "name a concert club meeting or community event on revere middle schools december 2026 calendar",
       "signature": "event|district-events|013dd95134a395cd2f990a2b4e61188c968de9022a30e9819956dbc27e6c29ee",
       "day": 17,
-      "date": null
+      "date": "2026-12-18"
     },
     {
       "id": "63567f3c1841e94b",
       "fingerprint": "name a revere teacher whose last name starts with s",
       "signature": "staff|staff-initial|dc12e0cf57f38f49ef5075fd4ee9beca6dd85674a0e6ac08b4101225c30ee666",
       "day": 17,
-      "date": null
+      "date": "2026-12-18"
     },
     {
       "id": "bd6ff64a126b03ce",
       "fingerprint": "name a sport revere high offered",
       "signature": "sport|athletics-list|ee64c20849802316b0d7ac434f23c75dba933db4e232676672a481bf5b5088f8",
       "day": 17,
-      "date": null
+      "date": "2026-12-18"
     },
     {
       "id": "794930a4fd8c7ca7",
       "fingerprint": "name a revere teacher with exactly 10 letters in their last name",
       "signature": "staff|staff-district-surname-length|1b430d94c5fc682f6bc9241233bc3cf4a2f45ee2c62f1e35eebfd68f3d47efa4",
       "day": 18,
-      "date": null
+      "date": "2026-12-19"
     },
     {
       "id": "b44ac3a3b1c9d71c",
       "fingerprint": "name a science class that lasts the whole school year",
       "signature": "course|course-length|61a6d2b84107300adab03b828a8f17ac39d7b441867e9354e7d4d779e3b2a5d8",
       "day": 18,
-      "date": null
+      "date": "2026-12-19"
     },
     {
       "id": "73d063abee873fd0",
       "fingerprint": "name a pta event tryout or fundraiser at a revere elementary school from its december 2026 calendar",
       "signature": "event|district-events|ee1d0cd4aecee3cd1984958f267082c6b096e7cfddbb62f3e6a294cdde7aea57",
       "day": 18,
-      "date": null
+      "date": "2026-12-19"
     },
     {
       "id": "e285ac0b0d988dad",
       "fingerprint": "name a kindergarten teacher",
       "signature": "staff|staff-grade|fe5c571ded2c1cfc540e618b7bd707a28e735fe601708e6da72670d59e430550",
       "day": 18,
-      "date": null
+      "date": "2026-12-19"
     },
     {
       "id": "fe0248d877559519",
       "fingerprint": "name a stem or tech teacher at any revere school",
       "signature": "staff|staff-subject|a51e989dd7859de3747b79e56a7406a4e6cc5b62a16e14d9c82c60018a475d08",
       "day": 18,
-      "date": null
+      "date": "2026-12-19"
     },
     {
       "id": "75a6140b0939f75c",
       "fingerprint": "name a stem or tech class with 3 or more words in its name skip the when you count",
       "signature": "course|course-title|afe00d419310b50c0bba52783459f269cfa6c50130a0522951b85d1646f82d25",
       "day": 18,
-      "date": null
+      "date": "2026-12-19"
     },
     {
       "id": "e1cd2bf4f7499090",
       "fingerprint": "name a music or theatre group",
       "signature": "activity|clubs-topics|48ea26ed2e7e178e24465ce3bd79ff2cb9a7f600a45d814911fe2fa14d93b3cb",
       "day": 18,
-      "date": null
+      "date": "2026-12-19"
     },
     {
       "id": "0053ed7558ac5477",
       "fingerprint": "name a custodian at bath elementary",
       "signature": "staff|staff-roles|591ecdde1a8d599629d3a8920ab17ab0a3f6979222b9e48f6849063fc35ffa52",
       "day": 19,
-      "date": null
+      "date": "2026-12-20"
     },
     {
       "id": "5a21650a9be522ea",
       "fingerprint": "name a revere staff member whose job is in payroll treasury accounting or finance",
       "signature": "staff|staff-district-role|162a4eeb33c12f0d320bac00db6a23a801f13b39c665df2d5d53b3b3fd127fbf",
       "day": 19,
-      "date": null
+      "date": "2026-12-20"
     },
     {
       "id": "2341d3a66e58faba",
       "fingerprint": "name a math teacher at revere high school",
       "signature": "staff|staff-department-campus|85ff1f846165c93e9bedfde18d4cfbb8abf6bac7cbb16379c63c906304afe518",
       "day": 19,
-      "date": null
+      "date": "2026-12-20"
     },
     {
       "id": "90d84eb3b96b2e18",
       "fingerprint": "name a of track or cross country",
       "signature": "coach|coaches|9f4c4cb5fd3c69d92c45c1ecb146268692e5a7ccaca938f29ecfcde2771d4483",
       "day": 19,
-      "date": null
+      "date": "2026-12-20"
     },
     {
       "id": "9971a5a326a81150",
       "fingerprint": "name a school club or activity besides varsity sports",
       "signature": "activity|clubs-overview|b4e77ac982e607b4ffd239e91c1e85bc91fefa48438a6323b05fb82ec3a4cd38",
       "day": 19,
-      "date": null
+      "date": "2026-12-20"
     },
     {
       "id": "f10369f01bf364ad",
       "fingerprint": "name an honors class",
       "signature": "course|course-level|076dcd55265eeae71525c4d4299c28ff1b7b4526fa294d6f53ddc8158441dcd1",
       "day": 19,
-      "date": null
+      "date": "2026-12-20"
     },
     {
       "id": "085096ee1f47fef5",
       "fingerprint": "name a world language class with 3 or more words in its name skip the when you count",
       "signature": "course|course-title|4c78cfe198324dce94644d3594392d10baefa24e07d77a44bc7d4af666151119",
       "day": 19,
-      "date": null
+      "date": "2026-12-20"
     },
     {
       "id": "f5a977216fd150bb",
       "fingerprint": "name a second grade teacher",
       "signature": "staff|staff-grade|8e85a3ec23770931fa51063a0fbe42c9bc0860cf52b6b0c9fc5916fd8b8c222f",
       "day": 20,
-      "date": null
+      "date": "2026-12-21"
     },
     {
       "id": "2a2226d460ee3073",
       "fingerprint": "name a school show or tryout listed on a revere calendar for december 2026",
       "signature": "event|district-events|ae14e6f8bba95d71026456f8b4f8ddaec528825e661214fefb71ac1ae381244c",
       "day": 20,
-      "date": null
+      "date": "2026-12-21"
     },
     {
       "id": "43325c7b8c393f46",
       "fingerprint": "name a business class",
       "signature": "course|course-department|a0d0e659f6f82b168dc93139860c7bad97e718d7a22f1d486d97445915493eab",
       "day": 20,
-      "date": null
+      "date": "2026-12-21"
     },
     {
       "id": "a34427d693b76073",
       "fingerprint": "name an activity whose name starts with r or s skip the",
       "signature": "activity|clubs-letters|e0e47201e0b6501950d2a2fac6fe2ca7afb6893d43cc01d58fb05479fadc1897",
       "day": 20,
-      "date": null
+      "date": "2026-12-21"
     },
     {
       "id": "f7de3d4fa0639005",
       "fingerprint": "name a science class that is regular level no ap honors or college credit plus",
       "signature": "course|course-standard|03a71523225df3e76f87fa9f16a288f52793ced06fd4358bcb919bd63f8b0fa6",
       "day": 20,
-      "date": null
+      "date": "2026-12-21"
     },
     {
       "id": "30212fac08a036b9",
       "fingerprint": "name someone who works at revere high school and another revere school",
       "signature": "staff|staff-cross-campus|808a90df86fd3737b65df57e902659341e585caa5054fa0bc01a7614a20b25ba",
       "day": 20,
-      "date": null
+      "date": "2026-12-21"
     },
     {
       "id": "523c1715140da0f6",
       "fingerprint": "name a teacher whose first and last names have the same number of letters",
       "signature": "staff|staff-wordplay|50fb6544e565a56a63065915eccef18268867e213abb114e2805dd8733d2205d",
       "day": 20,
-      "date": null
+      "date": "2026-12-21"
     },
     {
       "id": "2ece2fac838c2d7a",
       "fingerprint": "name a of a revere high girls team",
       "signature": "coach|coaches|d00e428b44dc79b0691255bd598d52d097e25be1f9ab22937da97e50185216b0",
       "day": 21,
-      "date": null
+      "date": "2026-12-22"
     },
     {
       "id": "6488101a2296b0ef",
       "fingerprint": "name an activity with no performances and no club in its name",
       "signature": "activity|clubs-words|f1cbb2561b8ad280f7a5d182e9d315d151851c1bc91f09cc44bb8d378a9b51c4",
       "day": 21,
-      "date": null
+      "date": "2026-12-22"
     },
     {
       "id": "91d11a3455300fe4",
       "fingerprint": "name someone on staff at richfield elementary their job title must leave out teacher",
       "signature": "staff|staff-campus|ad0e17aa3d7a0be328bca79abcc981eafa44a3c4c524fee1bea028df88b6a8f1",
       "day": 21,
-      "date": null
+      "date": "2026-12-22"
     },
     {
       "id": "a55f31a2574ebc9b",
       "fingerprint": "name an art teacher at any revere school",
       "signature": "staff|staff-subject|91d01e3550117cb8f9acbb527635badc9ab89884295d62754adfd2fd2adc0d33",
       "day": 21,
-      "date": null
+      "date": "2026-12-22"
     },
     {
       "id": "5cada2ffedef76d3",
       "fingerprint": "name an intervention specialist at any revere school they help kids who need extra support",
       "signature": "staff|staff-district-role|030ed90c0db96e6970103299e8c507519d80cd38c64eab73957abe9ebeff891f",
       "day": 21,
-      "date": null
+      "date": "2026-12-22"
     },
     {
       "id": "9beb69a0c5f8a252",
       "fingerprint": "name a social studies class that lasts one semester",
       "signature": "course|course-length|631e66dcdda8c3ec1ea8bcf6ab6ce6eb8461cfeaf625572b45aaf9d5d2fe4438",
       "day": 21,
-      "date": null
+      "date": "2026-12-22"
     },
     {
       "id": "f4a016fcdffbfb4b",
       "fingerprint": "name an ap class",
       "signature": "course|course-level|542594c9773cf2d39bd0183b08c6e2dbbe65fa50ec20d6dc5224e01943c2f9aa",
       "day": 21,
-      "date": null
+      "date": "2026-12-22"
     },
     {
       "id": "571163a3422769ed",
       "fingerprint": "name someone at revere high school with a cafeteria or food service job title",
       "signature": "staff|staff-roles|9a93fb6cfffb050d04bc96706b301c1cfbc2727cb503700e39e953ba6fcb40bc",
       "day": 22,
-      "date": null
+      "date": "2026-12-23"
     },
     {
       "id": "44bdea463c436b5a",
       "fingerprint": "name a health or gym class",
       "signature": "course|course-department|08dd63363953c826f21a3178877d0c59c9bf96a73a90b685494749fc498327c4",
       "day": 22,
-      "date": null
+      "date": "2026-12-23"
     },
     {
       "id": "9f15d710797e564e",
       "fingerprint": "name an honors class in a subject other than science",
       "signature": "course|course-level-subject|f755ee604c5957f563b371b8cf684cadec5681f0ba4be92f87843eb647d1ce90",
       "day": 22,
-      "date": null
+      "date": "2026-12-23"
     },
     {
       "id": "43f6baabef345c0e",
       "fingerprint": "name a music teacher at revere middle school",
       "signature": "staff|staff-department-campus|0d75d3f0797d179834b29e3b1f7848bf94c519877c6bcd14ed3ad48694ca0f81",
       "day": 22,
-      "date": null
+      "date": "2026-12-23"
     },
     {
       "id": "96cef282f7447fcf",
       "fingerprint": "name a revere school partner that helps with learning art or sports",
       "signature": "partner|district-partners|3ab8266549b30ebbfd17ffe47873c8b90ef21f9929c569650070c04c1867ff4e",
       "day": 22,
-      "date": null
+      "date": "2026-12-23"
     },
     {
       "id": "647289fb7a5c7c22",
       "fingerprint": "name a revere teacher whose first and last names start with the same letter",
       "signature": "staff|staff-wordplay|610cd65d08a20b5bfb82aabc04894a9716002c33323fc5b634ca5acb6c53010e",
       "day": 22,
-      "date": null
+      "date": "2026-12-23"
     },
     {
       "id": "bbaa5548b49d4f23",
       "fingerprint": "name an optional class in business or the career academy",
       "signature": "course|course-cross-catalog|44e2958030940f0aa4fe6fbddb57017948bd362ec77f64d7a7b19403fdf7689f",
       "day": 22,
-      "date": null
+      "date": "2026-12-23"
     },
     {
       "id": "8bcab7a53a292599",
       "fingerprint": "name an ap class in math science or tech",
       "signature": "course|course-level-subject|f40249bd09a8ad21af2ae8ba7b9d266d5137cf1d870e4cf12f35e6fa612d0f4b",
       "day": 23,
-      "date": null
+      "date": "2026-12-24"
     },
     {
       "id": "8beaaf570051a129",
       "fingerprint": "name a music teacher at any revere school",
       "signature": "staff|staff-subject|684ce8a33540e41ecb4f1f96be6a3e271d575403a9b639c432253ca38102dfb1",
       "day": 23,
-      "date": null
+      "date": "2026-12-24"
     },
     {
       "id": "44f2d18e4dd2b41c",
       "fingerprint": "name a revere teacher with exactly 8 letters in their last name",
       "signature": "staff|staff-district-surname-length|314bf9f167b96162ab9bdcf355e8e4d09a79de4336a07ab4edb6420b272ced5f",
       "day": 23,
-      "date": null
+      "date": "2026-12-24"
     },
     {
       "id": "2ab4c799ddda0cc1",
       "fingerprint": "name one of the six skills in reveres vision of a minuteman",
       "signature": "vision|district-vision|302679af944490443d1efc1db3f6e862925b124d82cf3e19d3c2fbedd31de6fb",
       "day": 23,
-      "date": null
+      "date": "2026-12-24"
     },
     {
       "id": "28e6093cf299c42c",
       "fingerprint": "name a math class with 3 or more words in its name skip the when you count",
       "signature": "course|course-title|f2d2cc794bce25bdd58ff108f2550fd2071d647c3267e628eab150208cc9eb9b",
       "day": 23,
-      "date": null
+      "date": "2026-12-24"
     },
     {
       "id": "a33da22ffce25659",
       "fingerprint": "name a group that helps students feel welcome supported or healthy",
       "signature": "activity|clubs-topics|9f093860cb6851e00d1c19925d47501d2820fff0398ea42e82f04c2249087637",
       "day": 23,
-      "date": null
+      "date": "2026-12-24"
     },
     {
       "id": "544501a5c29e3f45",
       "fingerprint": "name someone with bus driver in their job title",
       "signature": "staff|staff-district-role|b13ee3faedd0eacc6eec9dbde50f4bf0cc926e5dfef53cf467f8114989d468fb",
       "day": 23,
-      "date": null
+      "date": "2026-12-24"
     },
     {
       "id": "7929612a4d3bd545",
       "fingerprint": "name a custodian at revere middle school",
       "signature": "staff|staff-roles|0957fcc780865809bcacff22f4ecca46ca662300bb1fb88df3a3b70dc15be589",
       "day": 24,
-      "date": null
+      "date": "2026-12-25"
     },
     {
       "id": "9484b626bae3a008",
       "fingerprint": "name a group or activity about art theater or music",
       "signature": "activity|clubs-topics|8f4dc710313e19e4aec3571e56654da3668242a976b3e04d875686a5e6172520",
       "day": 24,
-      "date": null
+      "date": "2026-12-25"
     },
     {
       "id": "5a4c1426f5ff26e8",
       "fingerprint": "name one of the two towns that joined to start revere local schools",
       "signature": "place|district-geography|e7b2d92de5cd524bfe547fdd7c047fbf54624d68a7dcc5e221ce53fe3d6a0952",
       "day": 24,
-      "date": null
+      "date": "2026-12-25"
     },
     {
       "id": "547376c1a1d3fbad",
       "fingerprint": "name a math class 9th graders can take",
       "signature": "course|course-access|e84ae8cfee0bc3101b65b4d39fc1fc7057af901c0c5e66a67c1d4823aa04c581",
       "day": 24,
-      "date": null
+      "date": "2026-12-25"
     },
     {
       "id": "6f0fe7f99185a63b",
       "fingerprint": "name a language teacher at revere high school",
       "signature": "staff|staff-department-campus|4228b5dd847ed0c038e078fbbcf6974b4e615e5c16d957de222057cfe179eb3b",
       "day": 24,
-      "date": null
+      "date": "2026-12-25"
     },
     {
       "id": "0bbdedef46532ec3",
       "fingerprint": "name a class worth a quarter credit",
       "signature": "course|course-cross-catalog|66251fe2ea6171d3b2ecd4a35c6c8a945f3d1d738e19254b0fa9f007426f61d5",
       "day": 24,
-      "date": null
+      "date": "2026-12-25"
     },
     {
       "id": "dce0bcdab7eb51d9",
       "fingerprint": "name an occupational or physical therapist at revere",
       "signature": "staff|staff-district-role|1e1270f550693399fdcc832d664e07c6d68f762678c0ba011c6c222e80a70192",
       "day": 24,
-      "date": null
+      "date": "2026-12-25"
     },
     {
       "id": "b33c2910a6bcd6ea",
       "fingerprint": "name a revere principal or assistant principal",
       "signature": "staff|staff-district-role|c3bbb6c5a8a8d5c06002380c36efc7de616c4291283efba70dfcd9fd5ce9e241",
       "day": 25,
-      "date": null
+      "date": "2026-12-26"
     },
     {
       "id": "28f9df27d9a6fff8",
       "fingerprint": "name a stem or tech class",
       "signature": "course|course-department|6ac7acb8613cfdbf1a5a0275c93e0aa1cd0fba3fa1774f65eb5734ff8457a6e0",
       "day": 25,
-      "date": null
+      "date": "2026-12-26"
     },
     {
       "id": "22753c708a9725c7",
       "fingerprint": "name a revere high for a sport played on a court",
       "signature": "coach|coaches|67a907a70d967685255b05498abb4675308433069f69aa4e1cb77c34fc22e6b9",
       "day": 25,
-      "date": null
+      "date": "2026-12-26"
     },
     {
       "id": "28912e7c5d6fd9db",
       "fingerprint": "name an english teacher at revere high school",
       "signature": "staff|staff-department-campus|d5f3efe1e9bc292bedbb832f9d3c46206d2e5ee59e37091fb7c414e92c7c679e",
       "day": 25,
-      "date": null
+      "date": "2026-12-26"
     },
     {
       "id": "82cf4f31767f39a0",
       "fingerprint": "name an ap class in science",
       "signature": "course|course-level-subject|edc8a79c13f5f253a32193b053c96ef7531092c8b0301a21246449b77e0a1aff",
       "day": 25,
-      "date": null
+      "date": "2026-12-26"
     },
     {
       "id": "caefa1d3034b706d",
       "fingerprint": "name an english class with 3 or more words in its name skip the when you count",
       "signature": "course|course-title|312424a79cc09ba31161dfa984167da44fbbf3fb61988859592562991f82c985",
       "day": 25,
-      "date": null
+      "date": "2026-12-26"
     },
     {
       "id": "052a6dec09efe9a7",
       "fingerprint": "name a group that helps people or speaks up for a cause",
       "signature": "activity|clubs-topics|d1e898169de9a8049c3aa408bb5a544e1746de768b15b30b6958bd30b9d10dda",
       "day": 25,
-      "date": null
+      "date": "2026-12-26"
     },
     {
       "id": "9d6de7ed09c0b810",
       "fingerprint": "name a teacher with exactly 4 vowels in their last name count a e i o and u",
       "signature": "staff|staff-vowels|633dc99993dba95720ead95bafdac8a4c1ef2e0e81482ffc2e331d54e6a9c47f",
       "day": 26,
-      "date": null
+      "date": "2026-12-27"
     },
     {
       "id": "863f7f4177634ce2",
       "fingerprint": "name a science class for 11th or 12th graders only",
       "signature": "course|course-access|e5abb994986a9d809b85953bc167080b33648c8d2538469ebb8f31fb2779c076",
       "day": 26,
-      "date": null
+      "date": "2026-12-27"
     },
     {
       "id": "dff2763363b780fd",
       "fingerprint": "name a college credit plus class",
       "signature": "course|course-level|7b43740b4dd0ee1ed988c6b9acaa711a0fe7bfd3cbb9cf49e1f2ee4355f2eece",
       "day": 26,
-      "date": null
+      "date": "2026-12-27"
     },
     {
       "id": "7d45c94565b40b84",
       "fingerprint": "name a revere high sport with a boys team and a girls team",
       "signature": "sport|athletics-teams|ae0fbf2144b690c80c340642d3d8bce3593514fb4f6d053b99e8268b2ee38bc6",
       "day": 26,
-      "date": null
+      "date": "2026-12-27"
     },
     {
       "id": "45cd96cb14a3186d",
       "fingerprint": "name an intervention specialist at richfield elementary they help kids who need extra support",
       "signature": "staff|staff-roles|4031af7178983301d113f4a6d2fead79066945829ee43e5ee66f90648f81aa14",
       "day": 26,
-      "date": null
+      "date": "2026-12-27"
     },
     {
       "id": "2b59aa34a5355b48",
       "fingerprint": "name a club meeting concert or community event on a revere school calendar for december 2026",
       "signature": "event|district-events|97996a191e177eeb82c56005f01a4b894806ec1717bd6237ad65831723e3d2c1",
       "day": 26,
-      "date": null
+      "date": "2026-12-27"
     },
     {
       "id": "8067c2ac886efb4d",
       "fingerprint": "name a language class with ii 2 in its name",
       "signature": "course|course-cross-catalog|5d4cf96f57b19c4ec6e51c43e6df997f37bb7658df3e3ca2ebc253de7537261d",
       "day": 26,
-      "date": null
+      "date": "2026-12-27"
     },
     {
       "id": "67a8e7c474875eac",
       "fingerprint": "name someone who works at bath elementary and another revere school",
       "signature": "staff|staff-cross-campus|3e95665f6662e6b303ee11641d0de3ce446693575d8acdef978a4f45c51c2bb6",
       "day": 27,
-      "date": null
+      "date": "2026-12-28"
     },
     {
       "id": "1ffb84977bc9a53a",
       "fingerprint": "name a class that lasts all year and is worth half a credit",
       "signature": "course|course-cross-catalog|4b5287cc7dcce252477d566086addb48185a6210b57a6bc86442b4be839ab9fb",
       "day": 27,
-      "date": null
+      "date": "2026-12-28"
     },
     {
       "id": "07519e87af4156ba",
       "fingerprint": "name a revere high sport where athletes race",
       "signature": "sport|athletics-equipment|a3d961bbff22754705d4605298526f180cfba6d2a422590538f6ad8432ab88f0",
       "day": 27,
-      "date": null
+      "date": "2026-12-28"
     },
     {
       "id": "fa22217070728bc0",
       "fingerprint": "name a fourth grade teacher",
       "signature": "staff|staff-grade|5f0c7ba63074ac8921704aecf9479b0c0c6862798e14b4e053ca6a67b2a77f53",
       "day": 27,
-      "date": null
+      "date": "2026-12-28"
     },
     {
       "id": "112f3b6276f5cd3b",
       "fingerprint": "name a social studies class that lasts the whole school year",
       "signature": "course|course-length|db699f6b8a8936e4b8d34ab63f9376f4831e73c04052194cd98eb20646623347",
       "day": 27,
-      "date": null
+      "date": "2026-12-28"
     },
     {
       "id": "82d0037cdf05b77a",
       "fingerprint": "name a teacher at revere high school",
       "signature": "staff|staff-campus|8705dc40b70af4447df9667460630ef82fb041de08f107832c9a724295947653",
       "day": 27,
-      "date": null
+      "date": "2026-12-28"
     },
     {
       "id": "34c63d5aaeba2571",
       "fingerprint": "name a school revere played after the regular season in the lanterns fall 2025 recap",
       "signature": "fall-opponent|fall-opponents|e19625734fd7883231167c005fae6b32c43f798dd0a377517f36c2a53913215f",
       "day": 27,
-      "date": null
+      "date": "2026-12-28"
     },
     {
       "id": "c04abd50dbe63e94",
       "fingerprint": "name a math class with geometry or algebra in its name",
       "signature": "course|course-cross-catalog|84989e2bc6b93fa6be39217529e98704aa26ea402d4dbad7bea089e49d313820",
       "day": 28,
-      "date": null
+      "date": "2026-12-29"
     },
     {
       "id": "fd523c8b645f4067",
       "fingerprint": "name a social studies teacher at revere middle school",
       "signature": "staff|staff-department-campus|19ea8991f490874253fa65982f1838499368b435cb118ebf463e5f1ab4cfe539",
       "day": 28,
-      "date": null
+      "date": "2026-12-29"
     },
     {
       "id": "e7f83ce85098a92c",
       "fingerprint": "name a revere teacher with exactly 5 letters in their last name",
       "signature": "staff|staff-district-surname-length|1bcaf9b145c192e000f0d564241727df606ecb6e843d63a315b7b94aa82c7f0e",
       "day": 28,
-      "date": null
+      "date": "2026-12-29"
     },
     {
       "id": "db892416a5b542e8",
       "fingerprint": "name an honors class in world language",
       "signature": "course|course-level-subject|d5b63b7143c27ace1bfe2c6f25a9473ed05bb2ab7edbfde15c97ce5f96b7110c",
       "day": 28,
-      "date": null
+      "date": "2026-12-29"
     },
     {
       "id": "b1b09c651f8bb719",
       "fingerprint": "name someone at revere middle school with a cafeteria or food service job title",
       "signature": "staff|staff-roles|8e2444e037e649e79bfef012a3e5b81b4b85aac460b6af8ca7b3009f7b19dc38",
       "day": 28,
-      "date": null
+      "date": "2026-12-29"
     },
     {
       "id": "ce611723cd0a84a0",
       "fingerprint": "name a revere high sport that uses a ball",
       "signature": "sport|athletics-play|91a7d3950fe8b60267a597ce2a37fb5f9d69b072dcee59b3a1242c2e4e3d5fff",
       "day": 28,
-      "date": null
+      "date": "2026-12-29"
     },
     {
       "id": "2cddabdf6bb67e11",
       "fingerprint": "name an ap class for 11th or 12th graders only",
       "signature": "course|course-level-access|ae6fc1aa95cd50c02b88f978a8c98d03e355f921522e1dd0940bc43f642cbda3",
       "day": 28,
-      "date": null
+      "date": "2026-12-29"
     },
     {
       "id": "0e057c15210f9993",
       "fingerprint": "name a class with art or painting in its name",
       "signature": "course|course-cross-catalog|d353ac3cf0112edfd963c1035bc5b09b293d1ec9c765dcb4412f026c429c8249",
       "day": 29,
-      "date": null
+      "date": "2026-12-30"
     },
     {
       "id": "54a74869dd0c8a56",
       "fingerprint": "name an english class that is regular level no ap honors or college credit plus",
       "signature": "course|course-standard|3cae777569d53f93ac54f0ed9d9d04fb0bc82c0c9279cde1d5cee78ffc84bbcb",
       "day": 29,
-      "date": null
+      "date": "2026-12-30"
     },
     {
       "id": "d96ef70e7b843184",
       "fingerprint": "name a community event or pta meeting on a revere school calendar for december 2026",
       "signature": "event|district-events|299bd4b0f775c7cbc17f23d6b1ea7e30ae3a73e6a459945c63ed0ae191e38722",
       "day": 29,
-      "date": null
+      "date": "2026-12-30"
     },
     {
       "id": "83cadd4deb4abc50",
       "fingerprint": "name an english teacher at any revere school",
       "signature": "staff|staff-subject|033034aa5624b4e4220c5d2491a0ba3716d4cd85a53559820644dace6aba3615",
       "day": 29,
-      "date": null
+      "date": "2026-12-30"
     },
     {
       "id": "f9fd8475194ef6e8",
       "fingerprint": "name a revere teacher whose last name starts with d",
       "signature": "staff|staff-initial|db87bf6694a7cc95635b7fee40ba0aba8ff6b1b32f15fd22af9af5b8e2f077b1",
       "day": 29,
-      "date": null
+      "date": "2026-12-30"
     },
     {
       "id": "baaa5e54be11e2dd",
       "fingerprint": "name a custodian or head custodian at any revere school",
       "signature": "staff|staff-district-role|fd36b4627c434367fdd6423ae25d851b98aac1f2158aaa14c9c559b8455dbcc6",
       "day": 29,
-      "date": null
+      "date": "2026-12-30"
     },
     {
       "id": "4a61cad895764850",
       "fingerprint": "name a of a revere high boys team",
       "signature": "coach|coaches|92130ee6e2cde210504308a0bb9ef56ac0195f1f49afc2de84e4fd47cf90fbe3",
       "day": 29,
-      "date": null
+      "date": "2026-12-30"
     },
     {
       "id": "cf30a5cdf0312fc4",
       "fingerprint": "name a group on revere schools partner list",
       "signature": "partner|district-partners|c85ec830c2247df5ec71bfaef3f10ef5356d79ce27f467367d96321ef258da6a",
       "day": 30,
-      "date": null
+      "date": "2026-12-31"
     },
     {
       "id": "36604c6c420f80ca",
       "fingerprint": "name a custodian at richfield elementary",
       "signature": "staff|staff-roles|1004238ce4598c02497cedb7f69e0b73b9cf9f82ee9baf59d339031d59cb822c",
       "day": 30,
-      "date": null
+      "date": "2026-12-31"
     },
     {
       "id": "eb1584e3c1c6932f",
       "fingerprint": "name a school that joined the suburban league after revere revere joined in 1958",
       "signature": "league|league-history|3ac290f77455928e87067b1f35fecca93fb45be384ee8cf865363a7a0dbd37b3",
       "day": 30,
-      "date": null
+      "date": "2026-12-31"
     },
     {
       "id": "9cc10dab0813b2c8",
       "fingerprint": "name a world language class that lasts the whole school year",
       "signature": "course|course-length|5ebc85b4177d6880df270cd2ceca8f56fdd60c4afff9e90ca86d573e8366a48c",
       "day": 30,
-      "date": null
+      "date": "2026-12-31"
     },
     {
       "id": "fadc65b3c210854d",
       "fingerprint": "name a group that studies a school subject or competes in one",
       "signature": "activity|clubs-topics|5bf294ee5cf67a9c5befc3d8cd84dcdb89ea1011a92af2d33d63292559ca054b",
       "day": 30,
-      "date": null
+      "date": "2026-12-31"
     },
     {
       "id": "bdd4bf85f1d46195",
       "fingerprint": "name a music class",
       "signature": "course|course-department|dea62adc91388f4e3723a8e7f58c2f9c7d9afcba0aff3d0f5e7895cfffcab3d8",
       "day": 30,
-      "date": null
+      "date": "2026-12-31"
     },
     {
       "id": "1229609309f80d88",
       "fingerprint": "name a science teacher at revere high school",
       "signature": "staff|staff-department-campus|5263cc7764b8f028cf8595cc8c561ac8c1ceb1f308693011c4f2942c0ff56164",
       "day": 30,
-      "date": null
+      "date": "2026-12-31"
     }
   ]
 }
