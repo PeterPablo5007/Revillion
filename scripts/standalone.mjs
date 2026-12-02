@@ -8,7 +8,7 @@ function resolveModule(url) {
   const module = '__revillion' + modules.size;
   modules.set(url.href, module);
   const source = readFileSync(url, 'utf8');
-  const names = [...source.matchAll(/^export (?:const|class|function) (\w+)/gm)].map(match => match[1]);
+  const names = [...source.matchAll(/^export (?:const|class|(?:async )?function) (\w+)/gm)].map(match => match[1]);
   const body = source.replace(/^import (\{[^\n]+\}) from '([^']+)';\n/gm, (_, names, path) =>
     'const ' + names + ' = ' + resolveModule(new URL(path, url)) + ';\n').replace(/^export /gm, '');
   output.push('const ' + module + ' = (() => {\n' + body + '\nreturn { ' + names.join(', ') + ' };\n})();\n');

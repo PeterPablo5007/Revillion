@@ -2,5 +2,6 @@ export const seasonConfig = Object.freeze({
   launchDate: '2026-12-02',
   days: 30,
   timeZone: 'America/New_York',
-  publicUrl: null
+  publicUrl: null,
+  answerStatsUrl: 'https://revillion-answer-stats.minorbead2.chatgpt.site/answer-stats'
 });

@@ -61,6 +61,7 @@ button, input { -webkit-tap-highlight-color: transparent; }
 .play { width: min(276px, 100%); min-height: 58px; font-size: 1.08rem; }
 .replay-preview { min-height: 42px; margin-top: 6px; padding: 0 12px; border: 0; background: none; color: var(--sky); text-decoration: underline; text-underline-offset: 4px; }
 .launch-timing { margin: 14px 0 0; color: #bbd6e7; font-size: 13px; }
+.answer-stats-note { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
 .pulse { display: inline-block; margin-right: 5px; width: 6px; height: 6px; background: #90d7f6; border-radius: 50%; vertical-align: 2px; }
 .how { width: min(100%, 756px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; margin: clamp(38px, 9vh, 91px) 0 10px; padding: 22px 0 0; border-top: 1px solid var(--line); }
 .how > div { display: flex; align-items: flex-start; gap: 11px; }
@@ -132,6 +133,8 @@ button, input { -webkit-tap-highlight-color: transparent; }
 .result-label strong { font-size: 15px; }
 .result-label small, .round-results summary b { color: var(--tier); }
 .result-label small { overflow-wrap: anywhere; }
+.result-label .answer-count { margin-top: 2px; color: var(--muted); font-size: 12px; }
+.result-label .answer-count[hidden] { display: none; }
 .round-results summary b { font: 700 13px var(--mono); }
 .round-results summary svg { color: var(--sky); transition: transform .18s; }
 .round-results details[open] summary svg { transform: rotate(180deg); }

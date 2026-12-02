@@ -4,6 +4,7 @@ import { Ocean } from './ocean.js';
 import { Sound } from './sound.js';
 import { dailyDive, easternDate, nextMidnight, offsetDate, preview, seasonStatus } from './schedule.js';
 import { activeKey, getPreferences, personalStats, read, restore, save, write } from './storage.js';
+import { answerCountText, answerStatsEnabled, reportAnswerStats } from './answer-stats.js';
 import { seasonConfig } from '../season.config.js';
 
 const screen = document.querySelector('#screen');
@@ -118,6 +119,7 @@ function home() {
       <button class="primary play" id="play"><span>${playLabel}</span>${icon('down')}</button>
       ${stored?.phase === 'done' && dive.preview ? '<button class="replay-preview" id="replay">Play again</button>' : ''}
       ${launchTiming(status)}
+      ${answerStatsEnabled(dive) ? '<p class="answer-stats-note">Finished answers are counted anonymously to tune future rarity.</p>' : ''}
     </section>
     <section class="how" aria-label="How to play">
       <div><span class="how-icon">${icon('timer')}</span><p><strong>7 timed rounds</strong><small>25 seconds to find a valid answer.</small></p></div>
@@ -132,6 +134,7 @@ function home() {
     if (existing && !(replay && dive.preview && existing.phase === 'done')) return showState(existing);
     state = newDive(dive);
     state.revision = existing?.revision ?? 0;
+    if (answerStatsEnabled(dive)) state.statsAttempt = crypto.randomUUID();
     if (persist()) renderRound();
   }
   document.querySelector('#play').addEventListener('click', () => openDive());
@@ -402,7 +405,7 @@ function renderReveal() {
   if (matchMedia('(pointer: fine)').matches) document.querySelector('#next').focus({ preventScroll: true });
 }
 
-function roundReview(question, result, number) {
+function roundReview(question, result, number, showStats) {
   const tier = TIERS[result.tier];
   const groups = TIERS.slice(1).map((answerTier, i) => {
     const answers = question.answers.filter(answer => answer.tier === i + 1)
@@ -422,6 +425,7 @@ function roundReview(question, result, number) {
       <summary style="--tier:${tier.color}">
         <span class="result-label"><strong>Question ${number}</strong>
           <small>${escape(result.answer ?? 'Unanswered')}${result.answer ? ' · ' + tier.name : ''}</small>
+          ${showStats && result.answer ? `<small class="answer-count" data-round="${number - 1}" hidden></small>` : ''}
         </span>
         <b>+${tier.points}</b>
         ${icon('down')}
@@ -445,18 +449,30 @@ function results() {
   const stats = state.dive.preview ? null : officialStats();
   const best = stats?.best ?? Math.max(previous, points);
   const progress = state.dive.preview ? 'Development preview' : 'Day ' + state.dive.number + ' of ' + seasonConfig.days;
+  const showStats = !!state.statsAttempt && answerStatsEnabled(state.dive);
   screen.innerHTML = `<section class="results" aria-labelledby="result-title">
     <div class="eyebrow">${displayDive(state.dive)} <span>·</span> ${progress}</div>
     <h1 id="result-title">Dive complete</h1>
     <div class="final-totals">${totals(points)}</div>
     <p class="achievement">${points === best ? 'Personal best' : 'Personal best · ' + best + ' / 700'}${legendary ? ' · ' + legendary + ' legendary' : ''}</p>
     <p class="review-guide">Select a question to see all accepted answers by rarity.</p>
-    <ol class="round-results" role="list">${state.results.map((result, i) => roundReview(rankedQuestion(state, i), result, i + 1)).join('')}</ol>
+    <ol class="round-results" role="list">${state.results.map((result, i) => roundReview(rankedQuestion(state, i), result, i + 1, showStats)).join('')}</ol>
     ${stats ? statsMarkup(stats) : ''}
     <div class="result-actions"><button id="copy" class="primary">${icon('copy')} Copy results</button><button id="again" class="secondary">Back to surface</button></div>
     <p id="results-timing" class="launch-timing">${state.dive.preview ? 'Season launch date pending' : ''}</p>
     <p id="copy-status" class="round-hint" aria-live="polite"></p>
   </section>`;
+  if (showStats) {
+    const slots = screen.querySelectorAll('.answer-count');
+    void reportAnswerStats(state).then(report => {
+      if (!report) return;
+      for (const slot of slots) {
+        if (!slot.isConnected) continue;
+        slot.textContent = answerCountText(report.chosenByOthers[slot.dataset.round], report.otherDives);
+        slot.hidden = false;
+      }
+    });
+  }
   document.querySelector('#again').addEventListener('click', home);
   document.querySelector('#copy').addEventListener('click', async () => {
     const note = state.dive.preview ? ' (PREVIEW)' : '';

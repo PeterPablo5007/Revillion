@@ -35,20 +35,22 @@ export function restore(dive) {
   const input = typeof data.input === 'string' ? data.input.slice(0, 100) : '';
   const suggestion = data.phase === 'guess' && input &&
     dive.questions[data.round].answers.some(answer => answer.name === data.suggestion) ? data.suggestion : null;
+  const statsAttempt = typeof data.statsAttempt === 'string' &&
+    /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(data.statsAttempt) ? data.statsAttempt : null;
   return {
     dive, rankingVersion, phase: data.phase, round: data.round, results: data.results,
-    previewEnd: data.previewEnd, deadline: data.deadline, input, suggestion,
+    previewEnd: data.previewEnd, deadline: data.deadline, input, suggestion, statsAttempt,
     revision: data.revision
   };
 }
 
 export function save(state) {
-  const { dive, rankingVersion, phase, round, results, previewEnd, deadline, input, suggestion } = state;
+  const { dive, rankingVersion, phase, round, results, previewEnd, deadline, input, suggestion, statsAttempt } = state;
   const key = progressKey(dive.id);
   const previous = restore(dive);
   if ((previous?.revision ?? 0) > (state.revision ?? 0)) return false;
   state.revision = (state.revision ?? 0) + 1;
-  write(key, { version: 1, rankingVersion, revision: state.revision, phase, round, results, previewEnd, deadline, input, suggestion,
+  write(key, { version: 1, rankingVersion, revision: state.revision, phase, round, results, previewEnd, deadline, input, suggestion, statsAttempt,
     questions: dive.questions.map(q => q.id) });
   if (phase !== 'done') write(activeKey, dive.id);
   else if (read(activeKey) === dive.id) write(activeKey, null);

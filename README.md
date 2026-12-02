@@ -18,7 +18,13 @@ The site opens the next Dive at midnight in America/New_York, including daylight
 
 ## GitHub Pages
 
-Open the repository’s **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select **main** and **/ (root)**, and save. The game uses relative asset paths and requires no build or external service at runtime.
+Open the repository’s **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select **main** and **/ (root)**, and save. The game uses relative asset paths and requires no build.
+
+## Shared answer counts
+
+On the public site, a finished official Dive sends the date, its anonymous receipt, and the accepted answers to the answer stats service. The Dive Complete screen shows how many other completed Dives picked each answer the player chose. Each Dive counts once across reloads. Preview games, offline downloads, and Dives started before this feature was enabled are excluded.
+
+The Revillion Answer Stats Site keeps the `answer_counts` and `daily_totals` tables for later rarity review. Divide each answer's picks by the number of completed Dives for that date and check sample size before adjusting rankings. Published scores stay fixed.
 
 ## Checks and source
 
