@@ -149,6 +149,14 @@ button, input { -webkit-tap-highlight-color: transparent; }
 .answer-tier .your-answer { display: inline-flex; align-items: center; gap: 4px; color: var(--answer-tier); font-weight: 600; }
 .your-answer svg { flex: none; width: 15px; height: 15px; }
 .result-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+.ad-group { display: none; width: min(100% - 34px, 756px); margin: 0 auto 26px; gap: 17px; }
+body[data-view="home"] .ad-group[data-ad-view="home"]:not(:empty) {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+body[data-view="results"] .ad-group[data-ad-view="results"]:not(:empty) { display: block; max-width: 540px; }
+.ad-placement { min-width: 0; text-align: center; }
+.ad-placement > small { display: block; margin-bottom: 5px; color: var(--muted); font-size: .75rem; }
+.ad-placement:has(> [data-ad-status="unfilled"]) { display: none; }
 dialog { width: min(100% - 34px, 380px); border: 1px solid #75a5c5; border-radius: 12px; background: #0b243b; color: var(--ink); padding: 21px; }
 dialog::backdrop { background: #020b17b9; }
 .dialog-head, dialog label { display: flex; justify-content: space-between; align-items: center; }
