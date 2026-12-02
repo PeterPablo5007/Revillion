@@ -15,6 +15,8 @@ const shortId = text => createHash('sha256').update(text).digest('hex').slice(0,
 const random = seed => () => ((seed = (Math.imul(seed, 1664525) + 1013904223) | 0) >>> 0) / 4294967296;
 const shuffle = (items, rand) => items.map(item => [rand(), item]).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
 const family = q => q.group.startsWith('staff') ? 'staff' : q.group.startsWith('course') ? 'course' : 'other';
+const minimumPerTier = 3;
+const minimumAnswers = minimumPerTier * 5;
 
 const previewIds = [
   '0cba271c81af2549', // Non-ball sports
@@ -75,6 +77,100 @@ function makeSchedule() {
   throw new Error('Could not allocate thirty balanced, diverse Dives.');
 }
 
+function makeBroaderSchedule(original) {
+  const answerKey = q => (q.verifiedStaff ?? q.answers).map(answer => normalize(answer.name)).sort().join('|');
+  const meetsMinimum = q => (q.verifiedStaff ?? q.answers).length >= minimumAnswers;
+  const reserved = new Set([...original[0], ...all.filter(q => previewIds.includes(shortId(q.signature)))].map(answerKey));
+  const pinned = original.slice(1).map(day => day.filter(question => {
+    const key = answerKey(question);
+    if (!meetsMinimum(question) || reserved.has(key)) return false;
+    reserved.add(key);
+    return true;
+  }));
+  const candidates = questionsFrom(facts, staffDirectory, { broad: true }).flatMap(question => {
+    const key = answerKey(question);
+    if (!meetsMinimum(question) || reserved.has(key)) return [];
+    reserved.add(key);
+    return [{ question, theme: family(question) }];
+  });
+  const neededOthers = pinned.map(day => Number(!day.some(q => family(q) === 'other')));
+  const minFamily = { staff: 2, course: 2, other: 1 };
+  const maxFamily = { staff: 3, course: 3, other: 2 };
+  const minDifficulty = { easy: 1, medium: 2, hard: 1 };
+  const maxDifficulty = { easy: 3, medium: 4, hard: 3 };
+  const countBy = (list, key, categories) =>
+    Object.fromEntries(categories.map(value => [value, list.filter(q => key(q) === value).length]));
+  const unmet = (counts, minimum, applied) => Object.entries(minimum)
+    .reduce((sum, [key, floor]) => sum + Math.max(0, floor - counts[key] - Number(key === applied)), 0);
+
+  for (let attempt = 0; attempt < 250; attempt++) {
+    const rand = random(68753 + attempt * 613);
+    const remaining = new Set(candidates);
+    const days = [original[0]];
+    for (const [index, keep] of pinned.entries()) {
+      const day = [...keep];
+      const themes = countBy(day, family, Object.keys(minFamily));
+      const levels = countBy(day, q => q.difficulty, difficulties);
+      const laterNeed = neededOthers.slice(index + 1).reduce((total, needed) => total + needed, 0);
+      let availableOthers = [...remaining].filter(item => item.theme === 'other').length;
+      while (day.length < 7) {
+        const unusedSlots = 6 - day.length;
+        const eligible = [...remaining].filter(({ question, theme }) => {
+          const level = question.difficulty;
+          return themes[theme] < maxFamily[theme] && levels[level] < maxDifficulty[level] &&
+            !(theme === 'other' && availableOthers <= laterNeed) &&
+            unmet(themes, minFamily, theme) <= unusedSlots &&
+            unmet(levels, minDifficulty, level) <= unusedSlots &&
+            !day.some(q => q.category === question.category || q.group === question.group);
+        });
+        if (!eligible.length) break;
+        const recent = days.slice(-2).flat();
+        const score = ({ question, theme }) =>
+          rand() + .6 * Number(themes[theme] < minFamily[theme]) +
+          .5 * Number(levels[question.difficulty] < minDifficulty[question.difficulty]) -
+          .35 * recent.filter(q => q.group === question.group).length;
+        const [choice] = eligible.map(item => [item, score(item)]).sort((a, b) => b[1] - a[1])[0];
+        day.push(choice.question);
+        remaining.delete(choice);
+        themes[choice.theme]++;
+        levels[choice.question.difficulty]++;
+        availableOthers -= Number(choice.theme === 'other');
+      }
+      if (day.length < 7) break;
+      days.push(shuffle(day, rand));
+    }
+    if (days.length === original.length) return days;
+  }
+  throw new Error('Could not schedule seven broad questions per Dive.');
+}
+
+function rankBroadAnswers(ranked, commonCount) {
+  function divide(count, weights) {
+    const extra = count - minimumPerTier * weights.length;
+    const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
+    let before = 0;
+    return weights.map(weight => {
+      const after = before + weight;
+      const size = minimumPerTier + Math.floor(extra * after / totalWeight) - Math.floor(extra * before / totalWeight);
+      before = after;
+      return size;
+    });
+  }
+  let counts;
+  if (commonCount === undefined) {
+    counts = divide(ranked.length, [2, 4, 6, 5, 1]);
+  } else {
+    const low = Math.max(3 * minimumPerTier, Math.min(ranked.length - 2 * minimumPerTier, commonCount));
+    counts = [...divide(low, [2, 4, 6]), ...divide(ranked.length - low, [5, 1])];
+  }
+  let offset = 0;
+  return counts.flatMap((size, i) => {
+    const group = ranked.slice(offset, offset + size);
+    offset += size;
+    return group.map(answer => ({ ...answer, tier: i + 1 }));
+  });
+}
+
 function chooseExample(question, answers) {
   const sample = question.example;
   if (!sample) return undefined;
@@ -118,16 +214,9 @@ function reviewStaffAnswers(published, verified, prefer, rerank) {
     const familiarity = answer => prefer.get(answer.name) ?? highSchoolFamiliarity(answer);
     const ranked = [...active, ...additions].sort((a, b) =>
       familiarity(b) - familiarity(a) || a.name.localeCompare(b.name, 'en'));
-    const rankedStaff = rankAnswers(ranked);
-    const highSchool = answer => answer.campuses.includes('High School');
-    const mixedCampuses = rankedStaff.some(highSchool) && !rankedStaff.every(highSchool);
-    return {
-      accepted: mixedCampuses ? rankedStaff.map(answer => ({
-        ...answer,
-        tier: highSchool(answer) ? Math.min(3, answer.tier) : Math.max(4, answer.tier)
-      })) : rankedStaff,
-      legacy
-    };
+    const highSchool = ranked.filter(answer => answer.campuses.includes('High School')).length;
+    const commonCount = highSchool > 0 && highSchool < ranked.length ? highSchool : undefined;
+    return { accepted: rankBroadAnswers(ranked, commonCount), legacy };
   }
   const accepted = [...active, ...additions];
   for (const tier of [1, 5]) {
@@ -151,8 +240,9 @@ function serialize(question, slot) {
   const updateRarity = slot > 1;
   const familiarity = item => preference.has(item.name) ? 1000 + preference.get(item.name) :
     updateRarity && item.kind === 'course' ? highSchoolFamiliarity(item) : familiarityFor(item, question);
-  const answers = apQuestion ? original : rankAnswers([...question.answers].sort((a, b) =>
-    familiarity(b) - familiarity(a) || a.name.localeCompare(b.name, 'en')));
+  const sorted = apQuestion ? original : [...question.answers].sort((a, b) =>
+    familiarity(b) - familiarity(a) || a.name.localeCompare(b.name, 'en'));
+  const answers = updateRarity && !question.verifiedStaff ? rankBroadAnswers(sorted) : rankAnswers(sorted);
   // Apply verified additions after scheduling and ranking so existing results and receipts still match.
   const existingAliases = new Set(answers.flatMap(answer => [answer.name, ...answer.aliases].map(normalize)));
   const additions = answerCorrections.filter(correction => correction.questions.includes(id))
@@ -179,7 +269,7 @@ function serialize(question, slot) {
   };
 }
 
-const days = makeSchedule().slice(0, count).map((list, i) => list.map(question => serialize(question, i + 1)));
+const days = makeBroaderSchedule(makeSchedule()).slice(0, count).map((list, i) => list.map(question => serialize(question, i + 1)));
 const preview = previewIds.map(id => {
   const question = all.find(q => shortId(q.signature) === id);
   if (!question) throw new Error('Missing preview question: ' + id);

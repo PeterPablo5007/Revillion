@@ -9,7 +9,7 @@ const ruleExample = (guess, text) => ({ guess, text });
 const sampleWords = ['Wolf', 'Cloud', 'Rocket', 'Penguin', 'Sunshine', 'Moonlight', 'Strawberry'];
 const threeWordName = ruleExample('The Big Blue Boat', '“The Big Blue Boat” has 3 words when you skip “the.”');
 
-export function questionsFrom(facts, staffDirectory) {
+export function questionsFrom(facts, staffDirectory, { broad = false } = {}) {
   const output = [];
   const seenAnswers = new Set();
   const seenPrompts = new Set();
@@ -17,7 +17,8 @@ export function questionsFrom(facts, staffDirectory) {
 
   function add(group, category, difficulty, kind, filter, prompt, { min = 5, prefer = [], context, example, verifiedStaff } = {}) {
     const names = new Set();
-    const answers = facts.filter(fact => fact.kind === kind && filter(fact) && !names.has(normalize(fact.name)) && names.add(normalize(fact.name)));
+    const answers = facts.filter(fact => (Array.isArray(kind) ? kind.includes(fact.kind) : fact.kind === kind) &&
+      filter(fact) && !names.has(normalize(fact.name)) && names.add(normalize(fact.name)));
     const answerSet = answers.map(fact => normalize(fact.name)).sort().join('|');
     const signature = [kind, group, createHash('sha256').update(answerSet).digest('hex')].join('|');
     const fingerprint = normalize(prompt);
@@ -223,8 +224,8 @@ export function questionsFrom(facts, staffDirectory) {
     ruleExample('Luna Wolf', '“Luna” and “Wolf” each have 4 letters.'));
 
   const activityContext = 'Revere High School activities · 2024–25';
-  const activity = (group, difficulty, filter, wording, min = 5, example) =>
-    add(group, 'Clubs & activities', difficulty, 'activity', f => f.edition === '2024–25' && filter(f),
+  const activity = (group, difficulty, filter, wording, min = 5, example, category = 'Clubs & activities') =>
+    add(group, category, difficulty, 'activity', f => f.edition === '2024–25' && filter(f),
       'Name ' + wording + '.', { min, example, context: activityContext });
   activity('clubs-overview', 'easy', () => true, 'a school club or activity besides varsity sports');
   for (const [topics, name, min, example] of [
@@ -336,5 +337,196 @@ export function questionsFrom(facts, staffDirectory) {
     'Name a sport that has its own section in Revere’s Suburban League history.');
   district('archive-sports', 'Athletic history', 'medium', 'archive-sport', f => f.both,
     'Name a sport Revere’s Suburban League history lists for both boys and girls.');
+  if (!broad) return output;
+
+  const startingBetween = (name, low, high) => {
+    const first = letters(name)[0];
+    return first >= low && first <= high;
+  };
+  const teachingAt = (fact, campus) => isTeacher(fact) && fact.campuses.includes(campus);
+  for (const [i, [campus, label]] of campusNames.entries()) {
+    for (const [other, otherLabel] of campusNames.slice(i + 1)) {
+      staff('staff-paired-schools', 'Teachers', 'easy',
+        f => teachingAt(f, campus) || teachingAt(f, other),
+        'a teacher at either ' + label + ' or ' + otherLabel);
+      staff('staff-paired-support', 'School staff', 'medium',
+        f => !isTeacher(f) && (f.campuses.includes(campus) || f.campuses.includes(other)),
+        'someone on staff at ' + label + ' or ' + otherLabel + ' whose job title leaves out “teacher”', 5, 'freshman');
+    }
+    for (const [low, high] of [['a', 'm'], ['n', 'z'], ['a', 'h'], ['i', 'r'], ['s', 'z']]) {
+      staff('staff-school-initials', 'Teacher names', 'medium',
+        f => teachingAt(f, campus) && startingBetween(f.surname, low, high),
+        'a ' + label + ' teacher whose last name starts with ' + low.toUpperCase() + ' through ' + high.toUpperCase());
+    }
+    for (const [low, high] of [[4, 6], [7, 10]]) {
+      staff('staff-school-name-length', 'Teacher names', 'hard',
+        f => teachingAt(f, campus) && letters(f.surname).length >= low && letters(f.surname).length <= high,
+        'a ' + label + ' teacher with ' + low + ' to ' + high + ' letters in their last name', 5, 'freshman');
+    }
+  }
+  for (const [lo, hi] of [[1, 2], [2, 3], [3, 4], [4, 5], [6, 7], [7, 8], [1, 3], [3, 5], [6, 8]]) {
+    const gradeTitle = new RegExp('(?:' + Array.from({ length: hi - lo + 1 }, (_, i) => (i + lo) + '(?:st|nd|rd|th)').join('|') + ') grade.*teacher', 'i');
+    const grades = lo + (hi - lo === 1 ? ' or ' : ' through ') + hi;
+    staff('staff-grade-range', 'District classrooms', 'easy', role(gradeTitle),
+      'a Revere teacher who teaches grade ' + grades);
+  }
+  staff('staff-grade-range', 'District classrooms', 'easy', role(/kindergarten teacher|1st grade.*teacher/i),
+    'a kindergarten or first-grade teacher');
+  for (const [low, high] of [['a', 'c'], ['d', 'f'], ['g', 'i'], ['j', 'l'], ['m', 'o'], ['p', 'r'],
+    ['s', 'v'], ['w', 'z'], ['a', 'f'], ['g', 'm'], ['n', 's'], ['t', 'z']]) {
+    staff('staff-wide-initials', 'Name challenge', 'medium',
+      f => isTeacher(f) && startingBetween(f.surname, low, high),
+      'a Revere teacher whose last name starts with ' + low.toUpperCase() + ' through ' + high.toUpperCase());
+  }
+  for (const [low, high] of [[4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 10], [4, 6], [8, 12]]) {
+    staff('staff-wide-name-length', 'Name challenge', 'hard',
+      f => isTeacher(f) && letters(f.surname).length >= low && letters(f.surname).length <= high,
+      'a teacher with ' + low + ' to ' + high + ' letters in their last name', 5, 'freshman');
+  }
+  for (const [pattern, wording] of [
+    [/(?:secretary|assistant.*(?:office|administrat)|administrat.*assistant)/i, 'a Revere secretary or administrative assistant'],
+    [/bus driver|cafeteria|cook|food service/i, 'a Revere bus driver or someone with a food service job title'],
+    [/custodian|maintenance|grounds/i, 'someone at Revere whose title includes custodian, maintenance, or grounds'],
+    [/intervention specialist|school counselor|psychologist/i, 'a Revere intervention specialist, school counselor, or school psychologist'],
+    [/school counselor|psychologist|therapist|pathologist/i, 'a Revere counselor, psychologist, therapist, or speech pathologist'],
+    [/principal|director|coordinator/i, 'a Revere principal, director, or coordinator'],
+    [/aide|instructional assistant|intervention assistant/i, 'someone with aide or instructional assistant in their job title'],
+    [/bus driver|custodian/i, 'a Revere bus driver or custodian']
+  ]) {
+    staff('staff-job-families', 'District staff', 'medium', role(pattern), wording, 5, 'freshman');
+  }
+
+  const subjectGroups = [
+    [['English language arts', 'social studies'], 'English or social studies'],
+    [['math', 'science'], 'math or science'],
+    [['art', 'music'], 'art or music'],
+    [['business', 'STEM and technology education', 'career academy'], 'business, tech, or the Career Academy'],
+    [['science', 'health and physical education'], 'science, health, or gym'],
+    [['English language arts', 'world language'], 'English or world language'],
+    [['math', 'business', 'STEM and technology education'], 'math, business, or tech'],
+    [['art', 'English electives', 'music'], 'art, optional English, or music'],
+    [['social studies', 'world language'], 'social studies or world language'],
+    [['art', 'family and consumer sciences', 'STEM and technology education'], 'art, family and consumer sciences, or tech'],
+    [['math', 'science', 'English language arts'], 'English, math, or science'],
+    [['business', 'family and consumer sciences', 'health and physical education'], 'business, family and consumer sciences, health, or gym']
+  ];
+  const regular = f => !(f.ap || f.ccp || f.honors);
+  for (const [subjects, label] of subjectGroups) {
+    const inSubjects = f => subjects.includes(f.department);
+    course('course-paired-subjects', 'Course subjects', 'easy', inSubjects, 'a class in ' + label);
+    course('course-regular-subjects', 'Regular classes', 'medium', f => inSubjects(f) && regular(f),
+      'a regular-level class in ' + label + '. No AP, Honors, or College Credit Plus', { example: 'freshman' });
+    course('course-paired-length', 'Course length', 'medium', f => inSubjects(f) && f.semesters === 2,
+      'a full-year class in ' + label);
+    course('course-younger-subjects', 'Course pathways', 'medium', f => inSubjects(f) && f.grades.includes(9),
+      'a class in ' + label + ' that ninth graders can take');
+    course('course-older-subjects', 'Course pathways', 'medium', f => inSubjects(f) && f.grades.includes(11),
+      'a class in ' + label + ' that eleventh graders can take');
+    course('course-paired-name', 'Class names', 'hard', f => inSubjects(f) && titleWords(f.name).length >= 2,
+      'a class in ' + label + ' with two or more words in its name. Skip “the”', { example: 'freshman' });
+  }
+  for (const grade of [9, 10, 11, 12]) {
+    const atGrade = f => f.grades.includes(grade);
+    course('course-grade-semester', 'Course length', 'medium', f => atGrade(f) && f.semesters === 1,
+      'a one-semester class that grade ' + grade + ' can take');
+    course('course-grade-regular', 'Regular classes', 'easy', f => atGrade(f) && regular(f),
+      'a regular-level class that grade ' + grade + ' can take. No AP, Honors, or College Credit Plus', { example: 'freshman' });
+    course('course-grade-names', 'Class names', 'hard', f => atGrade(f) && titleWords(f.name).length >= 3,
+      'a class grade ' + grade + ' can take that has three or more words in its name. Skip “the”', { example: 'freshman' });
+    course('course-grade-first', 'Class names', 'hard', f => atGrade(f) && /^[a-m]/.test(letters(f.name)),
+      'a class grade ' + grade + ' can take whose name starts with A through M');
+  }
+  for (const [low, high] of [[9, 10], [10, 11], [11, 12], [9, 12]]) {
+    const both = f => f.grades.includes(low) && f.grades.includes(high);
+    course('course-shared-grades', 'Course pathways', 'medium', both, 'a class open to both grade ' + low + ' and grade ' + high);
+    course('course-shared-length', 'Course length', 'medium', f => both(f) && f.semesters === 1,
+      'a one-semester class open to both grade ' + low + ' and grade ' + high);
+    course('course-shared-subjects', 'Regular classes', 'medium', f => both(f) && regular(f),
+      'a regular-level class open to both grade ' + low + ' and grade ' + high + '. No AP, Honors, or College Credit Plus',
+      { example: 'freshman' });
+  }
+  for (const [lo, hi] of [['a', 'f'], ['g', 'm'], ['n', 's'], ['t', 'z'], ['a', 'm'], ['n', 'z']]) {
+    course('course-alphabet', 'Class names', 'medium', f => startingBetween(f.name, lo, hi),
+      'a class whose name starts with ' + lo.toUpperCase() + ' through ' + hi.toUpperCase());
+  }
+  course('course-credit-wide', 'Course length', 'easy', f => f.credit === .5, 'a class worth half a credit');
+  course('course-credit-wide', 'Course length', 'easy', f => f.credit === 1, 'a class worth one credit');
+  course('course-credit-wide', 'Course length', 'easy', f => f.semesters === 1, 'a class that lasts one semester');
+  course('course-credit-wide', 'Course length', 'easy', f => f.semesters === 2, 'a class that lasts the whole school year');
+
+  for (const [topics, wording] of [
+    [['leadership', 'service', 'wellbeing'], 'a club about leadership, service, or student support'],
+    [['academics', 'competition', 'games', 'media'], 'a club about school subjects, competition, games, or media'],
+    [['culture', 'arts', 'performance', 'media'], 'an activity about culture, art, music, theatre, or media'],
+    [['leadership', 'academics', 'competition'], 'a group about student leadership, a school subject, or academic competition'],
+    [['service', 'wellbeing', 'culture'], 'a group about helping people, student wellbeing, or shared culture'],
+    [['leadership', 'service', 'wellbeing', 'media'], 'a club about leading, volunteering, wellbeing, or media'],
+    [['arts', 'performance', 'games', 'recreation', 'culture'], 'a group about art, performances, games, recreation, or culture'],
+    [['culture', 'academics', 'competition', 'media'], 'a group about culture, a school subject, competition, or media'],
+    [['leadership', 'culture', 'service'], 'a group about leadership, culture, or community service'],
+    [['wellbeing', 'games', 'academics', 'competition'], 'a group about wellbeing, games, academics, or competition']
+  ]) {
+    activity('clubs-broad-topics', 'medium', f => topics.includes(f.topic), wording, 15, 'freshman');
+  }
+  for (const [low, high] of [['a', 'h'], ['i', 'r'], ['a', 'm'], ['n', 'z'], ['a', 'p'], ['i', 'z']]) {
+    activity('clubs-wide-initials', 'medium', f => startingBetween(titleWords(f.name)[0], low, high),
+      'a Revere activity whose name starts with ' + low.toUpperCase() + ' through ' + high.toUpperCase() + '. Skip “the”', 15, 'freshman', 'Club names');
+  }
+  for (const [lo, hi] of [[1, 2], [2, 3], [1, 3], [3, Infinity], [2, Infinity]]) {
+    activity('clubs-wide-length', 'hard', f => titleWords(f.name).length >= lo && titleWords(f.name).length <= hi,
+      (hi === Infinity ? 'a Revere activity with at least ' + lo + ' words' : 'a Revere activity with ' + lo + ' to ' + hi + ' words') +
+      ' in its name. Skip “the”', 15, 'freshman', 'Club names');
+  }
+  const clubList = f => f.kind === 'activity' && f.edition === '2024–25';
+  const sportsList = f => f.kind === 'sport' && f.onActivitiesList;
+  const broadTrivia = (group, category, difficulty, kinds, filter, prompt, context) =>
+    add(group, category, difficulty, kinds, filter, prompt, { min: 15, context });
+  broadTrivia('sports-roundup', 'Athletics', 'easy', ['sport', 'fall-opponent'],
+    f => f.kind === 'fall-opponent' || f.roundup,
+    'Name a sport or an opposing school in The Lantern’s fall sports roundup.', 'The Lantern’s sports roundup · Fall 2025');
+  broadTrivia('athletics-school-opponents', 'Revere opponents', 'medium', ['opponent', 'fall-opponent'],
+    f => f.kind === 'fall-opponent' || f.tags.includes('boys') || f.tags.includes('girls'),
+    'Name a school Revere played in the fall 2025 sports recap or was set to play in varsity basketball in December 2026.',
+    'The Lantern’s fall recap and Revere’s basketball calendar');
+  broadTrivia('league-overview', 'District history', 'hard', 'league', () => true,
+    'Name a school listed in Revere’s Suburban League history.', 'Revere’s Suburban League history');
+  broadTrivia('sports-and-coaches', 'Athletics', 'easy', ['sport', 'coach'], f => f.kind === 'coach' || sportsList(f),
+    'Name a Revere High sport or one of its coaches on the 2024–25 activities list.', activityContext);
+  broadTrivia('sports-and-coaches', 'Athletics', 'medium', ['sport', 'coach'],
+    f => f.kind === 'sport' ? sportsList(f) && f.ball : /football|soccer|baseball|basketball|golf|lacrosse|tennis|volley|softball/i.test(f.team),
+    'Name a sport Revere High played with a ball or a listed coach of one of those sports.', activityContext);
+  broadTrivia('sports-and-coaches', 'Athletics', 'medium', ['sport', 'coach'],
+    f => f.kind === 'sport' ? sportsList(f) && f.boys : /boys/i.test(f.team),
+    'Name a sport with a Revere High boys’ team or a listed coach of one of those teams.', activityContext);
+  broadTrivia('sports-and-coaches', 'Athletics', 'medium', ['sport', 'coach'],
+    f => f.kind === 'sport' ? sportsList(f) && f.girls : /girls/i.test(f.team),
+    'Name a sport with a Revere High girls’ team or a listed coach of one of those teams.', activityContext);
+  broadTrivia('sports-and-competition', 'Athletics', 'medium', ['sport', 'activity'],
+    f => sportsList(f) || clubList(f) && f.topic === 'competition',
+    'Name a Revere High sport or a club that competes in another activity.', activityContext);
+  broadTrivia('sports-and-arts', 'Athletics', 'medium', ['sport', 'activity'],
+    f => sportsList(f) || clubList(f) && ['arts', 'performance'].includes(f.topic),
+    'Name a Revere High sport or an art, music, or theatre group.', activityContext);
+  broadTrivia('clubs-and-partners', 'District life', 'easy', ['activity', 'partner'], f => f.kind === 'partner' || clubList(f),
+    'Name a club on Revere High’s activities list or a group on the district’s partner list.', 'Revere activities and community partners');
+  broadTrivia('clubs-and-events', 'School events', 'easy', ['activity', 'event'], f => f.kind === 'event' || clubList(f),
+    'Name a Revere High club or an event on a Revere school’s December 2026 calendar.', 'Revere activities and school calendars');
+  broadTrivia('leaders-and-partners', 'District life', 'medium', ['activity', 'partner'],
+    f => f.kind === 'partner' || clubList(f) && ['leadership', 'service'].includes(f.topic),
+    'Name a Revere High leadership or service group, or a group on the district’s partner list.', 'Revere activities and community partners');
+  broadTrivia('school-concerts-and-groups', 'School events', 'medium', ['activity', 'event'],
+    f => f.kind === 'event' ? f.tags.includes('performance') : clubList(f) && ['arts', 'performance', 'media', 'culture'].includes(f.topic),
+    'Name a December 2026 school performance or a Revere High group about art, performance, media, or culture.',
+    'Revere activities and December school calendars');
+  broadTrivia('school-community', 'School events', 'medium', ['event', 'partner'], () => true,
+    'Name an event on a Revere school’s December 2026 calendar or a group on the district’s partner list.',
+    'Revere school calendars and community partners');
+  broadTrivia('opponents-and-league', 'Revere opponents', 'medium', ['league', 'opponent'],
+    f => f.kind === 'league' || f.tags.includes('boys') || f.tags.includes('girls'),
+    'Name a school in Revere’s Suburban League history or on its December 2026 varsity basketball schedule.',
+    'Revere’s league history and basketball calendar');
+  broadTrivia('opponents-and-league', 'Revere opponents', 'hard', ['league', 'fall-opponent'], () => true,
+    'Name a school in Revere’s Suburban League history or one it played in The Lantern’s fall 2025 roundup.',
+    'Revere’s league history and The Lantern’s fall sports roundup');
   return output;
 }

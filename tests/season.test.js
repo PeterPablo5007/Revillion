@@ -56,7 +56,8 @@ test('verified schedule has no repeat prompts or equivalent answer banks', () =>
   const schedule = JSON.parse(readFileSync(new URL('../data/schedule.json', import.meta.url), 'utf8'));
   const staffDirectory = JSON.parse(readFileSync(new URL('../data/staff-directory.json', import.meta.url), 'utf8'));
   const factMap = new Map([...facts, ...answerCorrections.map(correction => correction.fact), ...staffDirectory].map(f => [f.id, f]));
-  const auditedStaffByPrompt = new Map(questionsFrom(facts, staffDirectory).filter(q => q.verifiedStaff).map(q => [q.fingerprint, q.verifiedStaff]));
+  const auditedStaffByPrompt = new Map(questionsFrom(facts, staffDirectory, { broad: true })
+    .filter(q => q.verifiedStaff).map(q => [q.fingerprint, q.verifiedStaff]));
   const questions = schedule.dives.flatMap(d => d.questions);
   for (const source of Object.values(sources)) {
     const { protocol, hostname, pathname } = new URL(source.url);
@@ -89,6 +90,11 @@ test('verified schedule has no repeat prompts or equivalent answer banks', () =>
     assert.ok(q.answers.length >= 2, q.prompt);
     assert.ok(q.answers.some(answer => answer.tier === 5), q.prompt);
     assert.equal(new Set(q.answers.map(a => normalize(a.name))).size, q.answers.length);
+    if (q.day > 1) {
+      for (const tier of [1, 2, 3, 4, 5]) {
+        assert.ok(q.answers.filter(answer => answer.tier === tier).length >= 3, q.prompt);
+      }
+    }
     const auditedStaff = auditedStaffByPrompt.get(q.fingerprint);
     if (q.signature.startsWith('staff|')) {
       assert.ok(auditedStaff, q.prompt);
@@ -105,7 +111,9 @@ test('verified schedule has no repeat prompts or equivalent answer banks', () =>
     if (auditedStaff && q.day > 1) {
       const atHighSchool = new Set(auditedStaff.filter(person => person.campuses.includes('High School')).map(person => person.id));
       if (atHighSchool.size > 0 && atHighSchool.size < auditedStaff.length) {
-        for (const answer of q.answers) assert.equal(answer.tier <= 3, atHighSchool.has(answer.fact), q.prompt);
+        const high = q.answers.filter(answer => atHighSchool.has(answer.fact));
+        const other = q.answers.filter(answer => !atHighSchool.has(answer.fact));
+        assert.ok(Math.max(...high.map(answer => answer.tier)) <= Math.min(...other.map(answer => answer.tier)), q.prompt);
       }
     }
   }
@@ -130,7 +138,7 @@ test('saved staff answers keep credit after the directory is corrected', () => {
   const storage = new Map();
   globalThis.localStorage = { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) };
   try {
-    const question = diveBank.flat().find(q => q.id === '7929612a4d3bd545');
+    const question = { ...diveBank[0][0], legacyAnswers: [{ name: 'John Jacobs', tier: 5 }] };
     const dive = { id: 'before-staff-review', questions: [question, ...diveBank[0].slice(0, 6)] };
     const state = newDive(dive, 0);
     state.phase = 'reveal';
