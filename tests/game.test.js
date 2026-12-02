@@ -50,7 +50,7 @@ test('seven rounds preserve deadlines and lock the first answer, including timeo
   tick(state, 2500);
   for (let i = 0; i < 30; i++) assert.equal(submit(state, 'qxzzz', 2501 + i), 'invalid');
   assert.equal(state.deadline, 27500);
-  state.input = 'gym';
+  state.input = 'Gymnastics';
   assert.equal(tick(state, 27500), 'accepted');
   assert.equal(submit(state, 'basketball', 27501), 'locked');
   assert.equal(advance(state), false);
@@ -75,6 +75,29 @@ test('seven rounds preserve deadlines and lock the first answer, including timeo
   assert.deepEqual(state.results.map(r => r.tier), results);
   assert.equal(score(state.results), 600);
   assert.equal(score(new Array(7).fill({ tier: 5 })) * 10, 7000);
+});
+
+test('only exact names lock on the first press and an unconfirmed suggestion expires', () => {
+  const state = newDive(fixture, 0);
+  tick(state, state.previewEnd);
+  assert.equal(submit(state, 'gym', state.previewEnd + 1), 'confirm');
+  assert.equal(state.suggestion, 'Gymnastics');
+  assert.equal(state.input, 'gym');
+  assert.deepEqual(state.results, []);
+  assert.equal(submit(state, 'gymn', state.previewEnd + 2), 'confirm');
+  assert.equal(submit(state, 'gymn', state.previewEnd + 3), 'accepted');
+  assert.deepEqual(state.results, [{ answer: 'Gymnastics', tier: 5 }]);
+  assert.equal(state.suggestion, null);
+
+  const exact = newDive(fixture, 0);
+  tick(exact, exact.previewEnd);
+  assert.equal(submit(exact, '  BASKETBALL! ', exact.previewEnd + 1), 'accepted');
+
+  const expired = newDive(fixture, 0);
+  tick(expired, expired.previewEnd);
+  assert.equal(submit(expired, 'bsk', expired.previewEnd + 1), 'confirm');
+  assert.equal(tick(expired, expired.deadline), 'accepted');
+  assert.deepEqual(expired.results, [{ answer: null, tier: 0 }]);
 });
 
 test('rarity distributions use accepted answers, including a legendary answer', () => {

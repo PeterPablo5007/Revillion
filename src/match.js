@@ -1,7 +1,7 @@
-export function normalize(value) {
-  return String(value ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-    .replace(/\b(?:mr|mrs|ms|miss|dr|coach|prof)\b\.?/g, ' ')
-    .replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+export function normalize(value, { keepHonorifics = false } = {}) {
+  const text = String(value ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const name = keepHonorifics ? text : text.replace(/\b(?:mr|mrs|ms|miss|dr|coach|prof)\b\.?/g, ' ');
+  return name.replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
 }
 
 function editDistance(a, b) {
@@ -143,7 +143,7 @@ export function matchAnswer(input, answers) {
   const normalized = normalize(input);
   if (!normalized || normalized.length > 100) return null;
   const guess = normalized.replace(/^(?:(?:i think(?: it(?:s| is))?|my guess is|the answer is|maybe|probably|its|it is)(?: |$))+/, '');
-  const sorted = answers.map(answer => ({ answer, name: normalize(answer.name), aliases: (answer.aliases ?? []).map(normalize).filter(Boolean) }))
+  const sorted = answers.map(answer => ({ answer, name: normalize(answer.name), aliases: (answer.aliases ?? []).map(alias => normalize(alias)).filter(Boolean) }))
     .sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   for (const candidate of new Set([normalized, guess])) {
     const exact = sorted.find(item => item.name === candidate) ?? sorted.find(item => item.aliases.includes(candidate));

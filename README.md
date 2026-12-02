@@ -1,6 +1,6 @@
 # Revillion
 
-Revillion is an unofficial student-created trivia game about Revere Local Schools in Ohio. Each Dive has seven questions. Read each prompt for two seconds, then take up to 25 seconds to submit a valid answer. Some prompts include a rule example or a Freshman answer. The first answer the game recognizes locks in. Less familiar answers earn more points and send you deeper. On the Dive Complete screen, open any question to see its accepted answers by rarity.
+Revillion is an unofficial student-created trivia game about Revere Local Schools in Ohio. Each Dive has seven questions. Read each prompt for two seconds, then take up to 25 seconds to answer. An exact answer locks in on the first press. Close guesses show a suggestion above the answer box. Press Enter or tap Confirm to use it before time runs out. Less familiar answers earn more points and send you deeper. On the Dive Complete screen, open any question to see its accepted answers by rarity.
 
 ## Play the development preview
 

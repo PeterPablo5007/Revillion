@@ -92,6 +92,11 @@ button, input { -webkit-tap-highlight-color: transparent; }
 .timer-track { width: 100%; height: 3px; background: #9ccdeb3b; margin: 6px 0 22px; border-radius: 2px; }
 .timer-track i { display: block; height: 100%; background: currentColor; transform-origin: left; }
 .timer.urgent { color: #ff8ea1; }
+.guess-suggestion {
+  width: min(100%, 510px); margin: 0 0 8px; padding: 8px 12px; border: 1px solid #89bdda71;
+  border-radius: 7px; background: #0d2b44ed; color: #d3ecfa; font-size: 14px; overflow-wrap: anywhere;
+}
+.guess-suggestion strong { color: #fff; }
 .guess-form { display: flex; width: min(100%, 510px); gap: 9px; }
 .guess-form input { font-size: 17px; min-width: 0; flex: 1; padding: 12px 15px; border-radius: 7px; border: 1px solid #88bbd889; background: #06182bd9; color: #fff; }
 .guess-form input::placeholder { color: #a3bbcb; }
@@ -149,7 +154,7 @@ dialog::backdrop { background: #020b17b9; }
 dialog label { padding: 14px 0; border-bottom: 1px solid var(--line); }
 dialog input { width: 21px; height: 21px; accent-color: #ff8294; }
 .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.reduce-motion *, .reduce-motion *::before { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 @media (max-width: 650px) {
   .topbar, .page-footer { width: calc(100% - 34px); }
   .topbar { height: 65px; }
@@ -182,6 +187,19 @@ dialog input { width: 21px; height: 21px; accent-color: #ff8294; }
 .descent-meter b { position: absolute; height: 9px; top: -3px; width: 1px; background: #c2e8ff85; }
 .reveal-panel .rarity-emblem { animation: emblem .5s cubic-bezier(.12,.8,.22,1.5) both; }
 @keyframes emblem { from { opacity: 0; transform: scale(.72) rotate(-14deg); } }
+.reveal-panel[data-tier="5"] .rarity-emblem {
+  position: relative; background: radial-gradient(circle at 50% 28%, #5f5127, #1d2632 76%);
+  box-shadow: 0 0 30px #ffd57580, inset 0 0 12px #ffda7840;
+}
+.reveal-panel[data-tier="5"] .rarity-emblem::after {
+  content: ""; position: absolute; inset: -1px; border: 1px solid #ffda78; border-radius: inherit;
+  pointer-events: none; animation: legendary-wave .75s ease-out both;
+}
+.reveal-panel[data-tier="5"] h1 { text-shadow: 0 0 20px #ffbb5860; }
+@keyframes legendary-wave {
+  from { opacity: .85; transform: scale(.95); }
+  to { opacity: 0; transform: scale(2.55); }
+}
 
 .launch-timing b, #results-timing { font-variant-numeric: tabular-nums; }
 .season-complete h2 { margin: 23px 0 8px; font-family: var(--heading); font-size: clamp(1.4rem, 5vw, 2rem); }

@@ -100,6 +100,7 @@ function home() {
   const status = seasonStatus();
   homeKey = currentKey(status);
   clearInterval(timer);
+  sound.stopSink();
   brand.disabled = false;
   ocean.setDepth(0);
   if (status.kind === 'ended') return seasonComplete();
@@ -120,7 +121,7 @@ function home() {
     </section>
     <section class="how" aria-label="How to play">
       <div><span class="how-icon">${icon('timer')}</span><p><strong>7 timed rounds</strong><small>25 seconds to find a valid answer.</small></p></div>
-      <div><span class="how-icon">${icon('spark')}</span><p><strong>Typos welcome</strong><small>Try another guess while time remains.</small></p></div>
+      <div><span class="how-icon">${icon('spark')}</span><p><strong>Typos welcome</strong><small>Confirm close guesses before time runs out.</small></p></div>
       <div><span class="how-icon">${icon('depth')}</span><p><strong>Rare goes deeper</strong><small>Less common answers score more.</small></p></div>
     </section>`;
   function openDive(replay = false) {
@@ -155,6 +156,7 @@ function seasonComplete() {
 function showState(next) {
   state = next;
   clearInterval(timer);
+  sound.stopSink();
   const revealed = next.phase !== 'descent' ? next.results : next.results.slice(0, -1);
   ocean.setDepth(score(revealed) * 10, revealed.at(-1)?.tier);
   if (state.phase === 'done') return results();
@@ -247,28 +249,41 @@ function renderRound() {
         <h1>${escape(question.prompt)}</h1>
         ${questionExample(question.example)}
         <div class="timer" id="timer" role="timer"><span id="timer-label"></span><b id="seconds"></b><div class="timer-track"><i id="timer-bar"></i></div></div>
+        <p class="guess-suggestion" id="guess-suggestion" hidden>Did you mean <strong id="guess-choice"></strong>?</p>
         <form id="guess-form" class="guess-form" autocomplete="off">
           <label class="sr" for="answer">Your answer</label>
           <input id="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="Type your answer" value="" disabled>
-          <button type="submit" class="primary" id="dive" disabled>DIVE ${icon('down')}</button>
+          <button type="submit" class="primary" id="dive" disabled><span id="dive-label">DIVE</span> ${icon('down')}</button>
         </form>
         <p class="round-hint" id="round-hint" aria-live="polite">Read the question. The timer starts shortly.</p>
       </div>
     </section>`;
   const input = document.querySelector('#answer');
+  const form = document.querySelector('#guess-form');
+  const diveButton = document.querySelector('#dive');
+  const hint = document.querySelector('#round-hint');
   input.value = state.input;
   input.addEventListener('input', () => {
     if (Date.now() >= state.deadline) return updateTimer();
+    if (state.suggestion && input.value !== state.input) {
+      state.suggestion = null;
+      showSuggestion();
+    }
     state.input = input.value;
     persist();
   });
-  document.querySelector('#guess-form').addEventListener('submit', event => {
+  form.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && (event.repeat || event.isComposing)) event.preventDefault();
+  });
+  form.addEventListener('submit', event => {
     event.preventDefault();
     const now = Date.now();
     if (now >= state.deadline) return updateTimer();
     const result = submit(state, input.value, now);
     if (result === 'locked' || !persist()) return;
     if (result === 'accepted') return descent();
+    showSuggestion();
+    if (result === 'confirm') sound.play('suggest');
     if (result === 'invalid') {
       sound.play('wrong');
       input.value = '';
@@ -277,12 +292,24 @@ function renderRound() {
       input.classList.add('invalid');
       clearTimeout(input.invalidFlash);
       input.invalidFlash = setTimeout(() => input.classList.remove('invalid'), 310);
-      document.querySelector('#round-hint').textContent = 'Answer not recognized. Try again.';
+      hint.textContent = 'Answer not recognized. Try again.';
       input.focus({ preventScroll: true });
     }
   });
   updateTimer();
   if (state.phase === 'preview' || state.phase === 'guess') timer = setInterval(updateTimer, 50);
+
+  function showSuggestion() {
+    const name = state.suggestion;
+    document.querySelector('#guess-choice').textContent = name ?? '';
+    document.querySelector('#guess-suggestion').hidden = !name;
+    document.querySelector('#dive-label').textContent = name ? 'Confirm' : 'DIVE';
+    if (name) input.setAttribute('aria-describedby', 'guess-suggestion');
+    else input.removeAttribute('aria-describedby');
+    hint.textContent = name ? 'Press Enter or tap Confirm to use ' + name + '.' : 'Unlimited guesses. The first accepted answer counts.';
+    const viewport = window.visualViewport;
+    if (name && viewport && viewport.height < innerHeight - 90) form.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  }
 
   function updateTimer() {
     const now = Date.now();
@@ -292,11 +319,10 @@ function renderRound() {
     if (result === 'accepted') return descent();
     const guessing = state.phase === 'guess';
     const remaining = Math.max(0, (guessing ? state.deadline : state.previewEnd) - now);
-    const input = document.querySelector('#answer');
     if (guessing && input.disabled) {
       input.disabled = false;
-      document.querySelector('#dive').disabled = false;
-      document.querySelector('#round-hint').textContent = 'Unlimited guesses. The first accepted answer counts.';
+      diveButton.disabled = false;
+      showSuggestion();
       if (matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
     }
     const seconds = Math.ceil(remaining / 1000);
@@ -331,21 +357,22 @@ function descent() {
   ocean.descend({
     base: total * 10,
     tier: result.tier,
-    update(distance, passed) {
+    update(distance, passed, progress) {
+      if (result.answer) sound.sink(progress);
       depthReadout.textContent = Math.floor(distance).toLocaleString('en-US') + ' m';
       bar.style.transform = 'scaleX(' + distance / 1000 + ')';
       if (passed > previous) {
         hint.textContent = 'Passing ' + TIERS[passed].name;
         hint.style.color = TIERS[passed].color;
-        sound.play('threshold');
+        sound.play('threshold', passed);
         previous = passed;
       }
     },
     complete() {
       reveal(state);
       if (!persist()) return;
-      sound.play(result.tier);
       renderReveal();
+      sound.play(result.tier);
     }
   });
 }
@@ -354,7 +381,7 @@ function renderReveal() {
   const result = state.results.at(-1);
   const tier = TIERS[result.tier];
   screen.innerHTML = `<section class="game-shell">${gameHeader(score(state.results))}
-    <div class="reveal-panel" style="--tier:${tier.color}">
+    <div class="reveal-panel" data-tier="${result.tier}" style="--tier:${tier.color}">
       <div class="eyebrow"><i></i> ${result.answer ? escape(result.answer) : 'TIME EXPIRED'}</div>
       <div class="rarity-emblem">${icon(result.tier ? 'spark' : 'depth')}</div>
       <h1>${tier.name}</h1>

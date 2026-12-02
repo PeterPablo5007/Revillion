@@ -97,6 +97,16 @@ test('saved progress restores the original deadline and rejects stale writers', 
   storage.set('revillion:' + progressKey(dive.id), '{"revision":999,"version":1}');
   assert.equal(restore(dive), null);
   assert.equal(save(newDive(dive)), true);
+
+  const preview = { id: 'saved-suggestion-test', questions: previewBank };
+  const pending = newDive(preview, 0);
+  tick(pending, pending.previewEnd);
+  assert.equal(submit(pending, 'swmng', pending.previewEnd + 1), 'confirm');
+  assert.equal(save(pending), true);
+  const restored = restore(preview);
+  assert.equal(restored.suggestion, 'Swimming');
+  assert.equal(restored.deadline, pending.deadline);
+  assert.equal(submit(restored, restored.input, pending.previewEnd + 2), 'accepted');
   delete globalThis.localStorage;
 });
 
