@@ -107,7 +107,7 @@ function home() {
   const { dive } = status;
   const stored = restore(dive);
   const progress = status.kind === 'active' ? 'Day ' + dive.number + ' of ' + seasonConfig.days : 'Development preview';
-  const playLabel = stored?.phase === 'done' && !dive.preview ? 'View results' : stored && stored.phase !== 'done' ? 'Resume Dive' : 'Start Dive';
+  const playLabel = stored?.phase === 'done' ? 'View results' : stored ? 'Resume Dive' : 'Start Dive';
   screen.innerHTML = `
     <section class="launch" aria-labelledby="title">
       <div class="eyebrow season-label"><i></i> SEASON ONE <i></i></div>
@@ -115,6 +115,7 @@ function home() {
       <p class="tagline">How deep does your Revere knowledge go?</p>
       <div class="dive-meta"><span>${displayDive(dive)}</span><span class="separator"></span><span>${progress}</span></div>
       <button class="primary play" id="play"><span>${playLabel}</span>${icon('down')}</button>
+      ${stored?.phase === 'done' && dive.preview ? '<button class="replay-preview" id="replay">Play again</button>' : ''}
       ${launchTiming(status)}
     </section>
     <section class="how" aria-label="How to play">
@@ -122,16 +123,18 @@ function home() {
       <div><span class="how-icon">${icon('spark')}</span><p><strong>Typos welcome</strong><small>Try another guess while time remains.</small></p></div>
       <div><span class="how-icon">${icon('depth')}</span><p><strong>Rare goes deeper</strong><small>Less common answers score more.</small></p></div>
     </section>`;
-  document.querySelector('#play').addEventListener('click', () => {
+  function openDive(replay = false) {
     const live = seasonStatus();
     if (currentKey(live) !== homeKey) return home();
     sound.unlock();
     const existing = restore(dive);
-    if (existing && (!dive.preview || existing.phase !== 'done')) return showState(existing);
+    if (existing && !(replay && dive.preview && existing.phase === 'done')) return showState(existing);
     state = newDive(dive);
     state.revision = existing?.revision ?? 0;
     if (persist()) renderRound();
-  });
+  }
+  document.querySelector('#play').addEventListener('click', () => openDive());
+  document.querySelector('#replay')?.addEventListener('click', () => openDive(true));
 }
 
 function seasonComplete() {
@@ -365,6 +368,38 @@ function renderReveal() {
   if (matchMedia('(pointer: fine)').matches) document.querySelector('#next').focus({ preventScroll: true });
 }
 
+function roundReview(question, result, number) {
+  const tier = TIERS[result.tier];
+  const groups = TIERS.slice(1).map((answerTier, i) => {
+    const answers = question.answers.filter(answer => answer.tier === i + 1)
+      .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+    if (!answers.length) return '';
+
+    return `<div class="answer-tier" style="--answer-tier:${answerTier.color}">
+      <h3>${answerTier.name} <span>${answerTier.points} pts</span></h3>
+      <ul role="list">${answers.map(({ name }) => name === result.answer
+        ? `<li class="your-answer">${icon('check')}<span>${escape(name)}<span class="sr"> (your answer)</span></span></li>`
+        : `<li>${escape(name)}</li>`).join('')}</ul>
+    </div>`;
+  }).join('');
+
+  return `<li>
+    <details name="round-review">
+      <summary style="--tier:${tier.color}">
+        <span class="result-label"><strong>Question ${number}</strong>
+          <small>${escape(result.answer ?? 'Unanswered')}${result.answer ? ' · ' + tier.name : ''}</small>
+        </span>
+        <b>+${tier.points}</b>
+        ${icon('down')}
+      </summary>
+      <section class="answer-review" aria-labelledby="review-question-${number}">
+        <h2 id="review-question-${number}">${escape(question.prompt)}</h2>
+        ${groups}
+      </section>
+    </details>
+  </li>`;
+}
+
 function results() {
   document.body.dataset.view = 'results';
   brand.disabled = false;
@@ -379,7 +414,8 @@ function results() {
     <h1 id="result-title">Dive complete</h1>
     <div class="final-totals">${totals(points)}</div>
     <p class="achievement">${points === best ? 'Personal best' : 'Personal best · ' + best + ' / 700'}${legendary ? ' · ' + legendary + ' legendary' : ''}</p>
-    <ol class="round-results">${state.results.map((r, i) => `<li style="--tier:${TIERS[r.tier].color}"><span class="result-number">${String(i + 1).padStart(2, '0')}</span><i></i><div><strong>${escape(r.answer ?? 'Unanswered')}</strong><small>${TIERS[r.tier].name}</small></div><b>+${TIERS[r.tier].points}</b></li>`).join('')}</ol>
+    <p class="review-guide">Select a question to see all accepted answers by rarity.</p>
+    <ol class="round-results" role="list">${state.results.map((result, i) => roundReview(state.dive.questions[i], result, i + 1)).join('')}</ol>
     ${stats ? statsMarkup(stats) : ''}
     <div class="result-actions"><button id="copy" class="primary">${icon('copy')} Copy results</button><button id="again" class="secondary">Back to surface</button></div>
     <p id="results-timing" class="launch-timing">${state.dive.preview ? 'Season launch date pending' : ''}</p>

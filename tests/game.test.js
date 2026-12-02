@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fixture } from '../data/fixtures.js';
+import { previewBank } from '../data/bank.js';
 import { matchAnswer } from '../src/match.js';
 import { advance, newDive, reveal, score, submit, tick, rankAnswers } from '../src/game.js';
 
@@ -18,6 +19,25 @@ test('generous autocorrect stays inside the current answer bank', () => {
   }
   assert.equal(matchAnswer('Car', [{ name: 'Carson', aliases: ['Car'] }, { name: 'Car' }]).name, 'Car');
   assert.equal(matchAnswer('Har', [{ name: 'Harold' }, { name: 'Harper' }]).name, 'Harold');
+});
+
+test('preview answers tolerate phonetic spelling, reordered words and abbreviated phrases', () => {
+  for (const [round, input, correct] of [
+    [0, 'swmng', 'Swimming'],
+    [0, 'maybe its wrstlg', 'Wrestling'],
+    [1, 'honrs algebra 2', 'Honors Algebra II'],
+    [2, 'counsil studnt', 'Student Council'],
+    [2, 'stud counsl', 'Student Council'],
+    [2, 'rsv', 'Revere Student Voices'],
+    [5, 'middle revere', 'Revere Middle School'],
+    [5, 'R.H.S.', 'Revere High School'],
+    [6, 'marshl jon', 'John Marshall']
+  ]) assert.equal(matchAnswer(input, previewBank[round].answers)?.name, correct, input);
+  assert.equal(matchAnswer('vlybl', [{ name: 'Volleyball' }])?.name, 'Volleyball');
+  assert.equal(matchAnswer('Maybe Tomorrow', [{ name: 'Maybe Tomorrow' }, { name: 'Tomorrow' }])?.name, 'Maybe Tomorrow');
+  for (const [round, input] of [[0, 'football'], [2, 'club'], [5, 'school'], [6, 'jgffd'], [6, 'aaaaa']]) {
+    assert.equal(matchAnswer(input, previewBank[round].answers), null, input);
+  }
 });
 
 test('seven rounds preserve deadlines and lock the first answer, including timeout input', () => {
