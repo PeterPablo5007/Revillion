@@ -8,7 +8,7 @@ Unzip the game and open `Revillion.html` in a browser. It includes the daily sch
 
 ## Season One
 
-The preview has its own seven sourced questions. The official reserve has 210 different questions scheduled across 30 Dives. Each scheduled answer links to a factual record and a verification date in `data/facts.json`. Only Revere Local Schools and The Revere Lantern were used as trivia sources.
+The preview has its own seven sourced questions. The official reserve has 210 different questions scheduled across 30 Dives. Each scheduled answer links to a factual record and a verification date in `data/facts.json`. The source list includes Revere Local Schools, The Revere Lantern, and the district’s official Instagram for future trivia. Cite the specific official post when using Instagram to verify a fact. [Revere Local Schools on Instagram](https://www.instagram.com/reverelocal/) · [District communications](https://www.revereschools.org/administration/communications)
 
 Rarity estimates how likely a Revere High student is to think of an answer to that specific question. The rankings use course pathways, public school roles, activity listings, calendars, and sports coverage. When the available clues give answers equal weight, the game breaks ties consistently. A saved Dive uses the rankings it started with. [Revere High activities](https://rhs.revereschools.org/families) · [District math pathways](https://www.revereschools.org/administration/teaching-and-learning/math-pathways) · [District staff directory](https://www.revereschools.org/staff-embed) · [The Lantern’s sports coverage](https://reverelantern.com/category/sports/)
 

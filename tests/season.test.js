@@ -44,6 +44,14 @@ test('verified schedule has no repeat prompts or equivalent answer banks', () =>
   const schedule = JSON.parse(readFileSync(new URL('../data/schedule.json', import.meta.url), 'utf8'));
   const factMap = new Map(facts.map(f => [f.id, f]));
   const questions = schedule.dives.flatMap(d => d.questions);
+  for (const source of Object.values(sources)) {
+    const { protocol, hostname, pathname } = new URL(source.url);
+    const officialInstagram = hostname === 'www.instagram.com' &&
+      /^\/reverelocal(?:\/(?:p|reel)\/[A-Za-z0-9_-]+)?\/?$/.test(pathname);
+    assert.equal(protocol, 'https:');
+    assert.ok(hostname === 'reverelantern.com' || hostname.endsWith('.revereschools.org') || officialInstagram, source.url);
+    assert.match(source.verified, /^20\d{2}-\d{2}-\d{2}$/);
+  }
   assert.equal(schedule.dives.length, diveBank.length);
   assert.equal(previewBank.length, 7);
   assert.ok(previewBank.every(q => !questions.some(official => official.id === q.id)));
@@ -71,9 +79,7 @@ test('verified schedule has no repeat prompts or equivalent answer banks', () =>
       const f = factMap.get(a.fact);
       assert.equal(f?.name, a.name);
       assert.ok(q.sources.includes(f.source));
-      const host = new URL(sources[f.source].url).hostname;
-      assert.ok(host === 'reverelantern.com' || host.endsWith('.revereschools.org'));
-      assert.match(sources[f.source].verified, /^20\d{2}-\d{2}-\d{2}$/);
+      assert.ok(Object.hasOwn(sources, f.source));
     }
   }
 });

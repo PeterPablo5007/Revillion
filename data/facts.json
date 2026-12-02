@@ -20,6 +20,12 @@
       "label": "Revere High School resources for families",
       "verified": "2026-12-01"
     },
+    "revere_instagram": {
+      "url": "https://www.instagram.com/reverelocal/",
+      "label": "Revere Local Schools official Instagram (@reverelocal)",
+      "verified": "2026-12-02",
+      "verifiedBy": "https://www.revereschools.org/administration/communications"
+    },
     "math_contests": {
       "url": "https://rhs.revereschools.org/families/mu-alpha-theta-mathematics-honor-society/math-contest-websites-for-practice",
       "label": "Revere math contest references",
