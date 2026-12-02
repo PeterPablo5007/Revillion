@@ -67,7 +67,8 @@
           "verified": "2026-12-02",
           "sources": [
             "directory",
-            "directory_dec_2"
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -450,9 +451,11 @@
           "difficulty": "hard",
           "signature": "staff|staff-vowels|0b18686c6bded6d5698ce1f24a28f3d99f7c9f63bb1270993f6f836e0edea7e4",
           "fingerprint": "name a teacher with exactly 2 vowels in their last name count a e i o and u",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -1085,6 +1088,60 @@
               ],
               "tier": 5,
               "fact": "staff:emma-verhas"
+            },
+            {
+              "name": "Maggie Bowers",
+              "aliases": [
+                "Bowers"
+              ],
+              "tier": 4,
+              "fact": "staff:maggie-bowers"
+            },
+            {
+              "name": "Eric Browne",
+              "aliases": [
+                "Browne"
+              ],
+              "tier": 4,
+              "fact": "staff:eric-browne"
+            },
+            {
+              "name": "Brittany Fallon",
+              "aliases": [
+                "Fallon"
+              ],
+              "tier": 4,
+              "fact": "staff:brittany-fallon"
+            },
+            {
+              "name": "Stephanie Mason",
+              "aliases": [
+                "Mason"
+              ],
+              "tier": 4,
+              "fact": "staff:stephanie-mason"
+            },
+            {
+              "name": "Brittany Mravec",
+              "aliases": [
+                "Mravec"
+              ],
+              "tier": 4,
+              "fact": "staff:brittany-mravec"
+            },
+            {
+              "name": "Pete Rahas",
+              "aliases": [],
+              "tier": 4,
+              "fact": "staff:pete-rahas"
+            },
+            {
+              "name": "Brett Rodgers",
+              "aliases": [
+                "Rodgers"
+              ],
+              "tier": 4,
+              "fact": "staff:brett-rodgers"
             }
           ]
         },
@@ -1264,9 +1321,11 @@
           "difficulty": "easy",
           "signature": "staff|staff-campus|342cd0741077f16ac960f697cd1fd9956a4837560f88992c3141c0fb5c230477",
           "fingerprint": "name a teacher at bath elementary",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -1536,6 +1595,30 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:theresa-whyte"
+            },
+            {
+              "name": "Kelly Heider",
+              "aliases": [
+                "Heider"
+              ],
+              "tier": 4,
+              "fact": "staff:kelly-heider"
+            },
+            {
+              "name": "Sandy Kahoe",
+              "aliases": [
+                "Kahoe"
+              ],
+              "tier": 4,
+              "fact": "staff:sandy-kahoe"
+            },
+            {
+              "name": "Brittany Mravec",
+              "aliases": [
+                "Mravec"
+              ],
+              "tier": 4,
+              "fact": "staff:brittany-mravec"
             }
           ]
         },
@@ -1611,9 +1694,11 @@
           "difficulty": "medium",
           "signature": "staff|staff-grade|82719eccdf620e1c7f90bc9038ebfe06c29ef8c9ac8ecdacdf49f85cd3c28955",
           "fingerprint": "name a first grade teacher",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -1692,6 +1777,14 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:tina-cowdery"
+            },
+            {
+              "name": "Brittany Fallon",
+              "aliases": [
+                "Fallon"
+              ],
+              "tier": 4,
+              "fact": "staff:brittany-fallon"
             }
           ]
         },
@@ -2015,7 +2108,8 @@
           "verified": "2026-12-02",
           "sources": [
             "directory",
-            "directory_dec_2"
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -2375,9 +2469,11 @@
           "difficulty": "hard",
           "signature": "staff|staff-district-surname-length|96c3ec211c70f765624c6c72b5e7ed1420d09929af3d98e6680cfae773e531af",
           "fingerprint": "name a revere teacher with exactly 4 letters in their last name",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -2456,6 +2552,14 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:lauryn-dies"
+            },
+            {
+              "name": "Julie Bird",
+              "aliases": [
+                "Bird"
+              ],
+              "tier": 4,
+              "fact": "staff:julie-bird"
             }
           ]
         },
@@ -3347,9 +3451,11 @@
           "difficulty": "easy",
           "signature": "staff|staff-subject|85b5125d211755ba996549ac65be03280bf676231bbbcc3ac94b09170c21b175",
           "fingerprint": "name a science teacher at any revere school",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -3456,6 +3562,22 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:ryan-fletcher"
+            },
+            {
+              "name": "Maggie Bowers",
+              "aliases": [
+                "Bowers"
+              ],
+              "tier": 4,
+              "fact": "staff:maggie-bowers"
+            },
+            {
+              "name": "Robert Krisch",
+              "aliases": [
+                "Krisch"
+              ],
+              "tier": 4,
+              "fact": "staff:robert-krisch"
             }
           ]
         }
@@ -3799,9 +3921,11 @@
           "difficulty": "medium",
           "signature": "staff|staff-initial|17e37107f2e40f63e101f61ad85452fe19f05a2063324f9a62b3016aad39e786",
           "fingerprint": "name a revere teacher whose last name starts with m",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -3861,6 +3985,22 @@
               ],
               "tier": 5,
               "fact": "staff:ana-melillo"
+            },
+            {
+              "name": "Stephanie Mason",
+              "aliases": [
+                "Mason"
+              ],
+              "tier": 4,
+              "fact": "staff:stephanie-mason"
+            },
+            {
+              "name": "Brittany Mravec",
+              "aliases": [
+                "Mravec"
+              ],
+              "tier": 4,
+              "fact": "staff:brittany-mravec"
             }
           ]
         },
@@ -4484,9 +4624,11 @@
           "difficulty": "easy",
           "signature": "staff|staff-campus|4cf19354f8b4729f139ce2bfde4d8e060165dffdf90784213c21e156f62ad888",
           "fingerprint": "name a teacher at richfield elementary",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -4762,6 +4904,30 @@
               ],
               "tier": 5,
               "fact": "staff:emma-verhas"
+            },
+            {
+              "name": "Julie Bird",
+              "aliases": [
+                "Bird"
+              ],
+              "tier": 4,
+              "fact": "staff:julie-bird"
+            },
+            {
+              "name": "Brittany Fallon",
+              "aliases": [
+                "Fallon"
+              ],
+              "tier": 4,
+              "fact": "staff:brittany-fallon"
+            },
+            {
+              "name": "Brett Rodgers",
+              "aliases": [
+                "Rodgers"
+              ],
+              "tier": 4,
+              "fact": "staff:brett-rodgers"
             }
           ]
         }
@@ -5302,9 +5468,11 @@
           "difficulty": "medium",
           "signature": "staff|staff-roles|cbcdf3244e5a660d25cf6b464f0452b277259c91c0b35f72489076727012ec35",
           "fingerprint": "name an intervention specialist at revere high school they help kids who need extra support",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -5360,6 +5528,14 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:regina-schilkowski"
+            },
+            {
+              "name": "Rebecca Dolosich",
+              "aliases": [
+                "Dolosich"
+              ],
+              "tier": 4,
+              "fact": "staff:rebecca-dolosich"
             }
           ]
         },
@@ -5832,9 +6008,11 @@
           "difficulty": "medium",
           "signature": "staff|staff-grade|07b9e1222638650232b7baa2e293191687c258d7ed000949f75847cbce31e75e",
           "fingerprint": "name a third grade teacher",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -5908,6 +6086,14 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:rebecca-delauder"
+            },
+            {
+              "name": "Brittany Mravec",
+              "aliases": [
+                "Mravec"
+              ],
+              "tier": 4,
+              "fact": "staff:brittany-mravec"
             }
           ]
         },
@@ -5920,9 +6106,11 @@
           "difficulty": "medium",
           "signature": "staff|staff-initial|8a285aa9b178fa10af5e373a4b268060662a0a6d0b93b1a3cdf14a129b0f1772",
           "fingerprint": "name a revere teacher whose last name starts with k",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -5985,6 +6173,22 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:sandy-kennedy"
+            },
+            {
+              "name": "Sandy Kahoe",
+              "aliases": [
+                "Kahoe"
+              ],
+              "tier": 4,
+              "fact": "staff:sandy-kahoe"
+            },
+            {
+              "name": "Robert Krisch",
+              "aliases": [
+                "Krisch"
+              ],
+              "tier": 4,
+              "fact": "staff:robert-krisch"
             }
           ]
         },
@@ -5997,9 +6201,11 @@
           "difficulty": "medium",
           "signature": "staff|staff-department-campus|2c1fe7108d2afc192d1e43a651858eae3615ceed455822aff086d4aa369f1da3",
           "fingerprint": "name a social studies teacher at revere high school",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -6053,6 +6259,22 @@
               ],
               "tier": 5,
               "fact": "staff:sandor-jakab"
+            },
+            {
+              "name": "Eric Browne",
+              "aliases": [
+                "Browne"
+              ],
+              "tier": 4,
+              "fact": "staff:eric-browne"
+            },
+            {
+              "name": "Pete Rahas",
+              "aliases": [
+                "Rahas"
+              ],
+              "tier": 4,
+              "fact": "staff:pete-rahas"
             }
           ]
         },
@@ -6226,9 +6448,11 @@
           "difficulty": "hard",
           "signature": "staff|staff-vowels|b48d3c05ea31d2778fa2af46f7821b380fe1f8909f7e66e09468d0ee909e178d",
           "fingerprint": "name a teacher with exactly 3 vowels in their last name count a e i o and u",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -6496,6 +6720,36 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:shannon-tieland"
+            },
+            {
+              "name": "Larry Petkovsek",
+              "aliases": [
+                "Petkovsek"
+              ],
+              "tier": 4,
+              "fact": "staff:larry-petkovsek"
+            },
+            {
+              "name": "Kelly Heider",
+              "aliases": [
+                "Heider"
+              ],
+              "tier": 4,
+              "fact": "staff:kelly-heider"
+            },
+            {
+              "name": "Sandy Kahoe",
+              "aliases": [
+                "Kahoe"
+              ],
+              "tier": 4,
+              "fact": "staff:sandy-kahoe"
+            },
+            {
+              "name": "Alan Silvidi",
+              "aliases": [],
+              "tier": 4,
+              "fact": "staff:alan-silvidi"
             }
           ]
         },
@@ -6828,9 +7082,11 @@
           "difficulty": "easy",
           "signature": "staff|staff-subject|a2e368039c604dc499554f134554e13df38be738cb9783916f02f1fb30f2a673",
           "fingerprint": "name a language teacher at any revere school",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -6876,6 +7132,14 @@
               ],
               "tier": 5,
               "fact": "staff:veronica-neubert"
+            },
+            {
+              "name": "Larry Petkovsek",
+              "aliases": [
+                "Petkovsek"
+              ],
+              "tier": 4,
+              "fact": "staff:larry-petkovsek"
             }
           ]
         },
@@ -7424,9 +7688,12 @@
           "difficulty": "medium",
           "signature": "staff|staff-campus|9d8020e2e61b1df519cf3fd0503de49d1bb5c8d6237b771828a3ecd00c2ff28e",
           "fingerprint": "name someone on staff at revere high school their job title must leave out teacher",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed",
+            "directory_mobile"
           ],
           "answers": [
             {
@@ -7851,6 +8118,54 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:william-damico"
+            },
+            {
+              "name": "Tara Goldstein",
+              "aliases": [
+                "Goldstein"
+              ],
+              "tier": 4,
+              "fact": "staff:tara-goldstein"
+            },
+            {
+              "name": "Nancy Vondrak",
+              "aliases": [
+                "Vondrak"
+              ],
+              "tier": 4,
+              "fact": "staff:nancy-vondrak"
+            },
+            {
+              "name": "Rebecca Dolosich",
+              "aliases": [
+                "Dolosich"
+              ],
+              "tier": 4,
+              "fact": "staff:rebecca-dolosich"
+            },
+            {
+              "name": "Christine Glowe",
+              "aliases": [
+                "Glowe"
+              ],
+              "tier": 4,
+              "fact": "staff:christine-glowe"
+            },
+            {
+              "name": "Helen Lechman",
+              "aliases": [
+                "Lechman"
+              ],
+              "tier": 4,
+              "fact": "staff:helen-lechman"
+            },
+            {
+              "name": "Paul Warnock",
+              "aliases": [
+                "Warnock"
+              ],
+              "tier": 4,
+              "fact": "staff:paul-warnock"
             }
           ]
         },
@@ -8111,9 +8426,11 @@
           "difficulty": "hard",
           "signature": "staff|staff-district-surname-length|2c736913261a53d3edc72cd0a5b8082f4bcb133caad9cd0a244adde915128476",
           "fingerprint": "name a revere teacher with exactly 7 letters in their last name",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -8364,6 +8681,20 @@
               ],
               "tier": 5,
               "fact": "staff:tina-cowdery"
+            },
+            {
+              "name": "Brett Rodgers",
+              "aliases": [
+                "Rodgers"
+              ],
+              "tier": 4,
+              "fact": "staff:brett-rodgers"
+            },
+            {
+              "name": "Alan Silvidi",
+              "aliases": [],
+              "tier": 4,
+              "fact": "staff:alan-silvidi"
             }
           ]
         },
@@ -8662,9 +8993,11 @@
           "difficulty": "easy",
           "signature": "staff|staff-subject|44e9f1530eb14131045ab6bac4c656cfb5a74ab24be52e98f8818627026154eb",
           "fingerprint": "name a math teacher at any revere school",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -8802,6 +9135,14 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:patrick-dicaprio"
+            },
+            {
+              "name": "Stephanie Mason",
+              "aliases": [
+                "Mason"
+              ],
+              "tier": 4,
+              "fact": "staff:stephanie-mason"
             }
           ]
         },
@@ -9420,9 +9761,11 @@
           "difficulty": "hard",
           "signature": "staff|staff-district-surname-length|a1dae5f90bd40b7f8dba1d754573aebccd6c173cae5e2aaab77eea6e8ac07e4b",
           "fingerprint": "name a revere teacher with exactly 9 letters in their last name",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -9491,6 +9834,14 @@
               ],
               "tier": 5,
               "fact": "staff:adena-schneider"
+            },
+            {
+              "name": "Larry Petkovsek",
+              "aliases": [
+                "Petkovsek"
+              ],
+              "tier": 4,
+              "fact": "staff:larry-petkovsek"
             }
           ]
         },
@@ -9503,9 +9854,11 @@
           "difficulty": "easy",
           "signature": "staff|staff-subject|0710a42efbf652b411fe719252273150262b9026a2dfadd1e57ea752590721ab",
           "fingerprint": "name a social studies teacher at any revere school",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -9602,6 +9955,22 @@
               ],
               "tier": 5,
               "fact": "staff:melanie-stuthard"
+            },
+            {
+              "name": "Eric Browne",
+              "aliases": [
+                "Browne"
+              ],
+              "tier": 4,
+              "fact": "staff:eric-browne"
+            },
+            {
+              "name": "Pete Rahas",
+              "aliases": [
+                "Rahas"
+              ],
+              "tier": 4,
+              "fact": "staff:pete-rahas"
             }
           ]
         },
@@ -9811,9 +10180,11 @@
           "difficulty": "medium",
           "signature": "staff|staff-roles|b5627b67fc079f03158929e338ad92c4ccff435d1e90e8bb57b8199140394a64",
           "fingerprint": "name a custodian at revere high school",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_mobile"
           ],
           "answers": [
             {
@@ -9869,6 +10240,14 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:scott-egnatuk"
+            },
+            {
+              "name": "Paul Warnock",
+              "aliases": [
+                "Warnock"
+              ],
+              "tier": 4,
+              "fact": "staff:paul-warnock"
             }
           ]
         },
@@ -10308,9 +10687,11 @@
           "difficulty": "hard",
           "signature": "staff|staff-wordplay|c736ea8a5deadf9e2355beed77b4111c91c3900027452a827e63ec95ccd48efe",
           "fingerprint": "name a teacher with a double letter in their last name",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -10539,6 +10920,14 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:sandy-kennedy"
+            },
+            {
+              "name": "Brittany Fallon",
+              "aliases": [
+                "Fallon"
+              ],
+              "tier": 4,
+              "fact": "staff:brittany-fallon"
             }
           ]
         }
@@ -10612,9 +11001,11 @@
           "difficulty": "medium",
           "signature": "staff|staff-initial|262f8119f915d3001957e00cf934e07a13d5ddf714028f64fa2f543ca6e45170",
           "fingerprint": "name a revere teacher whose last name starts with r",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -10718,6 +11109,20 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:samer-rinehart"
+            },
+            {
+              "name": "Pete Rahas",
+              "aliases": [],
+              "tier": 4,
+              "fact": "staff:pete-rahas"
+            },
+            {
+              "name": "Brett Rodgers",
+              "aliases": [
+                "Rodgers"
+              ],
+              "tier": 4,
+              "fact": "staff:brett-rodgers"
             }
           ]
         },
@@ -10735,9 +11140,11 @@
           "difficulty": "medium",
           "signature": "staff|staff-campus|c154625ab9ffad4a19d1a6ba35c02d56771b9875d8761f774eb1a4df6fc4bd27",
           "fingerprint": "name someone on staff at revere middle school their job title must leave out teacher",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -11055,6 +11462,22 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:robert-richardson"
+            },
+            {
+              "name": "Tara Goldstein",
+              "aliases": [
+                "Goldstein"
+              ],
+              "tier": 4,
+              "fact": "staff:tara-goldstein"
+            },
+            {
+              "name": "Nancy Vondrak",
+              "aliases": [
+                "Vondrak"
+              ],
+              "tier": 4,
+              "fact": "staff:nancy-vondrak"
             }
           ]
         },
@@ -12078,9 +12501,11 @@
           "difficulty": "medium",
           "signature": "staff|staff-campus|e6db1918a6d4950c9c19e1eee4f8f146050b4026df774ed4a4759dd99c7a50bc",
           "fingerprint": "name someone on staff at bath elementary their job title must leave out teacher",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -12365,6 +12790,30 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:yvonne-kelly"
+            },
+            {
+              "name": "Tara Goldstein",
+              "aliases": [
+                "Goldstein"
+              ],
+              "tier": 4,
+              "fact": "staff:tara-goldstein"
+            },
+            {
+              "name": "Carie Raymond",
+              "aliases": [
+                "Raymond"
+              ],
+              "tier": 4,
+              "fact": "staff:carie-raymond"
+            },
+            {
+              "name": "Andrew Wilson",
+              "aliases": [
+                "Wilson"
+              ],
+              "tier": 4,
+              "fact": "staff:andrew-wilson"
             }
           ]
         },
@@ -12586,9 +13035,11 @@
           "difficulty": "medium",
           "signature": "staff|staff-initial|dc12e0cf57f38f49ef5075fd4ee9beca6dd85674a0e6ac08b4101225c30ee666",
           "fingerprint": "name a revere teacher whose last name starts with s",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -12701,6 +13152,12 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:traci-spaeth"
+            },
+            {
+              "name": "Alan Silvidi",
+              "aliases": [],
+              "tier": 4,
+              "fact": "staff:alan-silvidi"
             }
           ]
         },
@@ -13468,9 +13925,11 @@
           "difficulty": "medium",
           "signature": "staff|staff-department-campus|85ff1f846165c93e9bedfde18d4cfbb8abf6bac7cbb16379c63c906304afe518",
           "fingerprint": "name a math teacher at revere high school",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -13532,6 +13991,14 @@
               "tier": 5,
               "previousTier": 1,
               "fact": "staff:tyler-pacifico"
+            },
+            {
+              "name": "Stephanie Mason",
+              "aliases": [
+                "Mason"
+              ],
+              "tier": 4,
+              "fact": "staff:stephanie-mason"
             }
           ]
         },
@@ -14189,9 +14656,11 @@
           "difficulty": "medium",
           "signature": "staff|staff-grade|8e85a3ec23770931fa51063a0fbe42c9bc0860cf52b6b0c9fc5916fd8b8c222f",
           "fingerprint": "name a second grade teacher",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -14270,6 +14739,14 @@
               "tier": 5,
               "previousTier": 1,
               "fact": "staff:traci-spaeth"
+            },
+            {
+              "name": "Julie Bird",
+              "aliases": [
+                "Bird"
+              ],
+              "tier": 4,
+              "fact": "staff:julie-bird"
             }
           ]
         },
@@ -14608,7 +15085,8 @@
           "verified": "2026-12-02",
           "sources": [
             "directory",
-            "directory_dec_2"
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -14817,9 +15295,11 @@
           "difficulty": "hard",
           "signature": "staff|staff-wordplay|50fb6544e565a56a63065915eccef18268867e213abb114e2805dd8733d2205d",
           "fingerprint": "name a teacher whose first and last names have the same number of letters",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -14958,6 +15438,30 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:shannon-tieland"
+            },
+            {
+              "name": "Maggie Bowers",
+              "aliases": [
+                "Bowers"
+              ],
+              "tier": 4,
+              "fact": "staff:maggie-bowers"
+            },
+            {
+              "name": "Sandy Kahoe",
+              "aliases": [
+                "Kahoe"
+              ],
+              "tier": 4,
+              "fact": "staff:sandy-kahoe"
+            },
+            {
+              "name": "Robert Krisch",
+              "aliases": [
+                "Krisch"
+              ],
+              "tier": 4,
+              "fact": "staff:robert-krisch"
             }
           ]
         }
@@ -15261,9 +15765,11 @@
           "difficulty": "medium",
           "signature": "staff|staff-campus|ad0e17aa3d7a0be328bca79abcc981eafa44a3c4c524fee1bea028df88b6a8f1",
           "fingerprint": "name someone on staff at richfield elementary their job title must leave out teacher",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -15708,6 +16214,22 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:valerie-patterson"
+            },
+            {
+              "name": "Nancy Vondrak",
+              "aliases": [
+                "Vondrak"
+              ],
+              "tier": 4,
+              "fact": "staff:nancy-vondrak"
+            },
+            {
+              "name": "Allison Schank",
+              "aliases": [
+                "Schank"
+              ],
+              "tier": 4,
+              "fact": "staff:allison-schank"
             }
           ]
         },
@@ -15784,9 +16306,11 @@
           "difficulty": "medium",
           "signature": "staff|staff-district-role|030ed90c0db96e6970103299e8c507519d80cd38c64eab73957abe9ebeff891f",
           "fingerprint": "name an intervention specialist at any revere school they help kids who need extra support",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -16038,6 +16562,22 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:tanya-holztrager"
+            },
+            {
+              "name": "Rebecca Dolosich",
+              "aliases": [
+                "Dolosich"
+              ],
+              "tier": 4,
+              "fact": "staff:rebecca-dolosich"
+            },
+            {
+              "name": "Allison Schank",
+              "aliases": [
+                "Schank"
+              ],
+              "tier": 4,
+              "fact": "staff:allison-schank"
             }
           ]
         },
@@ -16934,9 +17474,11 @@
           "difficulty": "easy",
           "signature": "staff|staff-subject|684ce8a33540e41ecb4f1f96be6a3e271d575403a9b639c432253ca38102dfb1",
           "fingerprint": "name a music teacher at any revere school",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -16998,6 +17540,14 @@
               ],
               "tier": 5,
               "fact": "staff:linda-wolske"
+            },
+            {
+              "name": "Kelly Heider",
+              "aliases": [
+                "Heider"
+              ],
+              "tier": 4,
+              "fact": "staff:kelly-heider"
             }
           ]
         },
@@ -17376,9 +17926,11 @@
           "difficulty": "medium",
           "signature": "staff|staff-district-role|b13ee3faedd0eacc6eec9dbde50f4bf0cc926e5dfef53cf467f8114989d468fb",
           "fingerprint": "name someone with bus driver in their job title",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -17555,6 +18107,14 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:wendy-barnes"
+            },
+            {
+              "name": "Crystalynne Butler",
+              "aliases": [
+                "Butler"
+              ],
+              "tier": 4,
+              "fact": "staff:crystalynne-butler"
             }
           ]
         }
@@ -17769,9 +18329,11 @@
           "difficulty": "medium",
           "signature": "staff|staff-department-campus|4228b5dd847ed0c038e078fbbcf6974b4e615e5c16d957de222057cfe179eb3b",
           "fingerprint": "name a language teacher at revere high school",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -17808,6 +18370,14 @@
               "tier": 5,
               "previousTier": 1,
               "fact": "staff:rachel-vanderground"
+            },
+            {
+              "name": "Larry Petkovsek",
+              "aliases": [
+                "Petkovsek"
+              ],
+              "tier": 4,
+              "fact": "staff:larry-petkovsek"
             }
           ]
         },
@@ -17882,9 +18452,11 @@
           "difficulty": "hard",
           "signature": "staff|staff-district-role|1e1270f550693399fdcc832d664e07c6d68f762678c0ba011c6c222e80a70192",
           "fingerprint": "name an occupational or physical therapist at revere",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -17920,6 +18492,14 @@
               "tier": 5,
               "previousTier": 3,
               "fact": "staff:tiffany-descent"
+            },
+            {
+              "name": "Tara Goldstein",
+              "aliases": [
+                "Goldstein"
+              ],
+              "tier": 4,
+              "fact": "staff:tara-goldstein"
             }
           ]
         }
@@ -17938,9 +18518,11 @@
           "difficulty": "easy",
           "signature": "staff|staff-district-role|c3bbb6c5a8a8d5c06002380c36efc7de616c4291283efba70dfcd9fd5ce9e241",
           "fingerprint": "name a revere principal or assistant principal",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -18003,6 +18585,14 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:kirk-pavelich"
+            },
+            {
+              "name": "Andrew Wilson",
+              "aliases": [
+                "Wilson"
+              ],
+              "tier": 4,
+              "fact": "staff:andrew-wilson"
             }
           ]
         },
@@ -18143,9 +18733,11 @@
           "difficulty": "medium",
           "signature": "staff|staff-department-campus|d5f3efe1e9bc292bedbb832f9d3c46206d2e5ee59e37091fb7c414e92c7c679e",
           "fingerprint": "name an english teacher at revere high school",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -18217,6 +18809,14 @@
               "tier": 5,
               "previousTier": 3,
               "fact": "staff:sarah-pine"
+            },
+            {
+              "name": "Alan Silvidi",
+              "aliases": [
+                "Silvidi"
+              ],
+              "tier": 4,
+              "fact": "staff:alan-silvidi"
             }
           ]
         },
@@ -18843,9 +19443,11 @@
           "difficulty": "medium",
           "signature": "staff|staff-roles|4031af7178983301d113f4a6d2fead79066945829ee43e5ee66f90648f81aa14",
           "fingerprint": "name an intervention specialist at richfield elementary they help kids who need extra support",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -18926,6 +19528,14 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:tanya-holztrager"
+            },
+            {
+              "name": "Allison Schank",
+              "aliases": [
+                "Schank"
+              ],
+              "tier": 4,
+              "fact": "staff:allison-schank"
             }
           ]
         },
@@ -19129,7 +19739,8 @@
           "verified": "2026-12-02",
           "sources": [
             "directory",
-            "directory_dec_2"
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -19482,9 +20093,11 @@
           "difficulty": "easy",
           "signature": "staff|staff-campus|8705dc40b70af4447df9667460630ef82fb041de08f107832c9a724295947653",
           "fingerprint": "name a teacher at revere high school",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -19850,6 +20463,60 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:tyler-pacifico"
+            },
+            {
+              "name": "Larry Petkovsek",
+              "aliases": [
+                "Petkovsek"
+              ],
+              "tier": 4,
+              "fact": "staff:larry-petkovsek"
+            },
+            {
+              "name": "Maggie Bowers",
+              "aliases": [
+                "Bowers"
+              ],
+              "tier": 4,
+              "fact": "staff:maggie-bowers"
+            },
+            {
+              "name": "Eric Browne",
+              "aliases": [
+                "Browne"
+              ],
+              "tier": 4,
+              "fact": "staff:eric-browne"
+            },
+            {
+              "name": "Robert Krisch",
+              "aliases": [
+                "Krisch"
+              ],
+              "tier": 4,
+              "fact": "staff:robert-krisch"
+            },
+            {
+              "name": "Stephanie Mason",
+              "aliases": [
+                "Mason"
+              ],
+              "tier": 4,
+              "fact": "staff:stephanie-mason"
+            },
+            {
+              "name": "Pete Rahas",
+              "aliases": [],
+              "tier": 4,
+              "fact": "staff:pete-rahas"
+            },
+            {
+              "name": "Alan Silvidi",
+              "aliases": [
+                "Silvidi"
+              ],
+              "tier": 4,
+              "fact": "staff:alan-silvidi"
             }
           ]
         },
@@ -20075,9 +20742,11 @@
           "difficulty": "hard",
           "signature": "staff|staff-district-surname-length|1bcaf9b145c192e000f0d564241727df606ecb6e843d63a315b7b94aa82c7f0e",
           "fingerprint": "name a revere teacher with exactly 5 letters in their last name",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -20293,6 +20962,28 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:melissa-yoder"
+            },
+            {
+              "name": "Sandy Kahoe",
+              "aliases": [
+                "Kahoe"
+              ],
+              "tier": 4,
+              "fact": "staff:sandy-kahoe"
+            },
+            {
+              "name": "Stephanie Mason",
+              "aliases": [
+                "Mason"
+              ],
+              "tier": 4,
+              "fact": "staff:stephanie-mason"
+            },
+            {
+              "name": "Pete Rahas",
+              "aliases": [],
+              "tier": 4,
+              "fact": "staff:pete-rahas"
             }
           ]
         },
@@ -20864,9 +21555,11 @@
           "difficulty": "easy",
           "signature": "staff|staff-subject|033034aa5624b4e4220c5d2491a0ba3716d4cd85a53559820644dace6aba3615",
           "fingerprint": "name an english teacher at any revere school",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -21004,6 +21697,14 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:todd-casey"
+            },
+            {
+              "name": "Alan Silvidi",
+              "aliases": [
+                "Silvidi"
+              ],
+              "tier": 4,
+              "fact": "staff:alan-silvidi"
             }
           ]
         },
@@ -21117,9 +21818,11 @@
           "difficulty": "hard",
           "signature": "staff|staff-district-role|fd36b4627c434367fdd6423ae25d851b98aac1f2158aaa14c9c559b8455dbcc6",
           "fingerprint": "name a custodian or head custodian at any revere school",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_mobile"
           ],
           "answers": [
             {
@@ -21265,6 +21968,14 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:phoebe-vajen"
+            },
+            {
+              "name": "Paul Warnock",
+              "aliases": [
+                "Warnock"
+              ],
+              "tier": 4,
+              "fact": "staff:paul-warnock"
             }
           ]
         },
@@ -21864,9 +22575,11 @@
           "difficulty": "medium",
           "signature": "staff|staff-department-campus|5263cc7764b8f028cf8595cc8c561ac8c1ceb1f308693011c4f2942c0ff56164",
           "fingerprint": "name a science teacher at revere high school",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2",
+            "directory_embed"
           ],
           "answers": [
             {
@@ -21931,6 +22644,22 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:paul-fisher"
+            },
+            {
+              "name": "Maggie Bowers",
+              "aliases": [
+                "Bowers"
+              ],
+              "tier": 4,
+              "fact": "staff:maggie-bowers"
+            },
+            {
+              "name": "Robert Krisch",
+              "aliases": [
+                "Krisch"
+              ],
+              "tier": 4,
+              "fact": "staff:robert-krisch"
             }
           ]
         }

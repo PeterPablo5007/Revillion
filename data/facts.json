@@ -10,6 +10,16 @@
       "label": "Revere Local Schools staff directory school listings",
       "verified": "2026-12-02"
     },
+    "directory_embed": {
+      "url": "https://www.revereschools.org/staff-embed",
+      "label": "Revere Local Schools alternate staff directory and job titles",
+      "verified": "2026-12-02"
+    },
+    "directory_mobile": {
+      "url": "https://www.revereschools.org/staff-mobile",
+      "label": "Revere Local Schools mobile staff directory and job titles",
+      "verified": "2026-12-02"
+    },
     "catalog": {
       "url": "https://www.revereschools.org/fs/resource-manager/view/dd959658-0a9f-4d54-8b49-9fb1e985ca5b",
       "label": "Revere High School 2026–27 Academic Course Catalog",
@@ -94,36 +104,616 @@
   },
   "answerCorrections": [
     {
-      "questions": ["fa2b1313f294e023", "30212fac08a036b9", "67a8e7c474875eac"],
+      "questions": [
+        "fa2b1313f294e023",
+        "30212fac08a036b9",
+        "67a8e7c474875eac",
+        "9d756b7cb3be7098",
+        "0ebcd10881ef70d0",
+        "3dccc5e37dc0c99f",
+        "dce0bcdab7eb51d9"
+      ],
       "tier": 4,
       "fact": {
         "id": "staff:tara-goldstein",
+        "kind": "staff",
         "name": "Tara Goldstein",
-        "aliases": ["Goldstein"],
-        "source": "directory_dec_2",
-        "campuses": ["Bath", "High School", "Middle School"]
+        "aliases": [
+          "Goldstein"
+        ],
+        "source": "directory_embed",
+        "role": "Occupational Therapist",
+        "surname": "Goldstein",
+        "campuses": [
+          "Bath",
+          "High School",
+          "Middle School"
+        ],
+        "also": [
+          "directory_dec_2"
+        ]
       }
     },
     {
-      "questions": ["fa2b1313f294e023", "30212fac08a036b9"],
+      "questions": [
+        "fa2b1313f294e023",
+        "30212fac08a036b9",
+        "abfa3bb89847572a",
+        "fc4682d7779379be",
+        "3494af7aef72ec98",
+        "6f0fe7f99185a63b",
+        "82d0037cdf05b77a"
+      ],
       "tier": 4,
       "fact": {
         "id": "staff:larry-petkovsek",
+        "kind": "staff",
         "name": "Larry Petkovsek",
-        "aliases": ["Petkovsek"],
-        "source": "directory_dec_2",
-        "campuses": ["High School", "Middle School"]
+        "aliases": [
+          "Petkovsek"
+        ],
+        "source": "directory_embed",
+        "role": "World Language Teacher",
+        "surname": "Petkovsek",
+        "campuses": [
+          "High School",
+          "Middle School"
+        ],
+        "also": [
+          "directory_dec_2"
+        ],
+        "roleCampuses": [
+          "High School"
+        ]
       }
     },
     {
-      "questions": ["fa2b1313f294e023", "30212fac08a036b9", "f68589157ed4785f"],
+      "questions": [
+        "fa2b1313f294e023",
+        "30212fac08a036b9",
+        "f68589157ed4785f",
+        "9d756b7cb3be7098",
+        "0ebcd10881ef70d0",
+        "91d11a3455300fe4"
+      ],
       "tier": 4,
       "fact": {
         "id": "staff:nancy-vondrak",
+        "kind": "staff",
         "name": "Nancy Vondrak",
-        "aliases": ["Vondrak"],
-        "source": "directory_dec_2",
-        "campuses": ["High School", "Middle School", "Richfield"]
+        "aliases": [
+          "Vondrak"
+        ],
+        "source": "directory_embed",
+        "role": "Career Specialist",
+        "surname": "Vondrak",
+        "campuses": [
+          "High School",
+          "Middle School",
+          "Richfield"
+        ],
+        "also": [
+          "directory_dec_2"
+        ]
+      }
+    },
+    {
+      "questions": [
+        "03b5e52153f28d23",
+        "76855f635f23aeae",
+        "f5a977216fd150bb"
+      ],
+      "tier": 4,
+      "fact": {
+        "id": "staff:julie-bird",
+        "kind": "staff",
+        "name": "Julie Bird",
+        "aliases": [
+          "Bird"
+        ],
+        "source": "directory_embed",
+        "role": "2nd Grade Teacher",
+        "surname": "Bird",
+        "campuses": [
+          "Richfield"
+        ],
+        "also": [
+          "directory_dec_2"
+        ]
+      }
+    },
+    {
+      "questions": [
+        "c4c3c90fe41e83d1",
+        "cdb9b4eb706f34ec",
+        "523c1715140da0f6",
+        "82d0037cdf05b77a",
+        "1229609309f80d88"
+      ],
+      "tier": 4,
+      "fact": {
+        "id": "staff:maggie-bowers",
+        "kind": "staff",
+        "name": "Maggie Bowers",
+        "aliases": [
+          "Bowers"
+        ],
+        "source": "directory_embed",
+        "role": "Science Teacher",
+        "surname": "Bowers",
+        "campuses": [
+          "High School"
+        ],
+        "also": [
+          "directory_dec_2"
+        ]
+      }
+    },
+    {
+      "questions": [
+        "c4c3c90fe41e83d1",
+        "e0032950de72e6f6",
+        "51ea3cf00394bfad",
+        "82d0037cdf05b77a"
+      ],
+      "tier": 4,
+      "fact": {
+        "id": "staff:eric-browne",
+        "kind": "staff",
+        "name": "Eric Browne",
+        "aliases": [
+          "Browne"
+        ],
+        "source": "directory_embed",
+        "role": "Social Studies Teacher",
+        "surname": "Browne",
+        "campuses": [
+          "High School"
+        ],
+        "also": [
+          "directory_dec_2"
+        ]
+      }
+    },
+    {
+      "questions": [
+        "544501a5c29e3f45"
+      ],
+      "tier": 4,
+      "fact": {
+        "id": "staff:crystalynne-butler",
+        "kind": "staff",
+        "name": "Crystalynne Butler",
+        "aliases": [
+          "Butler"
+        ],
+        "source": "directory_embed",
+        "role": "Bus Driver / Cafeteria Worker",
+        "surname": "Butler",
+        "campuses": [
+          "Transportation",
+          "Richfield"
+        ],
+        "also": [
+          "directory_dec_2"
+        ],
+        "roleCampuses": [
+          "Transportation"
+        ]
+      }
+    },
+    {
+      "questions": [
+        "aa7445326c88119d",
+        "9d756b7cb3be7098",
+        "5cada2ffedef76d3"
+      ],
+      "tier": 4,
+      "fact": {
+        "id": "staff:rebecca-dolosich",
+        "kind": "staff",
+        "name": "Rebecca Dolosich",
+        "aliases": [
+          "Dolosich"
+        ],
+        "source": "directory_embed",
+        "role": "Intervention Specialist",
+        "surname": "Dolosich",
+        "campuses": [
+          "High School"
+        ],
+        "also": [
+          "directory_dec_2"
+        ]
+      }
+    },
+    {
+      "questions": [
+        "c4c3c90fe41e83d1",
+        "d0c42509706d41ca",
+        "76855f635f23aeae",
+        "a60d9d76f07d3206"
+      ],
+      "tier": 4,
+      "fact": {
+        "id": "staff:brittany-fallon",
+        "kind": "staff",
+        "name": "Brittany Fallon",
+        "aliases": [
+          "Fallon"
+        ],
+        "source": "directory_embed",
+        "role": "1st Grade Teacher",
+        "surname": "Fallon",
+        "campuses": [
+          "Richfield"
+        ],
+        "also": [
+          "directory_dec_2"
+        ]
+      }
+    },
+    {
+      "questions": [
+        "9d756b7cb3be7098"
+      ],
+      "tier": 4,
+      "fact": {
+        "id": "staff:christine-glowe",
+        "kind": "staff",
+        "name": "Christine Glowe",
+        "aliases": [
+          "Glowe"
+        ],
+        "source": "directory_embed",
+        "role": "Aide",
+        "surname": "Glowe",
+        "campuses": [
+          "High School"
+        ],
+        "also": [
+          "directory_dec_2"
+        ]
+      }
+    },
+    {
+      "questions": [
+        "8e4f8cba48f7c5e9",
+        "abfa3bb89847572a",
+        "8beaaf570051a129"
+      ],
+      "tier": 4,
+      "fact": {
+        "id": "staff:kelly-heider",
+        "kind": "staff",
+        "name": "Kelly Heider",
+        "aliases": [
+          "Heider"
+        ],
+        "source": "directory_embed",
+        "role": "Music Teacher",
+        "surname": "Heider",
+        "campuses": [
+          "Bath"
+        ],
+        "also": [
+          "directory_dec_2"
+        ]
+      }
+    },
+    {
+      "questions": [
+        "8e4f8cba48f7c5e9",
+        "9b4f0a392b1935a6",
+        "abfa3bb89847572a",
+        "523c1715140da0f6",
+        "e7f83ce85098a92c",
+        "7fd1d8d70a766e8e"
+      ],
+      "tier": 4,
+      "fact": {
+        "id": "staff:sandy-kahoe",
+        "kind": "staff",
+        "name": "Sandy Kahoe",
+        "aliases": [
+          "Kahoe"
+        ],
+        "source": "directory_embed",
+        "role": "5th Grade Teacher",
+        "surname": "Kahoe",
+        "campuses": [
+          "Bath"
+        ],
+        "also": [
+          "directory_dec_2"
+        ]
+      }
+    },
+    {
+      "questions": [
+        "cdb9b4eb706f34ec",
+        "9b4f0a392b1935a6",
+        "523c1715140da0f6",
+        "82d0037cdf05b77a",
+        "1229609309f80d88"
+      ],
+      "tier": 4,
+      "fact": {
+        "id": "staff:robert-krisch",
+        "kind": "staff",
+        "name": "Robert Krisch",
+        "aliases": [
+          "Krisch"
+        ],
+        "source": "directory_embed",
+        "role": "Science Teacher",
+        "surname": "Krisch",
+        "campuses": [
+          "High School"
+        ],
+        "also": [
+          "directory_dec_2"
+        ]
+      }
+    },
+    {
+      "questions": [
+        "9d756b7cb3be7098"
+      ],
+      "tier": 4,
+      "fact": {
+        "id": "staff:helen-lechman",
+        "kind": "staff",
+        "name": "Helen Lechman",
+        "aliases": [
+          "Lechman"
+        ],
+        "source": "directory_embed",
+        "role": "Athletic Secretary",
+        "surname": "Lechman",
+        "campuses": [
+          "High School"
+        ],
+        "also": [
+          "directory_dec_2"
+        ]
+      }
+    },
+    {
+      "questions": [
+        "c4c3c90fe41e83d1",
+        "e9e7c0f6f95caba9",
+        "2d8cbb7ca7c8fb84",
+        "2341d3a66e58faba",
+        "82d0037cdf05b77a",
+        "e7f83ce85098a92c"
+      ],
+      "tier": 4,
+      "fact": {
+        "id": "staff:stephanie-mason",
+        "kind": "staff",
+        "name": "Stephanie Mason",
+        "aliases": [
+          "Mason"
+        ],
+        "source": "directory_embed",
+        "role": "Math Teacher",
+        "surname": "Mason",
+        "campuses": [
+          "High School"
+        ],
+        "also": [
+          "directory_dec_2"
+        ]
+      }
+    },
+    {
+      "questions": [
+        "c4c3c90fe41e83d1",
+        "8e4f8cba48f7c5e9",
+        "e9e7c0f6f95caba9",
+        "7d489a1f93be0b26"
+      ],
+      "tier": 4,
+      "fact": {
+        "id": "staff:brittany-mravec",
+        "kind": "staff",
+        "name": "Brittany Mravec",
+        "aliases": [
+          "Mravec"
+        ],
+        "source": "directory_embed",
+        "role": "3rd Grade Teacher",
+        "surname": "Mravec",
+        "campuses": [
+          "Bath"
+        ],
+        "also": [
+          "directory_dec_2"
+        ]
+      }
+    },
+    {
+      "questions": [
+        "c4c3c90fe41e83d1",
+        "e0032950de72e6f6",
+        "51ea3cf00394bfad",
+        "c58f23b643dff94c",
+        "82d0037cdf05b77a",
+        "e7f83ce85098a92c"
+      ],
+      "tier": 4,
+      "fact": {
+        "id": "staff:pete-rahas",
+        "kind": "staff",
+        "name": "Pete Rahas",
+        "aliases": [
+          "Rahas"
+        ],
+        "source": "directory_embed",
+        "role": "Social Studies Teacher",
+        "surname": "Rahas",
+        "campuses": [
+          "High School"
+        ],
+        "also": [
+          "directory_dec_2"
+        ]
+      }
+    },
+    {
+      "questions": [
+        "3dccc5e37dc0c99f"
+      ],
+      "tier": 4,
+      "fact": {
+        "id": "staff:carie-raymond",
+        "kind": "staff",
+        "name": "Carie Raymond",
+        "aliases": [
+          "Raymond"
+        ],
+        "source": "directory_embed",
+        "role": "Administrative Assistant",
+        "surname": "Raymond",
+        "campuses": [
+          "Bath"
+        ],
+        "also": [
+          "directory_dec_2"
+        ]
+      }
+    },
+    {
+      "questions": [
+        "c4c3c90fe41e83d1",
+        "76855f635f23aeae",
+        "2385da963caef54e",
+        "c58f23b643dff94c"
+      ],
+      "tier": 4,
+      "fact": {
+        "id": "staff:brett-rodgers",
+        "kind": "staff",
+        "name": "Brett Rodgers",
+        "aliases": [
+          "Rodgers"
+        ],
+        "source": "directory_embed",
+        "role": "Physical Education Teacher",
+        "surname": "Rodgers",
+        "campuses": [
+          "Richfield"
+        ],
+        "also": [
+          "directory_dec_2"
+        ]
+      }
+    },
+    {
+      "questions": [
+        "91d11a3455300fe4",
+        "5cada2ffedef76d3",
+        "45cd96cb14a3186d"
+      ],
+      "tier": 4,
+      "fact": {
+        "id": "staff:allison-schank",
+        "kind": "staff",
+        "name": "Allison Schank",
+        "aliases": [
+          "Schank"
+        ],
+        "source": "directory_embed",
+        "role": "Intervention Specialist",
+        "surname": "Schank",
+        "campuses": [
+          "Richfield"
+        ],
+        "also": [
+          "directory_dec_2"
+        ]
+      }
+    },
+    {
+      "questions": [
+        "abfa3bb89847572a",
+        "2385da963caef54e",
+        "63567f3c1841e94b",
+        "28912e7c5d6fd9db",
+        "82d0037cdf05b77a",
+        "83cadd4deb4abc50"
+      ],
+      "tier": 4,
+      "fact": {
+        "id": "staff:alan-silvidi",
+        "kind": "staff",
+        "name": "Alan Silvidi",
+        "aliases": [
+          "Silvidi"
+        ],
+        "source": "directory_embed",
+        "role": "English / Language Arts Teacher",
+        "surname": "Silvidi",
+        "campuses": [
+          "High School"
+        ],
+        "also": [
+          "directory_dec_2"
+        ]
+      }
+    },
+    {
+      "questions": [
+        "9d756b7cb3be7098",
+        "a25e5ea055282f92",
+        "baaa5e54be11e2dd"
+      ],
+      "tier": 4,
+      "fact": {
+        "id": "staff:paul-warnock",
+        "kind": "staff",
+        "name": "Paul Warnock",
+        "aliases": [
+          "Warnock"
+        ],
+        "source": "directory_mobile",
+        "role": "Custodian",
+        "surname": "Warnock",
+        "campuses": [
+          "High School"
+        ],
+        "also": [
+          "directory_dec_2"
+        ]
+      }
+    },
+    {
+      "questions": [
+        "3dccc5e37dc0c99f",
+        "b33c2910a6bcd6ea"
+      ],
+      "tier": 4,
+      "fact": {
+        "id": "staff:andrew-wilson",
+        "kind": "staff",
+        "name": "Andrew Wilson",
+        "aliases": [
+          "Wilson"
+        ],
+        "source": "directory_embed",
+        "role": "Assistant Principal",
+        "surname": "Wilson",
+        "campuses": [
+          "Administrator",
+          "Bath"
+        ],
+        "also": [
+          "directory_dec_2"
+        ],
+        "roleCampuses": [
+          "Bath"
+        ]
       }
     }
   ],

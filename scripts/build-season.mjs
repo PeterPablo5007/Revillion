@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { questionsFrom } from './questions.mjs';
 import { familiarityFor } from './rankings.mjs';
 import { rankAnswers } from '../src/game.js';
-import { matchAnswer } from '../src/match.js';
+import { matchAnswer, normalize } from '../src/match.js';
 import { seasonConfig } from '../season.config.js';
 
 const count = process.argv.includes('--first-week') ? 7 : seasonConfig.days;
@@ -98,11 +98,14 @@ function serialize(question, slot) {
   const answers = apQuestion ? original : rankAnswers([...question.answers].sort((a, b) =>
     familiarity(b) - familiarity(a) || a.name.localeCompare(b.name, 'en')));
   // Apply verified additions after scheduling and ranking so existing results and receipts still match.
+  const existingAliases = new Set(answers.flatMap(answer => [answer.name, ...answer.aliases].map(normalize)));
   const additions = answerCorrections.filter(correction => correction.questions.includes(id))
-    .map(({ fact, tier }) => ({ ...fact, tier }));
+    .map(({ fact, tier }) => ({
+      ...fact, tier, aliases: fact.aliases.filter(alias => !existingAliases.has(normalize(alias)))
+    }));
   const accepted = [...answers, ...additions];
   return {
-    id, day: slot, prompt: question.prompt, context: question.context, example: chooseExample(question, answers),
+    id, day: slot, prompt: question.prompt, context: question.context, example: chooseExample(question, accepted),
     category: question.category, difficulty: question.difficulty,
     signature: question.signature, fingerprint: question.fingerprint,
     verified: [...new Set(accepted.map(a => sources[a.source].verified))].sort().at(-1),

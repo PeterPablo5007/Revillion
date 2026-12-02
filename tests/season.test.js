@@ -96,6 +96,19 @@ test('cross-campus staff with an unlisted title are accepted', () => {
   assert.deepEqual(state.results, [{ answer: 'Larry Petkovsek', tier: 4 }]);
 });
 
+test('Bowers counts on the two-vowel teacher question', () => {
+  const dive = dailyDive('2026-12-02');
+  const state = newDive(dive, 0);
+  state.round = dive.questions.findIndex(question => question.id === 'c4c3c90fe41e83d1');
+  assert.ok(state.round >= 0);
+  assert.equal(matchAnswer('Bowers', rankedQuestion(state).answers)?.name, 'Maggie Bowers');
+  tick(state, state.previewEnd);
+  assert.equal(submit(state, 'Bowers', state.previewEnd), 'confirm');
+  assert.equal(state.suggestion, 'Maggie Bowers');
+  assert.equal(submit(state, 'Bowers', state.previewEnd), 'accepted');
+  assert.equal(state.results[0].answer, 'Maggie Bowers');
+});
+
 test('saved progress restores the original deadline and rejects stale writers', () => {
   const storage = new Map();
   globalThis.localStorage = { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) };
