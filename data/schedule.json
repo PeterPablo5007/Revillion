@@ -64,9 +64,10 @@
           "difficulty": "hard",
           "signature": "staff|staff-cross-campus|1d52b6899cdd19702caf59549fd0db05bf7370c3bf6933929dda05c92133fe20",
           "fingerprint": "name someone who works at revere middle school and another revere school",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2"
           ],
           "answers": [
             {
@@ -228,6 +229,30 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:stacie-mamula"
+            },
+            {
+              "name": "Tara Goldstein",
+              "aliases": [
+                "Goldstein"
+              ],
+              "tier": 4,
+              "fact": "staff:tara-goldstein"
+            },
+            {
+              "name": "Larry Petkovsek",
+              "aliases": [
+                "Petkovsek"
+              ],
+              "tier": 4,
+              "fact": "staff:larry-petkovsek"
+            },
+            {
+              "name": "Nancy Vondrak",
+              "aliases": [
+                "Vondrak"
+              ],
+              "tier": 4,
+              "fact": "staff:nancy-vondrak"
             }
           ]
         },
@@ -1987,9 +2012,10 @@
           "difficulty": "hard",
           "signature": "staff|staff-cross-campus|5fd9233e011654d3b857f40e2a7fbf7814f711d7b456be7b9f0498ed995018e4",
           "fingerprint": "name someone who works at richfield elementary and another revere school",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2"
           ],
           "answers": [
             {
@@ -2073,6 +2099,14 @@
               ],
               "tier": 5,
               "fact": "staff:lisa-thacker"
+            },
+            {
+              "name": "Nancy Vondrak",
+              "aliases": [
+                "Vondrak"
+              ],
+              "tier": 4,
+              "fact": "staff:nancy-vondrak"
             }
           ]
         },
@@ -14571,9 +14605,10 @@
           "difficulty": "hard",
           "signature": "staff|staff-cross-campus|808a90df86fd3737b65df57e902659341e585caa5054fa0bc01a7614a20b25ba",
           "fingerprint": "name someone who works at revere high school and another revere school",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2"
           ],
           "answers": [
             {
@@ -14741,6 +14776,30 @@
               "tier": 5,
               "previousTier": 4,
               "fact": "staff:stacie-mamula"
+            },
+            {
+              "name": "Tara Goldstein",
+              "aliases": [
+                "Goldstein"
+              ],
+              "tier": 4,
+              "fact": "staff:tara-goldstein"
+            },
+            {
+              "name": "Larry Petkovsek",
+              "aliases": [
+                "Petkovsek"
+              ],
+              "tier": 4,
+              "fact": "staff:larry-petkovsek"
+            },
+            {
+              "name": "Nancy Vondrak",
+              "aliases": [
+                "Vondrak"
+              ],
+              "tier": 4,
+              "fact": "staff:nancy-vondrak"
             }
           ]
         },
@@ -19067,9 +19126,10 @@
           "difficulty": "hard",
           "signature": "staff|staff-cross-campus|3e95665f6662e6b303ee11641d0de3ce446693575d8acdef978a4f45c51c2bb6",
           "fingerprint": "name someone who works at bath elementary and another revere school",
-          "verified": "2026-12-01",
+          "verified": "2026-12-02",
           "sources": [
-            "directory"
+            "directory",
+            "directory_dec_2"
           ],
           "answers": [
             {
@@ -19145,6 +19205,14 @@
               ],
               "tier": 5,
               "fact": "staff:lisa-thacker"
+            },
+            {
+              "name": "Tara Goldstein",
+              "aliases": [
+                "Goldstein"
+              ],
+              "tier": 4,
+              "fact": "staff:tara-goldstein"
             }
           ]
         },

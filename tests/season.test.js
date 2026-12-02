@@ -40,9 +40,9 @@ test('rolling bank retires the previous Dive, shrinks at season end and preserve
 });
 
 test('verified schedule has no repeat prompts or equivalent answer banks', () => {
-  const { sources, facts } = JSON.parse(readFileSync(new URL('../data/facts.json', import.meta.url), 'utf8'));
+  const { sources, facts, answerCorrections } = JSON.parse(readFileSync(new URL('../data/facts.json', import.meta.url), 'utf8'));
   const schedule = JSON.parse(readFileSync(new URL('../data/schedule.json', import.meta.url), 'utf8'));
-  const factMap = new Map(facts.map(f => [f.id, f]));
+  const factMap = new Map([...facts, ...answerCorrections.map(correction => correction.fact)].map(f => [f.id, f]));
   const questions = schedule.dives.flatMap(d => d.questions);
   for (const source of Object.values(sources)) {
     const { protocol, hostname, pathname } = new URL(source.url);
@@ -82,6 +82,18 @@ test('verified schedule has no repeat prompts or equivalent answer banks', () =>
       assert.ok(Object.hasOwn(sources, f.source));
     }
   }
+});
+
+test('cross-campus staff with an unlisted title are accepted', () => {
+  const dive = dailyDive('2026-12-02');
+  const state = newDive(dive, 0);
+  state.round = 1;
+  assert.equal(rankedQuestion(state).id, 'fa2b1313f294e023');
+  assert.equal(tick(state, state.previewEnd), null);
+  assert.equal(submit(state, 'petkovsek', state.previewEnd), 'confirm');
+  assert.equal(state.suggestion, 'Larry Petkovsek');
+  assert.equal(submit(state, 'petkovsek', state.previewEnd), 'accepted');
+  assert.deepEqual(state.results, [{ answer: 'Larry Petkovsek', tier: 4 }]);
 });
 
 test('saved progress restores the original deadline and rejects stale writers', () => {

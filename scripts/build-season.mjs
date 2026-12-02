@@ -7,7 +7,7 @@ import { matchAnswer } from '../src/match.js';
 import { seasonConfig } from '../season.config.js';
 
 const count = process.argv.includes('--first-week') ? 7 : seasonConfig.days;
-const { facts, sources } = JSON.parse(readFileSync(new URL('../data/facts.json', import.meta.url), 'utf8'));
+const { facts, sources, answerCorrections } = JSON.parse(readFileSync(new URL('../data/facts.json', import.meta.url), 'utf8'));
 const difficulties = ['easy', 'medium', 'hard'];
 const all = questionsFrom(facts);
 const shortId = text => createHash('sha256').update(text).digest('hex').slice(0, 16);
@@ -97,13 +97,17 @@ function serialize(question, slot) {
   const familiarity = item => preference.has(item.name) ? 1000 + preference.get(item.name) : familiarityFor(item, question);
   const answers = apQuestion ? original : rankAnswers([...question.answers].sort((a, b) =>
     familiarity(b) - familiarity(a) || a.name.localeCompare(b.name, 'en')));
+  // Apply verified additions after scheduling and ranking so existing results and receipts still match.
+  const additions = answerCorrections.filter(correction => correction.questions.includes(id))
+    .map(({ fact, tier }) => ({ ...fact, tier }));
+  const accepted = [...answers, ...additions];
   return {
     id, day: slot, prompt: question.prompt, context: question.context, example: chooseExample(question, answers),
     category: question.category, difficulty: question.difficulty,
     signature: question.signature, fingerprint: question.fingerprint,
-    verified: [...new Set(answers.map(a => sources[a.source].verified))].sort().at(-1),
-    sources: [...new Set(answers.flatMap(a => [a.source, ...(a.also ?? [])]))].sort(),
-    answers: answers.map(({ name, aliases, tier, id }) => {
+    verified: [...new Set(accepted.map(a => sources[a.source].verified))].sort().at(-1),
+    sources: [...new Set(accepted.flatMap(a => [a.source, ...(a.also ?? [])]))].sort(),
+    answers: accepted.map(({ name, aliases, tier, id }) => {
       const previousTier = originalTiers.get(id);
       return { name, aliases, tier, previousTier: previousTier === tier ? undefined : previousTier, fact: id };
     })

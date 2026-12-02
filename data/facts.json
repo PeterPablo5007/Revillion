@@ -5,6 +5,11 @@
       "label": "Revere Local Schools public staff directory",
       "verified": "2026-12-01"
     },
+    "directory_dec_2": {
+      "url": "https://www.revereschools.org/staff",
+      "label": "Revere Local Schools staff directory school listings",
+      "verified": "2026-12-02"
+    },
     "catalog": {
       "url": "https://www.revereschools.org/fs/resource-manager/view/dd959658-0a9f-4d54-8b49-9fb1e985ca5b",
       "label": "Revere High School 2026–27 Academic Course Catalog",
@@ -87,6 +92,41 @@
       "verified": "2026-12-01"
     }
   },
+  "answerCorrections": [
+    {
+      "questions": ["fa2b1313f294e023", "30212fac08a036b9", "67a8e7c474875eac"],
+      "tier": 4,
+      "fact": {
+        "id": "staff:tara-goldstein",
+        "name": "Tara Goldstein",
+        "aliases": ["Goldstein"],
+        "source": "directory_dec_2",
+        "campuses": ["Bath", "High School", "Middle School"]
+      }
+    },
+    {
+      "questions": ["fa2b1313f294e023", "30212fac08a036b9"],
+      "tier": 4,
+      "fact": {
+        "id": "staff:larry-petkovsek",
+        "name": "Larry Petkovsek",
+        "aliases": ["Petkovsek"],
+        "source": "directory_dec_2",
+        "campuses": ["High School", "Middle School"]
+      }
+    },
+    {
+      "questions": ["fa2b1313f294e023", "30212fac08a036b9", "f68589157ed4785f"],
+      "tier": 4,
+      "fact": {
+        "id": "staff:nancy-vondrak",
+        "name": "Nancy Vondrak",
+        "aliases": ["Vondrak"],
+        "source": "directory_dec_2",
+        "campuses": ["High School", "Middle School", "Richfield"]
+      }
+    }
+  ],
   "facts": [
     {
       "id": "staff:courtney-abbott",
