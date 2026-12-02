@@ -206,6 +206,7 @@ export function questionsFrom(facts) {
   ]) {
     activity('clubs-topics', 'medium', f => topics.includes(f.topic), name, min);
   }
+  activity('clubs-courses', 'medium', f => f.catalogEquivalent, 'a group or publication also represented by a class in the 2026–27 Revere catalog');
   activity('clubs-words', 'easy', f => words(f.name).includes('club'), 'an activity with “club” in its name');
   activity('clubs-words', 'hard', f => !words(f.name).includes('club') && f.topic !== 'performance', 'a non-performance activity whose name does not contain “club”');
   activity('clubs-words', 'medium', f => titleWords(f.name).length === 2, 'an activity with exactly two words in its title, ignoring “the”');
@@ -230,12 +231,18 @@ export function questionsFrom(facts) {
   sport('athletics-teams', 'medium', f => f.boys && f.ball, 'a ball sport with a boys’ team in Revere High’s 2024–25 guide');
   sport('athletics-name', 'hard', f => letters(f.name).length >= 10, 'a sport in Revere High’s 2024–25 guide with at least ten letters in its name');
 
+  sport('athletics-equipment', 'medium', f => any(f.name, ['Baseball', 'Softball', 'Golf', 'Lacrosse']),
+    'a sport in Revere High’s 2024–25 guide that uses a bat, a golf club, or a lacrosse stick', 4);
+  sport('athletics-equipment', 'medium', f => any(f.name, ['Cross Country', 'Track & Field', 'Swimming']),
+    'a sport in Revere High’s 2024–25 guide in which athletes compete in races', 3);
+
   for (const [difficulty, pattern, phrase, min] of [
     ['easy', /./, 'an athletic coach', 5],
     ['medium', /boys/i, 'a coach listed for a boys’ team', 5],
     ['medium', /girls/i, 'a coach listed for a girls’ team', 5],
     ['medium', /basketball|tennis|volleyball/i, 'a coach of a court sport', 5],
     ['hard', /soccer|football|lacrosse|baseball|softball/i, 'a coach of a sport played on a field or diamond', 5],
+    ['medium', /cross country|golf|tennis/i, 'a coach of cross country, golf, or tennis', 5],
     ['medium', /cross country|track/i, 'a coach involved in track or cross country', 3],
     ['hard', /cross country|track|wrestling|swim|cheerleading/i, 'a coach of a sport that does not use a ball', 5]
   ]) {
@@ -256,6 +263,7 @@ export function questionsFrom(facts) {
   district('district-partners', 'District life', 'medium', 'partner', f => ['education', 'boosters'].includes(f.topic), 'Name one of Revere’s listed partner organizations centered on education, school arts, or athletics.');
   district('district-partners', 'District life', 'hard', 'partner', f => ['support', 'safety'].includes(f.topic), 'Name a listed Revere partner focused on community support or school safety.');
   district('district-partners', 'District life', 'medium', 'partner', f => words(f.name).includes('revere'), 'Name a listed partner organization with “Revere” in its name.');
+  district('district-partners', 'District life', 'hard', 'partner', f => !words(f.name).includes('revere'), 'Name an organization on the district partner list without “Revere” in its name.');
 
   district('revere-opponents', 'Revere opponents', 'easy', 'opponent', f => any('boys', f.tags) || any('girls', f.tags),
     'Name a high school Revere was scheduled to face in basketball on the district’s December 2026 calendar.');
@@ -265,6 +273,10 @@ export function questionsFrom(facts) {
     'Name a girls’ varsity basketball opponent on Revere’s December 2026 calendar.', 4);
   district('revere-opponents', 'Revere opponents', 'hard', 'opponent', f => f.tags.includes('away') && (f.tags.includes('boys') || f.tags.includes('girls')),
     'Name a high school Revere was scheduled to visit in varsity basketball in December 2026.');
+  district('fall-opponents', 'Revere opponents', 'medium', 'fall-opponent', f => f.sports.some(sport => sport !== 'tennis'),
+    'Name a football, boys’ soccer, or volleyball opponent in the Lantern’s Revere fall 2025 roundup.');
+  district('fall-opponents', 'Revere opponents', 'hard', 'fall-opponent', f => f.playoffs,
+    'Name an opponent Revere faced in a playoff or postseason match described in the Lantern’s fall 2025 roundup.');
   district('league-history', 'District history', 'medium', 'league', f => f.period === 'founding',
     'Name an original Suburban League member from 1949, before Revere joined.');
   district('league-history', 'District history', 'hard', 'league', f => f.period === '1958',
@@ -285,5 +297,9 @@ export function questionsFrom(facts) {
     'Name a math competition on Revere’s Mu Alpha Theta contest practice page.');
   district('hall-of-fame', 'Athletic history', 'medium', 'hall', () => true,
     'Name a sport represented in Revere’s 2026 Athletic Hall of Fame class.');
+  district('archive-sports', 'Athletic history', 'easy', 'archive-sport', () => true,
+    'Name a sport with its own section in Revere’s Suburban League archives.');
+  district('archive-sports', 'Athletic history', 'medium', 'archive-sport', f => f.both,
+    'Name a sport listed for both boys and girls in the table of contents of Revere’s Suburban League archives.');
   return output;
 }

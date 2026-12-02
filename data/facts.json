@@ -7965,7 +7965,11 @@
       "aliases": [],
       "topic": "performance",
       "edition": "2024–25",
-      "campus": "high"
+      "campus": "high",
+      "catalogEquivalent": true,
+      "also": [
+        "catalog"
+      ]
     },
     {
       "id": "activity:orchestra",
@@ -7976,7 +7980,11 @@
       "aliases": [],
       "topic": "performance",
       "edition": "2024–25",
-      "campus": "high"
+      "campus": "high",
+      "catalogEquivalent": true,
+      "also": [
+        "catalog"
+      ]
     },
     {
       "id": "activity:international-club",
@@ -8026,7 +8034,11 @@
       ],
       "topic": "media",
       "edition": "2024–25",
-      "campus": "high"
+      "campus": "high",
+      "catalogEquivalent": true,
+      "also": [
+        "catalog"
+      ]
     },
     {
       "id": "activity:choir-a-cappella",
@@ -8040,7 +8052,11 @@
       ],
       "topic": "performance",
       "edition": "2024–25",
-      "campus": "high"
+      "campus": "high",
+      "catalogEquivalent": true,
+      "also": [
+        "catalog"
+      ]
     },
     {
       "id": "activity:mu-alpha-theta",
@@ -8079,7 +8095,11 @@
       "aliases": [],
       "topic": "media",
       "edition": "2024–25",
-      "campus": "high"
+      "campus": "high",
+      "catalogEquivalent": true,
+      "also": [
+        "catalog"
+      ]
     },
     {
       "id": "activity:senior-class-council",
@@ -9853,6 +9873,262 @@
       "source": "hall",
       "familiarity": 6,
       "aliases": []
+    },
+    {
+      "id": "archive-sport:football",
+      "kind": "archive-sport",
+      "name": "Football",
+      "source": "rival_history",
+      "page": 3,
+      "familiarity": 5,
+      "aliases": [],
+      "both": false
+    },
+    {
+      "id": "archive-sport:soccer",
+      "kind": "archive-sport",
+      "name": "Soccer",
+      "source": "rival_history",
+      "page": 3,
+      "familiarity": 5,
+      "aliases": [],
+      "both": true
+    },
+    {
+      "id": "archive-sport:tennis",
+      "kind": "archive-sport",
+      "name": "Tennis",
+      "source": "rival_history",
+      "page": 3,
+      "familiarity": 4,
+      "aliases": [],
+      "both": true
+    },
+    {
+      "id": "archive-sport:cross-country",
+      "kind": "archive-sport",
+      "name": "Cross Country",
+      "source": "rival_history",
+      "page": 3,
+      "familiarity": 4,
+      "aliases": [
+        "XC"
+      ],
+      "both": true
+    },
+    {
+      "id": "archive-sport:golf",
+      "kind": "archive-sport",
+      "name": "Golf",
+      "source": "rival_history",
+      "page": 3,
+      "familiarity": 4,
+      "aliases": [],
+      "both": true
+    },
+    {
+      "id": "archive-sport:volleyball",
+      "kind": "archive-sport",
+      "name": "Volleyball",
+      "source": "rival_history",
+      "page": 3,
+      "familiarity": 4,
+      "aliases": [],
+      "both": false
+    },
+    {
+      "id": "archive-sport:basketball",
+      "kind": "archive-sport",
+      "name": "Basketball",
+      "source": "rival_history",
+      "page": 3,
+      "familiarity": 5,
+      "aliases": [
+        "Bsk"
+      ],
+      "both": true
+    },
+    {
+      "id": "archive-sport:wrestling",
+      "kind": "archive-sport",
+      "name": "Wrestling",
+      "source": "rival_history",
+      "page": 3,
+      "familiarity": 4,
+      "aliases": [],
+      "both": false
+    },
+    {
+      "id": "archive-sport:swimming-and-diving",
+      "kind": "archive-sport",
+      "name": "Swimming and Diving",
+      "source": "rival_history",
+      "page": 3,
+      "familiarity": 4,
+      "aliases": [
+        "Swimming",
+        "Diving",
+        "Swim"
+      ],
+      "both": true
+    },
+    {
+      "id": "archive-sport:baseball",
+      "kind": "archive-sport",
+      "name": "Baseball",
+      "source": "rival_history",
+      "page": 3,
+      "familiarity": 4,
+      "aliases": [],
+      "both": false
+    },
+    {
+      "id": "archive-sport:softball",
+      "kind": "archive-sport",
+      "name": "Softball",
+      "source": "rival_history",
+      "page": 3,
+      "familiarity": 4,
+      "aliases": [],
+      "both": false
+    },
+    {
+      "id": "archive-sport:track-and-field",
+      "kind": "archive-sport",
+      "name": "Track and Field",
+      "source": "rival_history",
+      "page": 3,
+      "familiarity": 5,
+      "aliases": [
+        "Track"
+      ],
+      "both": true
+    },
+    {
+      "id": "fall-opponent:copley",
+      "kind": "fall-opponent",
+      "name": "Copley",
+      "source": "fall",
+      "familiarity": 6,
+      "aliases": [],
+      "sports": [
+        "football",
+        "soccer",
+        "volleyball"
+      ],
+      "playoffs": false
+    },
+    {
+      "id": "fall-opponent:rocky-river",
+      "kind": "fall-opponent",
+      "name": "Rocky River",
+      "source": "fall",
+      "familiarity": 4,
+      "aliases": [],
+      "sports": [
+        "football"
+      ],
+      "playoffs": true
+    },
+    {
+      "id": "fall-opponent:westlake",
+      "kind": "fall-opponent",
+      "name": "Westlake",
+      "source": "fall",
+      "familiarity": 4,
+      "aliases": [],
+      "sports": [
+        "soccer"
+      ],
+      "playoffs": true
+    },
+    {
+      "id": "fall-opponent:marlington",
+      "kind": "fall-opponent",
+      "name": "Marlington",
+      "source": "fall",
+      "familiarity": 4,
+      "aliases": [],
+      "sports": [
+        "soccer"
+      ],
+      "playoffs": true
+    },
+    {
+      "id": "fall-opponent:alliance",
+      "kind": "fall-opponent",
+      "name": "Alliance",
+      "source": "fall",
+      "familiarity": 4,
+      "aliases": [
+        "Alliance High School"
+      ],
+      "sports": [
+        "volleyball"
+      ],
+      "playoffs": true
+    },
+    {
+      "id": "fall-opponent:kenston",
+      "kind": "fall-opponent",
+      "name": "Kenston",
+      "source": "fall",
+      "familiarity": 4,
+      "aliases": [
+        "Chagrin Falls Kenston"
+      ],
+      "sports": [
+        "volleyball"
+      ],
+      "playoffs": true
+    },
+    {
+      "id": "fall-opponent:strongsville",
+      "kind": "fall-opponent",
+      "name": "Strongsville",
+      "source": "fall",
+      "familiarity": 4,
+      "aliases": [],
+      "sports": [
+        "tennis"
+      ],
+      "playoffs": true
+    },
+    {
+      "id": "fall-opponent:avon",
+      "kind": "fall-opponent",
+      "name": "Avon",
+      "source": "fall",
+      "familiarity": 4,
+      "aliases": [],
+      "sports": [
+        "tennis"
+      ],
+      "playoffs": true
+    },
+    {
+      "id": "fall-opponent:jackson",
+      "kind": "fall-opponent",
+      "name": "Jackson",
+      "source": "fall",
+      "familiarity": 4,
+      "aliases": [],
+      "sports": [
+        "tennis"
+      ],
+      "playoffs": true
+    },
+    {
+      "id": "fall-opponent:hudson",
+      "kind": "fall-opponent",
+      "name": "Hudson",
+      "source": "fall",
+      "familiarity": 4,
+      "aliases": [],
+      "sports": [
+        "tennis"
+      ],
+      "playoffs": true
     }
   ]
 }
