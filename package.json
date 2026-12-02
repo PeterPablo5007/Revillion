@@ -5,6 +5,7 @@
   "scripts": {
     "test": "node --test",
     "serve": "python3 -m http.server 3000",
-    "build:season": "node scripts/build-season.mjs"
+    "build:season": "node scripts/build-season.mjs && npm run build:web",
+    "build:web": "node scripts/build-web.mjs"
   }
 }

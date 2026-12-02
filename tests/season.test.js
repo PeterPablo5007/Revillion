@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { diveBank, previewBank } from '../data/bank.js';
 import { seasonConfig } from '../season.config.js';
@@ -13,6 +14,15 @@ import { highSchoolFamiliarity } from '../scripts/rankings.mjs';
 const fullBank = Array.from({ length: 30 }, (_, i) => diveBank[i] ?? diveBank[i % diveBank.length]);
 const config = { ...seasonConfig, launchDate: '2026-03-07' };
 const time = value => Date.parse(value);
+
+test('the public game loads the current answer bank instead of a cached version', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const { imports } = JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]);
+  const file = './data/bank.js';
+  const bank = readFileSync(new URL('../data/bank.js', import.meta.url));
+  const version = createHash('sha256').update(bank).digest('hex').slice(0, 16);
+  assert.equal(imports[file], file + '?v=' + version);
+});
 
 test('Eastern dates and countdowns roll over at midnight across DST changes', () => {
   assert.equal(easternDate(time('2026-03-08T04:59:59.999Z')), '2026-03-07');

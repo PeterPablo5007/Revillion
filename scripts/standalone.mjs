@@ -24,7 +24,7 @@ const fontLicenses = ['Archivo', 'Poppins'].map(name =>
 const html = readFileSync(new URL('index.html', root), 'utf8')
   .replace('<link rel="stylesheet" href="./style.css">', () => '<style>\n' + css + '\n</style>')
   .replaceAll('./mark.svg', mark)
-  .replace('  <script type="module" src="./src/app.js"></script>\n', '')
+  .replace(/  <!-- web imports -->[\s\S]*?  <!-- end web imports -->\n/, '')
   .replace('</body>', () => '<script>\n"use strict";\n' + output.join('\n').replaceAll('</script', '<\\/script') + '</script>\n</body>')
   .replace('</html>', () => '<!-- Embedded fonts — SIL Open Font License\n' + fontLicenses + '\n-->\n</html>');
 writeFileSync(process.argv[2] ?? 'Revillion.html', html);

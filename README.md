@@ -33,6 +33,7 @@ The Revillion Answer Stats Site keeps the `answer_counts` and `daily_totals` tab
 ## Checks and source
 
 - `npm test` checks answer matching, timer and scoring rules, season scheduling, question provenance and uniqueness, and local progress.
-- `npm run build:season` generates the browser bank and date schedule from `data/facts.json` and `scripts/questions.mjs`.
+- `npm run build:season` generates the browser bank and date schedule from the fact records and question rules, then updates the web asset versions.
+- `npm run build:web` updates the web asset versions in `index.html` after changes to the game code or config.
 - `node scripts/standalone.mjs /path/to/Revillion.html` creates a self-contained copy.
 - `src/game.js`, `src/match.js`, `src/ocean.js`, `src/sound.js`, `src/schedule.js`, and `src/storage.js` contain the major game systems. `src/app.js` wires them to the interface.
