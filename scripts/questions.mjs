@@ -352,6 +352,16 @@ export function questionsFrom(facts, staffDirectory, { broad = false } = {}) {
       staff('staff-paired-support', 'School staff', 'medium',
         f => !isTeacher(f) && (f.campuses.includes(campus) || f.campuses.includes(other)),
         'someone on staff at ' + label + ' or ' + otherLabel + ' whose job title leaves out “teacher”', 5, 'freshman');
+      for (const [low, high] of [['a', 'm'], ['n', 'z']]) {
+        staff('staff-paired-initials', 'Teacher names', 'medium',
+          f => (teachingAt(f, campus) || teachingAt(f, other)) && startingBetween(f.surname, low, high),
+          'a teacher at ' + label + ' or ' + otherLabel + ' whose last name starts with ' + low.toUpperCase() + ' through ' + high.toUpperCase());
+      }
+      for (const [low, high] of [[4, 6], [7, 10]]) {
+        staff('staff-paired-name-length', 'Teacher names', 'hard',
+          f => (teachingAt(f, campus) || teachingAt(f, other)) && letters(f.surname).length >= low && letters(f.surname).length <= high,
+          'a teacher at ' + label + ' or ' + otherLabel + ' with ' + low + ' to ' + high + ' letters in their last name', 5, 'freshman');
+      }
     }
     for (const [low, high] of [['a', 'm'], ['n', 'z'], ['a', 'h'], ['i', 'r'], ['s', 'z']]) {
       staff('staff-school-initials', 'Teacher names', 'medium',
@@ -364,7 +374,16 @@ export function questionsFrom(facts, staffDirectory, { broad = false } = {}) {
         'a ' + label + ' teacher with ' + low + ' to ' + high + ' letters in their last name', 5, 'freshman');
     }
   }
-  for (const [lo, hi] of [[1, 2], [2, 3], [3, 4], [4, 5], [6, 7], [7, 8], [1, 3], [3, 5], [6, 8]]) {
+  for (const [omitted] of campusNames) {
+    const elsewhere = f => campusNames.some(([school]) => school !== omitted && f.campuses.includes(school));
+    const listedSchools = campusNames.filter(([campus]) => campus !== omitted).map(([, label]) => label);
+    const schools = listedSchools.slice(0, -1).join(', ') + ', or ' + listedSchools.at(-1);
+    staff('staff-three-schools', 'Teachers', 'easy', f => isTeacher(f) && elsewhere(f), 'a teacher at ' + schools);
+    staff('staff-three-support', 'School staff', 'medium', f => !isTeacher(f) && elsewhere(f),
+      'someone on staff at ' + schools + ' whose job title leaves out “teacher”', 5, 'freshman');
+  }
+  for (const [lo, hi] of [[1, 2], [2, 3], [3, 4], [4, 5], [6, 7], [7, 8], [1, 3], [3, 5], [6, 8],
+    [1, 4], [2, 5], [1, 5]]) {
     const gradeTitle = new RegExp('(?:' + Array.from({ length: hi - lo + 1 }, (_, i) => (i + lo) + '(?:st|nd|rd|th)').join('|') + ') grade.*teacher', 'i');
     const grades = lo + (hi - lo === 1 ? ' or ' : ' through ') + hi;
     staff('staff-grade-range', 'District classrooms', 'easy', role(gradeTitle),
@@ -372,6 +391,10 @@ export function questionsFrom(facts, staffDirectory, { broad = false } = {}) {
   }
   staff('staff-grade-range', 'District classrooms', 'easy', role(/kindergarten teacher|1st grade.*teacher/i),
     'a kindergarten or first-grade teacher');
+  staff('staff-grade-range', 'District classrooms', 'easy', role(/kindergarten teacher|[12](?:st|nd) grade.*teacher/i),
+    'a kindergarten, first-grade, or second-grade teacher');
+  staff('staff-grade-range', 'District classrooms', 'easy', role(/kindergarten teacher|[1-3](?:st|nd|rd) grade.*teacher/i),
+    'a Revere teacher who teaches kindergarten through third grade');
   for (const [low, high] of [['a', 'c'], ['d', 'f'], ['g', 'i'], ['j', 'l'], ['m', 'o'], ['p', 'r'],
     ['s', 'v'], ['w', 'z'], ['a', 'f'], ['g', 'm'], ['n', 's'], ['t', 'z']]) {
     staff('staff-wide-initials', 'Name challenge', 'medium',
@@ -382,6 +405,12 @@ export function questionsFrom(facts, staffDirectory, { broad = false } = {}) {
     staff('staff-wide-name-length', 'Name challenge', 'hard',
       f => isTeacher(f) && letters(f.surname).length >= low && letters(f.surname).length <= high,
       'a teacher with ' + low + ' to ' + high + ' letters in their last name', 5, 'freshman');
+  }
+  for (const [count, inclusive] of [[6, false], [7, true], [6, true], [8, true]]) {
+    staff('staff-wide-length-limit', 'Name challenge', 'hard',
+      f => isTeacher(f) && (inclusive ? letters(f.surname).length >= count : letters(f.surname).length < count),
+      'a Revere teacher with ' + (inclusive ? 'at least ' : 'fewer than ') + count + ' letters in their last name',
+      5, 'freshman');
   }
   for (const [pattern, wording] of [
     [/(?:secretary|assistant.*(?:office|administrat)|administrat.*assistant)/i, 'a Revere secretary or administrative assistant'],
@@ -408,7 +437,12 @@ export function questionsFrom(facts, staffDirectory, { broad = false } = {}) {
     [['social studies', 'world language'], 'social studies or world language'],
     [['art', 'family and consumer sciences', 'STEM and technology education'], 'art, family and consumer sciences, or tech'],
     [['math', 'science', 'English language arts'], 'English, math, or science'],
-    [['business', 'family and consumer sciences', 'health and physical education'], 'business, family and consumer sciences, health, or gym']
+    [['business', 'family and consumer sciences', 'health and physical education'], 'business, family and consumer sciences, health, or gym'],
+    [['English language arts', 'social studies', 'world language'], 'English, social studies, or world language'],
+    [['math', 'science', 'STEM and technology education'], 'math, science, or tech'],
+    [['art', 'music', 'health and physical education'], 'art, music, health, or gym'],
+    [['math', 'science', 'business', 'STEM and technology education'], 'math, science, business, or tech'],
+    [['science', 'social studies', 'English language arts'], 'science, social studies, or English']
   ];
   const regular = f => !(f.ap || f.ccp || f.honors);
   for (const [subjects, label] of subjectGroups) {
@@ -435,6 +469,12 @@ export function questionsFrom(facts, staffDirectory, { broad = false } = {}) {
       'a class grade ' + grade + ' can take that has three or more words in its name. Skip “the”', { example: 'freshman' });
     course('course-grade-first', 'Class names', 'hard', f => atGrade(f) && /^[a-m]/.test(letters(f.name)),
       'a class grade ' + grade + ' can take whose name starts with A through M');
+    course('course-grade-first', 'Class names', 'hard', f => atGrade(f) && /^[n-z]/.test(letters(f.name)),
+      'a class grade ' + grade + ' can take whose name starts with N through Z');
+    course('course-grade-names', 'Class names', 'hard', f => atGrade(f) && titleWords(f.name).length === 2,
+      'a class grade ' + grade + ' can take that has exactly two words in its name. Skip “the”', { example: 'freshman' });
+    course('course-grade-credit', 'Course length', 'medium', f => atGrade(f) && f.credit === .5,
+      'a half-credit class that grade ' + grade + ' can take');
   }
   for (const [low, high] of [[9, 10], [10, 11], [11, 12], [9, 12]]) {
     const both = f => f.grades.includes(low) && f.grades.includes(high);

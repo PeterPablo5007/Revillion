@@ -16,7 +16,9 @@ const random = seed => () => ((seed = (Math.imul(seed, 1664525) + 1013904223) | 
 const shuffle = (items, rand) => items.map(item => [rand(), item]).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
 const family = q => q.group.startsWith('staff') ? 'staff' : q.group.startsWith('course') ? 'course' : 'other';
 const minimumPerTier = 3;
-const minimumAnswers = minimumPerTier * 5;
+const minimumRegularAnswers = 25;
+const minimumShortAnswers = 6;
+const maximumShortAnswers = 10;
 
 const previewIds = [
   '0cba271c81af2549', // Non-ball sports
@@ -79,19 +81,22 @@ function makeSchedule() {
 
 function makeBroaderSchedule(original) {
   const answerKey = q => (q.verifiedStaff ?? q.answers).map(answer => normalize(answer.name)).sort().join('|');
-  const meetsMinimum = q => (q.verifiedStaff ?? q.answers).length >= minimumAnswers;
+  const answerCount = q => (q.verifiedStaff ?? q.answers).length;
+  const regular = q => answerCount(q) >= minimumRegularAnswers;
   const reserved = new Set([...original[0], ...all.filter(q => previewIds.includes(shortId(q.signature)))].map(answerKey));
   const pinned = original.slice(1).map(day => day.filter(question => {
     const key = answerKey(question);
-    if (!meetsMinimum(question) || reserved.has(key)) return false;
+    if (!regular(question) || reserved.has(key)) return false;
     reserved.add(key);
     return true;
   }));
   const candidates = questionsFrom(facts, staffDirectory, { broad: true }).flatMap(question => {
     const key = answerKey(question);
-    if (!meetsMinimum(question) || reserved.has(key)) return [];
+    const theme = family(question);
+    const short = theme === 'other' && answerCount(question) >= minimumShortAnswers && answerCount(question) <= maximumShortAnswers;
+    if ((!regular(question) && !short) || reserved.has(key)) return [];
     reserved.add(key);
-    return [{ question, theme: family(question) }];
+    return [{ question, theme, short }];
   });
   const neededOthers = pinned.map(day => Number(!day.some(q => family(q) === 'other')));
   const minFamily = { staff: 2, course: 2, other: 1 };
@@ -113,11 +118,13 @@ function makeBroaderSchedule(original) {
       const levels = countBy(day, q => q.difficulty, difficulties);
       const laterNeed = neededOthers.slice(index + 1).reduce((total, needed) => total + needed, 0);
       let availableOthers = [...remaining].filter(item => item.theme === 'other').length;
+      let hasShortQuestion = false;
       while (day.length < 7) {
         const unusedSlots = 6 - day.length;
-        const eligible = [...remaining].filter(({ question, theme }) => {
+        const eligible = [...remaining].filter(({ question, theme, short }) => {
           const level = question.difficulty;
           return themes[theme] < maxFamily[theme] && levels[level] < maxDifficulty[level] &&
+            !(short && hasShortQuestion) &&
             !(theme === 'other' && availableOthers <= laterNeed) &&
             unmet(themes, minFamily, theme) <= unusedSlots &&
             unmet(levels, minDifficulty, level) <= unusedSlots &&
@@ -125,23 +132,24 @@ function makeBroaderSchedule(original) {
         });
         if (!eligible.length) break;
         const recent = days.slice(-2).flat();
-        const score = ({ question, theme }) =>
+        const score = ({ question, theme, short }) =>
           rand() + .6 * Number(themes[theme] < minFamily[theme]) +
           .5 * Number(levels[question.difficulty] < minDifficulty[question.difficulty]) -
-          .35 * recent.filter(q => q.group === question.group).length;
+          .35 * recent.filter(q => q.group === question.group).length + .15 * Number(short);
         const [choice] = eligible.map(item => [item, score(item)]).sort((a, b) => b[1] - a[1])[0];
         day.push(choice.question);
         remaining.delete(choice);
         themes[choice.theme]++;
         levels[choice.question.difficulty]++;
         availableOthers -= Number(choice.theme === 'other');
+        hasShortQuestion ||= choice.short;
       }
       if (day.length < 7) break;
       days.push(shuffle(day, rand));
     }
     if (days.length === original.length) return days;
   }
-  throw new Error('Could not schedule seven broad questions per Dive.');
+  throw new Error('Could not schedule seven questions per Dive with the requested answer counts.');
 }
 
 function rankBroadAnswers(ranked, commonCount) {
@@ -157,7 +165,10 @@ function rankBroadAnswers(ranked, commonCount) {
     });
   }
   let counts;
-  if (commonCount === undefined) {
+  if (ranked.length <= maximumShortAnswers) {
+    counts = [1, 1, 1, 1, 1];
+    for (const tier of [2, 1, 3, 0, 2].slice(0, ranked.length - counts.length)) counts[tier]++;
+  } else if (commonCount === undefined) {
     counts = divide(ranked.length, [2, 4, 6, 5, 1]);
   } else {
     const low = Math.max(3 * minimumPerTier, Math.min(ranked.length - 2 * minimumPerTier, commonCount));

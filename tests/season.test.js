@@ -80,6 +80,11 @@ test('verified schedule has no repeat prompts or equivalent answer banks', () =>
     for (const [count, min, max] of distribution.map((n, i) => [n, i === 1 ? 2 : 1, i === 1 ? 4 : 3])) {
       assert.ok(count >= min && count <= max, dive.number);
     }
+    if (dive.number > 1) {
+      const shortQuestions = dive.questions.filter(question => question.answers.length < 25);
+      assert.ok(shortQuestions.length <= 1, dive.date);
+      for (const question of shortQuestions) assert.ok(question.answers.length >= 6 && question.answers.length <= 10, question.prompt);
+    }
   }
   for (const group of [questions.map(q => q.id), questions.map(q => q.signature), questions.map(q => q.fingerprint),
     questions.map(q => q.answers.map(a => normalize(a.name)).sort().join('|'))]) {
@@ -91,8 +96,9 @@ test('verified schedule has no repeat prompts or equivalent answer banks', () =>
     assert.ok(q.answers.some(answer => answer.tier === 5), q.prompt);
     assert.equal(new Set(q.answers.map(a => normalize(a.name))).size, q.answers.length);
     if (q.day > 1) {
+      const minimumPerTier = q.answers.length >= 25 ? 3 : 1;
       for (const tier of [1, 2, 3, 4, 5]) {
-        assert.ok(q.answers.filter(answer => answer.tier === tier).length >= 3, q.prompt);
+        assert.ok(q.answers.filter(answer => answer.tier === tier).length >= minimumPerTier, q.prompt);
       }
     }
     const auditedStaff = auditedStaffByPrompt.get(q.fingerprint);
