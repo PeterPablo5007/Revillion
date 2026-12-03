@@ -15,7 +15,6 @@ const shortId = text => createHash('sha256').update(text).digest('hex').slice(0,
 const random = seed => () => ((seed = (Math.imul(seed, 1664525) + 1013904223) | 0) >>> 0) / 4294967296;
 const shuffle = (items, rand) => items.map(item => [rand(), item]).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
 const family = q => q.group.startsWith('staff') ? 'staff' : q.group.startsWith('course') ? 'course' : 'other';
-const minimumPerTier = 3;
 const minimumRegularAnswers = 25;
 const minimumShortAnswers = 6;
 const maximumShortAnswers = 10;
@@ -152,7 +151,9 @@ function makeBroaderSchedule(original) {
   throw new Error('Could not schedule seven questions per Dive with the requested answer counts.');
 }
 
-function rankBroadAnswers(ranked, commonCount) {
+// Recover the tiers earned before the December 3 correction.
+function rankDayTwoAnswers(ranked, commonCount) {
+  const minimumPerTier = 3;
   function divide(count, weights) {
     const extra = count - minimumPerTier * weights.length;
     const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
@@ -182,6 +183,14 @@ function rankBroadAnswers(ranked, commonCount) {
   });
 }
 
+function rankWithCorrection(ranked, slot, commonCount) {
+  const corrected = rankAnswers(ranked);
+  if (slot !== 2) return corrected;
+  const published = rankDayTwoAnswers(ranked, commonCount);
+  return corrected.map((answer, i) => answer.tier === published[i].tier ? answer :
+    { ...answer, priorPublishedTier: published[i].tier });
+}
+
 function chooseExample(question, answers) {
   const sample = question.example;
   if (!sample) return undefined;
@@ -194,7 +203,7 @@ function chooseExample(question, answers) {
   return { guess: freshman.name, text: freshman.name, tier: 1 };
 }
 
-function reviewStaffAnswers(published, verified, prefer, rerank) {
+function reviewStaffAnswers(published, verified, prefer, slot) {
   const verifiedById = new Map(verified.map(answer => [answer.id, answer]));
   const active = [];
   const legacy = [];
@@ -221,13 +230,13 @@ function reviewStaffAnswers(published, verified, prefer, rerank) {
     ...answer, kind: 'staff', tier: 4,
     aliases: answer.aliases.filter(alias => !claimedAliases.has(normalize(alias)))
   }));
-  if (rerank) {
+  if (slot > 1) {
     const familiarity = answer => prefer.get(answer.name) ?? highSchoolFamiliarity(answer);
     const ranked = [...active, ...additions].sort((a, b) =>
       familiarity(b) - familiarity(a) || a.name.localeCompare(b.name, 'en'));
     const highSchool = ranked.filter(answer => answer.campuses.includes('High School')).length;
     const commonCount = highSchool > 0 && highSchool < ranked.length ? highSchool : undefined;
-    return { accepted: rankBroadAnswers(ranked, commonCount), legacy };
+    return { accepted: rankWithCorrection(ranked, slot, commonCount), legacy };
   }
   const accepted = [...active, ...additions];
   for (const tier of [1, 5]) {
@@ -253,7 +262,7 @@ function serialize(question, slot) {
     updateRarity && item.kind === 'course' ? highSchoolFamiliarity(item) : familiarityFor(item, question);
   const sorted = apQuestion ? original : [...question.answers].sort((a, b) =>
     familiarity(b) - familiarity(a) || a.name.localeCompare(b.name, 'en'));
-  const answers = updateRarity && !question.verifiedStaff ? rankBroadAnswers(sorted) : rankAnswers(sorted);
+  const answers = question.verifiedStaff ? rankAnswers(sorted) : rankWithCorrection(sorted, slot);
   // Apply verified additions after scheduling and ranking so existing results and receipts still match.
   const existingAliases = new Set(answers.flatMap(answer => [answer.name, ...answer.aliases].map(normalize)));
   const additions = answerCorrections.filter(correction => correction.questions.includes(id))
@@ -262,7 +271,7 @@ function serialize(question, slot) {
     }));
   const published = [...answers, ...additions];
   const { accepted, legacy } = question.verifiedStaff
-    ? reviewStaffAnswers(published, question.verifiedStaff, preference, updateRarity)
+    ? reviewStaffAnswers(published, question.verifiedStaff, preference, slot)
     : { accepted: published, legacy: [] };
   if (accepted.length < 2) throw new Error('Too few verified answers for: ' + question.prompt);
   return {
@@ -271,10 +280,10 @@ function serialize(question, slot) {
     signature: question.signature, fingerprint: question.fingerprint,
     verified: [...new Set(accepted.map(a => sources[a.source].verified))].sort().at(-1),
     sources: [...new Set(accepted.flatMap(a => [a.source, ...(a.also ?? [])]))].sort(),
-    answers: accepted.map(({ name, aliases, tier, id, source }) => {
+    answers: accepted.map(({ name, aliases, tier, id, source, priorPublishedTier }) => {
       const previousTier = originalTiers.get(id);
       return { name, aliases, tier, previousTier: previousTier === tier ? undefined : previousTier, fact: id,
-        source: question.verifiedStaff ? source : undefined };
+        source: question.verifiedStaff ? source : undefined, priorPublishedTier };
     }),
     legacyAnswers: legacy.length ? legacy.map(({ name, tier, id }) => ({ name, tier, previousTier: originalTiers.get(id) })) : undefined
   };

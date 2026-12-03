@@ -32,7 +32,8 @@ export function restore(dive) {
     if (!result || !Number.isInteger(result.tier) || !TIERS[result.tier]) return false;
     if (result.tier === 0) return result.answer === null;
     const { answers, legacyAnswers = [] } = rankedQuestion({ dive, rankingVersion }, i);
-    return answers.some(answer => answer.tier === result.tier && answer.name === result.answer) ||
+    return answers.some(answer => answer.name === result.answer &&
+      (answer.tier === result.tier || (rankingVersion === RANKING_VERSION && answer.priorPublishedTier === result.tier))) ||
       legacyAnswers.some(answer => answer.name === result.answer &&
         (rankingVersion === 1 ? answer.previousTier ?? answer.tier : answer.tier) === result.tier);
   });

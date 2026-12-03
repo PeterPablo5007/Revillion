@@ -6,7 +6,7 @@ import { diveBank, previewBank } from '../data/bank.js';
 import { seasonConfig } from '../season.config.js';
 import { activeWindow, easternDate, midnight, nextMidnight, offsetDate, dailyDive, seasonStatus } from '../src/schedule.js';
 import { personalStats, save, restore, read, progressKey, activeKey } from '../src/storage.js';
-import { newDive, rankedQuestion, score, submit, tick } from '../src/game.js';
+import { newDive, rankAnswers, rankedQuestion, score, submit, tick } from '../src/game.js';
 import { matchAnswer, normalize } from '../src/match.js';
 import { questionsFrom } from '../scripts/questions.mjs';
 import { highSchoolFamiliarity } from '../scripts/rankings.mjs';
@@ -96,10 +96,8 @@ test('verified schedule has no repeat prompts or equivalent answer banks', () =>
     assert.ok(q.answers.some(answer => answer.tier === 5), q.prompt);
     assert.equal(new Set(q.answers.map(a => normalize(a.name))).size, q.answers.length);
     if (q.day > 1) {
-      const minimumPerTier = q.answers.length >= 25 ? 3 : 1;
-      for (const tier of [1, 2, 3, 4, 5]) {
-        assert.ok(q.answers.filter(answer => answer.tier === tier).length >= minimumPerTier, q.prompt);
-      }
+      assert.equal(q.answers.filter(answer => answer.tier === 5).length, 1, q.prompt);
+      assert.deepEqual(q.answers.map(answer => answer.tier), rankAnswers(q.answers).map(answer => answer.tier), q.prompt);
     }
     const auditedStaff = auditedStaffByPrompt.get(q.fingerprint);
     if (q.signature.startsWith('staff|')) {
@@ -138,6 +136,30 @@ test('regular Revere courses rank as more familiar than specialized alternatives
   assert.ok(familiarity('English 10') > familiarity('English Composition I (CCP)'));
   assert.ok(familiarity('Comprehensive Geometry') > familiarity('Honors Geometry'));
   assert.ok(familiarity('Biology') > familiarity('Environmental Science'));
+});
+
+test('the corrected Day 2 rankings preserve points already awarded', () => {
+  const storage = new Map();
+  globalThis.localStorage = { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) };
+  try {
+    const dive = dailyDive('2026-12-03');
+    const round = dive.questions.findIndex(q => q.answers.some(a => a.priorPublishedTier === 5 && a.tier !== 5));
+    const answer = dive.questions[round].answers.find(a => a.priorPublishedTier === 5 && a.tier !== 5);
+    const state = newDive(dive, 0);
+    state.round = round;
+    state.phase = 'reveal';
+    state.results = Array.from({ length: round }, () => ({ answer: null, tier: 0 }));
+    state.results.push({ answer: answer.name, tier: answer.priorPublishedTier });
+    assert.ok(save(state));
+    assert.equal(score(restore(dive).results), 100);
+    const fresh = newDive(dive, 0);
+    fresh.round = round;
+    tick(fresh, fresh.previewEnd);
+    assert.equal(submit(fresh, answer.name, fresh.previewEnd), 'accepted');
+    assert.deepEqual(fresh.results, [{ answer: answer.name, tier: answer.tier }]);
+  } finally {
+    delete globalThis.localStorage;
+  }
 });
 
 test('saved staff answers keep credit after the directory is corrected', () => {

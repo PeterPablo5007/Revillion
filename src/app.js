@@ -407,6 +407,8 @@ function renderReveal() {
 
 function roundReview(question, result, number, showStats) {
   const tier = TIERS[result.tier];
+  const scoredBeforeCorrection = question.answers.some(answer => answer.name === result.answer &&
+    answer.priorPublishedTier === result.tier && answer.tier !== result.tier);
   const groups = TIERS.slice(1).map((answerTier, i) => {
     const answers = question.answers.filter(answer => answer.tier === i + 1)
       .sort((a, b) => a.name.localeCompare(b.name, 'en'));
@@ -433,6 +435,7 @@ function roundReview(question, result, number, showStats) {
       <section class="answer-review" aria-labelledby="review-question-${number}">
         ${question.context ? `<p class="review-context">${escape(question.context)}</p>` : ''}
         <h2 id="review-question-${number}">${escape(question.prompt)}</h2>
+        ${scoredBeforeCorrection ? '<p class="review-context">You earned this score before the rarity update.</p>' : ''}
         ${questionExample(question.example)}
         ${groups}
       </section>
