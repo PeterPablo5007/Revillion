@@ -10,6 +10,13 @@ export function isCoreCourse(fact) {
   return fact?.kind === 'course' && coreCourseDepartments.has(fact.department);
 }
 
+export function courseTrack(fact) {
+  if (fact.ccp) return 'College Credit Plus';
+  if (fact.ap) return 'AP';
+  if (fact.honors) return 'Honors';
+  return 'Regular';
+}
+
 // Listed from most to least likely to come to mind for a Revere High player.
 const sports = [
   'Football', 'Basketball', 'Soccer', 'Track & Field', 'Wrestling', 'Baseball', 'Volleyball',

@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { questionsFrom } from './questions.mjs';
-import { familiarityFor, highSchoolFamiliarity, isCoreCourse, legendaryAnswerKey } from './rankings.mjs';
+import { courseTrack, familiarityFor, highSchoolFamiliarity, isCoreCourse, legendaryAnswerKey } from './rankings.mjs';
 import { rankAnswers } from '../src/game.js';
 import { matchAnswer, normalize } from '../src/match.js';
 import { seasonConfig } from '../season.config.js';
@@ -290,15 +290,86 @@ function serialize(question, slot) {
   };
 }
 
+function setLegendary(question, legendary, replacement) {
+  for (const [answer, tier] of [[legendary, replacement.tier], [replacement, 5]]) {
+    const previousTier = answer.previousTier ?? answer.tier;
+    if (question.day === null || question.day <= 2) {
+      const prior = [...new Set([...(answer.priorPublishedTiers ?? []), answer.tier])].filter(value => value !== tier);
+      answer.priorPublishedTiers = prior.length ? prior : undefined;
+    }
+    answer.tier = tier;
+    answer.previousTier = previousTier === tier ? undefined : previousTier;
+  }
+  if (question.example?.tier === 1 && question.example.guess === replacement.name) {
+    question.example = chooseExample({ ...question, example: 'freshman' }, question.answers);
+  }
+}
+
+function eligibleLegendaries(question) {
+  const nonCore = question.answers.filter(answer => !isCoreCourse(factsById.get(answer.fact)));
+  return nonCore.length ? nonCore : question.answers;
+}
+
+function diversifyCourseLegendaries(questions) {
+  const used = new Set();
+  const courseQuestions = [];
+  for (const question of questions) {
+    const legendary = question.answers.find(answer => answer.tier === 5);
+    if (factsById.get(legendary.fact)?.kind !== 'course') {
+      used.add(legendaryAnswerKey(legendary.name));
+      continue;
+    }
+    const alternatives = eligibleLegendaries(question).toReversed()
+      .filter(answer => answer.tier === 4 && factsById.get(answer.fact)?.kind === 'course');
+    const options = [legendary, ...alternatives].map((answer, distance) => {
+      const course = factsById.get(answer.fact);
+      return { answer, distance, key: legendaryAnswerKey(answer.name), subject: course.department, track: courseTrack(course) };
+    });
+    courseQuestions.push({ question, legendary, options });
+  }
+  if (courseQuestions.length < 2) return;
+
+  // Prefer distinct subject/track pairs, then distinct subjects. A different
+  // track on its own only breaks ties between similarly ranked choices.
+  let best = [];
+  let bestCost = Infinity;
+  function select(selected, cost) {
+    if (selected.length === courseQuestions.length) {
+      best = [...selected];
+      bestCost = cost;
+      return;
+    }
+    const { options } = courseQuestions[selected.length];
+    for (const option of options) {
+      if (used.has(option.key)) continue;
+      let nextCost = cost + option.distance;
+      for (const other of selected) {
+        if (option.subject === other.subject) nextCost += option.track === other.track ? 1000 : 80;
+        else if (option.track === other.track) nextCost += 2;
+      }
+      if (nextCost >= bestCost) continue;
+      used.add(option.key);
+      selected.push(option);
+      select(selected, nextCost);
+      selected.pop();
+      used.delete(option.key);
+    }
+  }
+  select([], 0);
+
+  for (const [i, { answer }] of best.entries()) {
+    const { question, legendary } = courseQuestions[i];
+    if (answer !== legendary) setLegendary(question, legendary, answer);
+  }
+}
+
 function assignDiveLegendaries(questions) {
   const used = new Set();
   const replacements = [];
   for (const question of questions) {
     const legendary = question.answers.find(answer => answer.tier === 5);
     const key = legendaryAnswerKey(legendary.name);
-    const core = answer => isCoreCourse(factsById.get(answer.fact));
-    const nonCoreAnswers = question.answers.filter(answer => !core(answer));
-    const eligible = nonCoreAnswers.length ? nonCoreAnswers : question.answers;
+    const eligible = eligibleLegendaries(question);
     if (!eligible.includes(legendary) || used.has(key)) {
       replacements.push({ question, legendary, eligible });
     } else {
@@ -310,20 +381,10 @@ function assignDiveLegendaries(questions) {
     const replacement = eligible.toReversed().sort((a, b) => b.tier - a.tier)
       .find(answer => !used.has(legendaryAnswerKey(answer.name)));
     if (!replacement) throw new Error('No distinct legendary answer for: ' + question.prompt);
-    for (const [answer, tier] of [[legendary, replacement.tier], [replacement, 5]]) {
-      const previousTier = answer.previousTier ?? answer.tier;
-      if (question.day === null || question.day <= 2) {
-        const prior = [...new Set([...(answer.priorPublishedTiers ?? []), answer.tier])].filter(value => value !== tier);
-        answer.priorPublishedTiers = prior.length ? prior : undefined;
-      }
-      answer.tier = tier;
-      answer.previousTier = previousTier === tier ? undefined : previousTier;
-    }
-    if (question.example?.tier === 1 && question.example.guess === replacement.name) {
-      question.example = chooseExample({ ...question, example: 'freshman' }, question.answers);
-    }
+    setLegendary(question, legendary, replacement);
     used.add(legendaryAnswerKey(replacement.name));
   }
+  diversifyCourseLegendaries(questions);
   return questions;
 }
 

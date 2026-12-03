@@ -9,7 +9,7 @@ import { personalStats, save, restore, read, progressKey, activeKey } from '../s
 import { newDive, rankAnswers, rankedQuestion, score, submit, tick } from '../src/game.js';
 import { matchAnswer, normalize } from '../src/match.js';
 import { questionsFrom } from '../scripts/questions.mjs';
-import { highSchoolFamiliarity, isCoreCourse, legendaryAnswerKey } from '../scripts/rankings.mjs';
+import { courseTrack, highSchoolFamiliarity, isCoreCourse, legendaryAnswerKey } from '../scripts/rankings.mjs';
 
 const fullBank = Array.from({ length: 30 }, (_, i) => diveBank[i] ?? diveBank[i % diveBank.length]);
 const config = { ...seasonConfig, launchDate: '2026-03-07' };
@@ -143,6 +143,17 @@ test('regular Revere courses rank as more familiar than specialized alternatives
   assert.ok(familiarity('English 10') > familiarity('English Composition I (CCP)'));
   assert.ok(familiarity('Comprehensive Geometry') > familiarity('Honors Geometry'));
   assert.ok(familiarity('Biology') > familiarity('Environmental Science'));
+});
+
+test('Day 2 legendary courses vary by subject and track', () => {
+  const { facts } = JSON.parse(readFileSync(new URL('../data/facts.json', import.meta.url), 'utf8'));
+  const factMap = new Map(facts.map(fact => [fact.id, fact]));
+  const { dives } = JSON.parse(readFileSync(new URL('../data/schedule.json', import.meta.url), 'utf8'));
+  const courses = dives[1].questions.map(q => factMap.get(q.answers.find(answer => answer.tier === 5).fact))
+    .filter(fact => fact?.kind === 'course');
+  assert.equal(courses.length, 3);
+  assert.equal(new Set(courses.map(fact => fact.department)).size, 3);
+  assert.equal(new Set(courses.map(courseTrack)).size, 3);
 });
 
 test('the corrected Day 2 rankings preserve points already awarded', () => {

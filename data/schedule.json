@@ -3317,8 +3317,12 @@
             {
               "name": "Speech",
               "aliases": [],
-              "tier": 4,
-              "fact": "course:speech"
+              "tier": 5,
+              "previousTier": 4,
+              "fact": "course:speech",
+              "priorPublishedTiers": [
+                4
+              ]
             },
             {
               "name": "Trigonometry",
@@ -3411,11 +3415,10 @@
             {
               "name": "Intermediate Spanish I (CCP)",
               "aliases": [],
-              "tier": 5,
-              "previousTier": 4,
+              "tier": 4,
               "fact": "course:intermediate-spanish-i-ccp",
               "priorPublishedTiers": [
-                4
+                5
               ]
             },
             {
@@ -10708,7 +10711,8 @@
             {
               "name": "Symphonic or Wind Ensemble",
               "aliases": [],
-              "tier": 4,
+              "tier": 5,
+              "previousTier": 4,
               "fact": "course:symphonic-or-wind-ensemble"
             },
             {
@@ -10720,8 +10724,7 @@
             {
               "name": "Principles of Engineering (POE)",
               "aliases": [],
-              "tier": 5,
-              "previousTier": 4,
+              "tier": 4,
               "fact": "course:principles-of-engineering-poe"
             },
             {
@@ -11409,7 +11412,7 @@
             {
               "name": "Honors Spanish III",
               "aliases": [],
-              "tier": 4,
+              "tier": 5,
               "previousTier": 3,
               "fact": "course:honors-spanish-iii"
             },
@@ -11456,7 +11459,8 @@
             {
               "name": "Intermediate Spanish II (CCP)",
               "aliases": [],
-              "tier": 5,
+              "tier": 4,
+              "previousTier": 5,
               "fact": "course:intermediate-spanish-ii-ccp"
             }
           ]
@@ -15653,7 +15657,8 @@
             {
               "name": "Civil Engineering/Architecture (CEA)",
               "aliases": [],
-              "tier": 4,
+              "tier": 5,
+              "previousTier": 4,
               "fact": "course:civil-engineering-architecture-cea"
             },
             {
@@ -15701,8 +15706,7 @@
             {
               "name": "Intermediate Spanish I (CCP)",
               "aliases": [],
-              "tier": 5,
-              "previousTier": 4,
+              "tier": 4,
               "fact": "course:intermediate-spanish-i-ccp"
             },
             {
@@ -51164,7 +51168,8 @@
             {
               "name": "Symphonic or Wind Ensemble",
               "aliases": [],
-              "tier": 4,
+              "tier": 5,
+              "previousTier": 4,
               "fact": "course:symphonic-or-wind-ensemble"
             },
             {
@@ -51176,7 +51181,7 @@
             {
               "name": "Principles of Engineering (POE)",
               "aliases": [],
-              "tier": 5,
+              "tier": 4,
               "previousTier": 3,
               "fact": "course:principles-of-engineering-poe"
             },
@@ -51711,7 +51716,8 @@
             {
               "name": "Honors Spanish IV",
               "aliases": [],
-              "tier": 4,
+              "tier": 5,
+              "previousTier": 4,
               "fact": "course:honors-spanish-iv"
             },
             {
@@ -51720,8 +51726,7 @@
                 "IED",
                 "Intro to Engineering Design"
               ],
-              "tier": 5,
-              "previousTier": 4,
+              "tier": 4,
               "fact": "course:introduction-to-engineering-design-ied"
             }
           ]
@@ -52929,7 +52934,8 @@
             {
               "name": "AP 3D Design",
               "aliases": [],
-              "tier": 4,
+              "tier": 5,
+              "previousTier": 4,
               "fact": "course:ap-3d-design"
             },
             {
@@ -52941,8 +52947,7 @@
             {
               "name": "Engineering Design & Development (EDD)",
               "aliases": [],
-              "tier": 5,
-              "previousTier": 4,
+              "tier": 4,
               "fact": "course:engineering-design-development-edd"
             }
           ]
@@ -70521,7 +70526,8 @@
             {
               "name": "Symphonic or Wind Ensemble",
               "aliases": [],
-              "tier": 4,
+              "tier": 5,
+              "previousTier": 4,
               "fact": "course:symphonic-or-wind-ensemble"
             },
             {
@@ -70533,8 +70539,7 @@
             {
               "name": "Principles of Engineering (POE)",
               "aliases": [],
-              "tier": 5,
-              "previousTier": 4,
+              "tier": 4,
               "fact": "course:principles-of-engineering-poe"
             },
             {
