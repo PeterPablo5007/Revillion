@@ -408,7 +408,7 @@ function renderReveal() {
 function roundReview(question, result, number, showStats) {
   const tier = TIERS[result.tier];
   const scoredBeforeCorrection = question.answers.some(answer => answer.name === result.answer &&
-    answer.priorPublishedTier === result.tier && answer.tier !== result.tier);
+    answer.priorPublishedTiers?.includes(result.tier) && answer.tier !== result.tier);
   const groups = TIERS.slice(1).map((answerTier, i) => {
     const answers = question.answers.filter(answer => answer.tier === i + 1)
       .sort((a, b) => a.name.localeCompare(b.name, 'en'));

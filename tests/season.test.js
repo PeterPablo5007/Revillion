@@ -9,7 +9,7 @@ import { personalStats, save, restore, read, progressKey, activeKey } from '../s
 import { newDive, rankAnswers, rankedQuestion, score, submit, tick } from '../src/game.js';
 import { matchAnswer, normalize } from '../src/match.js';
 import { questionsFrom } from '../scripts/questions.mjs';
-import { highSchoolFamiliarity } from '../scripts/rankings.mjs';
+import { highSchoolFamiliarity, isCoreCourse, legendaryAnswerKey } from '../scripts/rankings.mjs';
 
 const fullBank = Array.from({ length: 30 }, (_, i) => diveBank[i] ?? diveBank[i % diveBank.length]);
 const config = { ...seasonConfig, launchDate: '2026-03-07' };
@@ -77,6 +77,10 @@ test('verified schedule has no repeat prompts or equivalent answer banks', () =>
     assert.equal(new Set(dive.questions.map(q => q.category)).size, 7);
     if (seasonConfig.launchDate) assert.equal(dive.date, offsetDate(seasonConfig.launchDate, dive.number - 1));
     const distribution = ['easy', 'medium', 'hard'].map(level => dive.questions.filter(q => q.difficulty === level).length);
+    const legendaryKeys = dive.questions.flatMap(question => question.answers.filter(answer => answer.tier === 5)
+      .map(answer => legendaryAnswerKey(answer.name)));
+    assert.equal(legendaryKeys.length, 7, dive.date);
+    assert.equal(new Set(legendaryKeys).size, 7, dive.date);
     for (const [count, min, max] of distribution.map((n, i) => [n, i === 1 ? 2 : 1, i === 1 ? 4 : 3])) {
       assert.ok(count >= min && count <= max, dive.number);
     }
@@ -95,9 +99,12 @@ test('verified schedule has no repeat prompts or equivalent answer banks', () =>
     assert.ok(q.answers.length >= 2, q.prompt);
     assert.ok(q.answers.some(answer => answer.tier === 5), q.prompt);
     assert.equal(new Set(q.answers.map(a => normalize(a.name))).size, q.answers.length);
+    if (q.answers.some(answer => !isCoreCourse(factMap.get(answer.fact)))) {
+      assert.ok(q.answers.filter(answer => answer.tier === 5).every(answer => !isCoreCourse(factMap.get(answer.fact))), q.prompt);
+    }
     if (q.day > 1) {
       assert.equal(q.answers.filter(answer => answer.tier === 5).length, 1, q.prompt);
-      assert.deepEqual(q.answers.map(answer => answer.tier), rankAnswers(q.answers).map(answer => answer.tier), q.prompt);
+      assert.deepEqual(q.answers.map(answer => answer.tier).sort(), rankAnswers(q.answers).map(answer => answer.tier).sort(), q.prompt);
     }
     const auditedStaff = auditedStaffByPrompt.get(q.fingerprint);
     if (q.signature.startsWith('staff|')) {
@@ -143,13 +150,13 @@ test('the corrected Day 2 rankings preserve points already awarded', () => {
   globalThis.localStorage = { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) };
   try {
     const dive = dailyDive('2026-12-03');
-    const round = dive.questions.findIndex(q => q.answers.some(a => a.priorPublishedTier === 5 && a.tier !== 5));
-    const answer = dive.questions[round].answers.find(a => a.priorPublishedTier === 5 && a.tier !== 5);
+    const round = dive.questions.findIndex(q => q.answers.some(a => a.priorPublishedTiers?.includes(5) && a.tier !== 5));
+    const answer = dive.questions[round].answers.find(a => a.priorPublishedTiers?.includes(5) && a.tier !== 5);
     const state = newDive(dive, 0);
     state.round = round;
     state.phase = 'reveal';
     state.results = Array.from({ length: round }, () => ({ answer: null, tier: 0 }));
-    state.results.push({ answer: answer.name, tier: answer.priorPublishedTier });
+    state.results.push({ answer: answer.name, tier: 5 });
     assert.ok(save(state));
     assert.equal(score(restore(dive).results), 100);
     const fresh = newDive(dive, 0);

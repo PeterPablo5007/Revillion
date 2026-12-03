@@ -1,13 +1,14 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { questionsFrom } from './questions.mjs';
-import { familiarityFor, highSchoolFamiliarity } from './rankings.mjs';
+import { familiarityFor, highSchoolFamiliarity, isCoreCourse, legendaryAnswerKey } from './rankings.mjs';
 import { rankAnswers } from '../src/game.js';
 import { matchAnswer, normalize } from '../src/match.js';
 import { seasonConfig } from '../season.config.js';
 
 const count = process.argv.includes('--first-week') ? 7 : seasonConfig.days;
 const { facts, sources, answerCorrections } = JSON.parse(readFileSync(new URL('../data/facts.json', import.meta.url), 'utf8'));
+const factsById = new Map(facts.map(fact => [fact.id, fact]));
 const staffDirectory = JSON.parse(readFileSync(new URL('../data/staff-directory.json', import.meta.url), 'utf8'));
 const difficulties = ['easy', 'medium', 'hard'];
 const all = questionsFrom(facts, staffDirectory);
@@ -188,7 +189,7 @@ function rankWithCorrection(ranked, slot, commonCount) {
   if (slot !== 2) return corrected;
   const published = rankDayTwoAnswers(ranked, commonCount);
   return corrected.map((answer, i) => answer.tier === published[i].tier ? answer :
-    { ...answer, priorPublishedTier: published[i].tier });
+    { ...answer, priorPublishedTiers: [published[i].tier] });
 }
 
 function chooseExample(question, answers) {
@@ -280,21 +281,59 @@ function serialize(question, slot) {
     signature: question.signature, fingerprint: question.fingerprint,
     verified: [...new Set(accepted.map(a => sources[a.source].verified))].sort().at(-1),
     sources: [...new Set(accepted.flatMap(a => [a.source, ...(a.also ?? [])]))].sort(),
-    answers: accepted.map(({ name, aliases, tier, id, source, priorPublishedTier }) => {
+    answers: accepted.map(({ name, aliases, tier, id, source, priorPublishedTiers }) => {
       const previousTier = originalTiers.get(id);
       return { name, aliases, tier, previousTier: previousTier === tier ? undefined : previousTier, fact: id,
-        source: question.verifiedStaff ? source : undefined, priorPublishedTier };
+        source: question.verifiedStaff ? source : undefined, priorPublishedTiers };
     }),
     legacyAnswers: legacy.length ? legacy.map(({ name, tier, id }) => ({ name, tier, previousTier: originalTiers.get(id) })) : undefined
   };
 }
 
-const days = makeBroaderSchedule(makeSchedule()).slice(0, count).map((list, i) => list.map(question => serialize(question, i + 1)));
-const preview = previewIds.map(id => {
+function assignDiveLegendaries(questions) {
+  const used = new Set();
+  const replacements = [];
+  for (const question of questions) {
+    const legendary = question.answers.find(answer => answer.tier === 5);
+    const key = legendaryAnswerKey(legendary.name);
+    const core = answer => isCoreCourse(factsById.get(answer.fact));
+    const nonCoreAnswers = question.answers.filter(answer => !core(answer));
+    const eligible = nonCoreAnswers.length ? nonCoreAnswers : question.answers;
+    if (!eligible.includes(legendary) || used.has(key)) {
+      replacements.push({ question, legendary, eligible });
+    } else {
+      used.add(key);
+    }
+  }
+
+  for (const { question, legendary, eligible } of replacements) {
+    const replacement = eligible.toReversed().sort((a, b) => b.tier - a.tier)
+      .find(answer => !used.has(legendaryAnswerKey(answer.name)));
+    if (!replacement) throw new Error('No distinct legendary answer for: ' + question.prompt);
+    for (const [answer, tier] of [[legendary, replacement.tier], [replacement, 5]]) {
+      const previousTier = answer.previousTier ?? answer.tier;
+      if (question.day === null || question.day <= 2) {
+        const prior = [...new Set([...(answer.priorPublishedTiers ?? []), answer.tier])].filter(value => value !== tier);
+        answer.priorPublishedTiers = prior.length ? prior : undefined;
+      }
+      answer.tier = tier;
+      answer.previousTier = previousTier === tier ? undefined : previousTier;
+    }
+    if (question.example?.tier === 1 && question.example.guess === replacement.name) {
+      question.example = chooseExample({ ...question, example: 'freshman' }, question.answers);
+    }
+    used.add(legendaryAnswerKey(replacement.name));
+  }
+  return questions;
+}
+
+const days = makeBroaderSchedule(makeSchedule()).slice(0, count)
+  .map((list, i) => assignDiveLegendaries(list.map(question => serialize(question, i + 1))));
+const preview = assignDiveLegendaries(previewIds.map(id => {
   const question = all.find(q => shortId(q.signature) === id);
   if (!question) throw new Error('Missing preview question: ' + id);
   return serialize(question, null);
-});
+}));
 function publicQuestion({ id, prompt, context, example, category, difficulty, answers, legacyAnswers }) {
   return { id, prompt, context, example, category, difficulty,
     answers: answers.map(({ fact, source, ...answer }) => answer), legacyAnswers };

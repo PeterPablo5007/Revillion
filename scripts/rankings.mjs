@@ -1,5 +1,15 @@
 import { normalize } from '../src/match.js';
 
+export function legendaryAnswerKey(name) {
+  return normalize(name.replaceAll('&', ' and '));
+}
+
+const coreCourseDepartments = new Set(['English language arts', 'math', 'science', 'social studies']);
+
+export function isCoreCourse(fact) {
+  return fact?.kind === 'course' && coreCourseDepartments.has(fact.department);
+}
+
 // Listed from most to least likely to come to mind for a Revere High player.
 const sports = [
   'Football', 'Basketball', 'Soccer', 'Track & Field', 'Wrestling', 'Baseball', 'Volleyball',

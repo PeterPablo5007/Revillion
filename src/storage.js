@@ -33,7 +33,7 @@ export function restore(dive) {
     if (result.tier === 0) return result.answer === null;
     const { answers, legacyAnswers = [] } = rankedQuestion({ dive, rankingVersion }, i);
     return answers.some(answer => answer.name === result.answer &&
-      (answer.tier === result.tier || (rankingVersion === RANKING_VERSION && answer.priorPublishedTier === result.tier))) ||
+      (answer.tier === result.tier || (rankingVersion === RANKING_VERSION && answer.priorPublishedTiers?.includes(result.tier)))) ||
       legacyAnswers.some(answer => answer.name === result.answer &&
         (rankingVersion === 1 ? answer.previousTier ?? answer.tier : answer.tier) === result.tier);
   });
