@@ -104,11 +104,13 @@ test('verified schedule has no repeat prompts or equivalent answer banks', () =>
     }
     if (q.day > 1) {
       assert.equal(q.answers.filter(answer => answer.tier === 5).length, 1, q.prompt);
-      if (q.day < 4) {
+      if (q.day < 3) {
         assert.deepEqual(q.answers.map(answer => answer.tier).sort(), rankAnswers(q.answers).map(answer => answer.tier).sort(), q.prompt);
       } else {
         const counts = [1, 2, 3, 4].map(tier => q.answers.filter(answer => answer.tier === tier).length);
-        assert.ok(Math.max(...counts) - Math.min(...counts) <= 1, q.prompt);
+        const targets = [200, 150, 149, 500].map(weight => (q.answers.length - 1) * weight / 999);
+        assert.ok(counts.every((count, i) => count >= 1 && Math.abs(count - targets[i]) < 1), q.prompt);
+        if (q.answers.length === 25) assert.deepEqual(counts, [5, 4, 3, 12], q.prompt);
       }
     }
     const auditedStaff = auditedStaffByPrompt.get(q.fingerprint);
@@ -161,25 +163,28 @@ test('Day 2 legendary courses vary by subject and track', () => {
   assert.equal(new Set(courses.map(courseTrack)).size, 3);
 });
 
-test('the corrected Day 2 rankings preserve points already awarded', () => {
+test('same-day rarity changes preserve earned points and score new answers with the latest tiers', () => {
   const storage = new Map();
   globalThis.localStorage = { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) };
   try {
-    const dive = dailyDive('2026-12-03');
-    const round = dive.questions.findIndex(q => q.answers.some(a => a.priorPublishedTiers?.includes(5) && a.tier !== 5));
-    const answer = dive.questions[round].answers.find(a => a.priorPublishedTiers?.includes(5) && a.tier !== 5);
-    const state = newDive(dive, 0);
-    state.round = round;
-    state.phase = 'reveal';
-    state.results = Array.from({ length: round }, () => ({ answer: null, tier: 0 }));
-    state.results.push({ answer: answer.name, tier: 5 });
-    assert.ok(save(state));
-    assert.equal(score(restore(dive).results), 100);
-    const fresh = newDive(dive, 0);
-    fresh.round = round;
-    tick(fresh, fresh.previewEnd);
-    assert.equal(submit(fresh, answer.name, fresh.previewEnd), 'accepted');
-    assert.deepEqual(fresh.results, [{ answer: answer.name, tier: answer.tier }]);
+    for (const [date, oldTier, points] of [['2026-12-03', 5, 100], ['2026-12-04', 4, 85]]) {
+      const dive = dailyDive(date);
+      const changed = answer => answer.priorPublishedTiers?.includes(oldTier) && answer.tier !== oldTier;
+      const round = dive.questions.findIndex(q => q.answers.some(changed));
+      const answer = dive.questions[round].answers.find(changed);
+      const state = newDive(dive, 0);
+      state.round = round;
+      state.phase = 'reveal';
+      state.results = Array.from({ length: round }, () => ({ answer: null, tier: 0 }));
+      state.results.push({ answer: answer.name, tier: oldTier });
+      assert.ok(save(state));
+      assert.equal(score(restore(dive).results), points);
+      const fresh = newDive(dive, 0);
+      fresh.round = round;
+      tick(fresh, fresh.previewEnd);
+      assert.equal(submit(fresh, answer.name, fresh.previewEnd), 'accepted');
+      assert.deepEqual(fresh.results, [{ answer: answer.name, tier: answer.tier }]);
+    }
   } finally {
     delete globalThis.localStorage;
   }

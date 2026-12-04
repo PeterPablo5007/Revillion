@@ -20,6 +20,7 @@ const minimumRegularAnswers = 25;
 const minimumShortAnswers = 6;
 const maximumShortAnswers = 10;
 const firstBalancedDive = 4; // December 5
+const firstWeightedDive = 3; // December 4
 
 const previewIds = [
   '0cba271c81af2549', // Non-ball sports
@@ -295,19 +296,49 @@ function serialize(question, slot) {
   };
 }
 
-function setLegendary(question, legendary, replacement) {
-  for (const [answer, tier] of [[legendary, replacement.tier], [replacement, 5]]) {
-    const previousTier = answer.previousTier ?? answer.tier;
-    if (question.day === null || question.day <= 2) {
-      const prior = [...new Set([...(answer.priorPublishedTiers ?? []), answer.tier])].filter(value => value !== tier);
-      answer.priorPublishedTiers = prior.length ? prior : undefined;
-    }
-    answer.tier = tier;
-    answer.previousTier = previousTier === tier ? undefined : previousTier;
+function setAnswerTier(answer, tier, keepAwardedTier) {
+  if (answer.tier === tier) return;
+  const previousTier = answer.previousTier ?? answer.tier;
+  if (keepAwardedTier) {
+    const prior = [...new Set([...(answer.priorPublishedTiers ?? []), answer.tier])].filter(value => value !== tier);
+    answer.priorPublishedTiers = prior.length ? prior : undefined;
   }
-  if (question.example?.tier === 1 && question.example.guess === replacement.name) {
+  answer.tier = tier;
+  answer.previousTier = previousTier === tier ? undefined : previousTier;
+}
+
+function updateFreshmanExample(question) {
+  if (question.example?.tier === 1 &&
+      !question.answers.some(answer => answer.name === question.example.guess && answer.tier === 1)) {
     question.example = chooseExample({ ...question, example: 'freshman' }, question.answers);
   }
+}
+
+function setLegendary(question, legendary, replacement) {
+  const keepAwardedTiers = question.day === null || question.day <= 2;
+  setAnswerTier(legendary, replacement.tier, keepAwardedTiers);
+  setAnswerTier(replacement, 5, keepAwardedTiers);
+  updateFreshmanExample(question);
+}
+
+function setOrdinaryRarityShares(question) {
+  if (question.day === null || question.day < firstWeightedDive) return;
+  const ordinary = question.answers.filter(answer => answer.tier !== 5);
+  // Reserve the single legendary, then round the other shares to whole answers.
+  const targets = [200, 150, 149, 500].map(weight => ordinary.length * weight / 999);
+  const counts = targets.map(target => Math.max(1, Math.floor(target)));
+  const left = ordinary.length - counts.reduce((total, count) => total + count, 0);
+  const roundingOrder = targets.map((_, index) => index).sort((a, b) =>
+    (targets[b] - counts[b]) - (targets[a] - counts[a]));
+  for (const tier of roundingOrder.slice(0, left)) counts[tier]++;
+  let offset = 0;
+  for (const [index, size] of counts.entries()) {
+    for (const answer of ordinary.slice(offset, offset + size)) {
+      setAnswerTier(answer, index + 1, question.day === firstWeightedDive);
+    }
+    offset += size;
+  }
+  updateFreshmanExample(question);
 }
 
 function eligibleLegendaries(question) {
@@ -393,6 +424,7 @@ function assignDiveLegendaries(questions) {
     used.add(legendaryAnswerKey(replacement.name));
   }
   diversifyCourseLegendaries(questions);
+  questions.forEach(setOrdinaryRarityShares);
   return questions;
 }
 
