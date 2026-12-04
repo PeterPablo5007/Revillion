@@ -5,8 +5,8 @@ import { Sound } from './sound.js';
 import { dailyDive, easternDate, nextMidnight, offsetDate, preview, previousDive, seasonStatus } from './schedule.js';
 import { activeKey, bestCompletedDive, getPreferences, personalStats, read, restore, save, write } from './storage.js';
 import { answerCountText, answerStatsEnabled, reportAnswerStats } from './answer-stats.js';
-import { nextInfiniteDive, restoreInfiniteDive } from './infinite.js';
-import { generateAfterDives, generationReceipt, loadGeneratedQuestions } from './infinite-generation.js';
+import { restoreInfiniteDive } from './infinite.js';
+import { generateAfterDives, generationReceipt, loadGeneratedQuestions, openReservedInfiniteDive } from './infinite-generation.js';
 import { seasonConfig } from '../season.config.js';
 
 const screen = document.querySelector('#screen');
@@ -154,12 +154,28 @@ function home() {
   });
 }
 
-function openInfinite() {
+async function openInfinite(event) {
+  const button = event.currentTarget;
+  if (button.disabled) return;
+  button.disabled = true;
   sound.unlock();
   void loadGeneratedQuestions();
   void generateAfterDives();
-  const next = nextInfiniteDive();
-  if (!next) return;
+  const next = await openReservedInfiniteDive();
+  if (!button.isConnected) return;
+  button.disabled = false;
+  if (!next) {
+    let status = document.querySelector('#infinite-launch-status');
+    if (!status) {
+      status = document.createElement('p');
+      status.id = 'infinite-launch-status';
+      status.className = 'answer-stats-note';
+      status.setAttribute('role', 'status');
+      (button.closest('.launch-actions, .result-actions') ?? button).after(status);
+    }
+    status.textContent = 'Couldn’t reserve an Infinite Dive. Check your connection and try again.';
+    return;
+  }
   if (next.phase) return showState(next);
   state = newDive(next.dive);
   if (persist()) showState(state);

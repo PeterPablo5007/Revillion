@@ -1,13 +1,14 @@
 import { infiniteBank } from '../data/infinite-bank.js';
+import { infiniteOpeningQuestions } from '../data/infinite-opening.js';
 import { ROUNDS } from './game.js';
 import { normalize } from './match.js';
 import { progressKey, read, restore } from './storage.js';
 
-const starter = infiniteBank.slice(0, ROUNDS);
-const catalog = new Map(infiniteBank.map(question => [question.id, question]));
+const openingIds = new Set(infiniteOpeningQuestions.map(question => question.id));
+const catalog = new Map([...infiniteOpeningQuestions, ...infiniteBank].map(question => [question.id, question]));
 const legendaryById = new Map([...catalog].map(([id, question]) =>
   [id, normalize(question.answers.find(answer => answer.tier === 5)?.name.replaceAll('&', ' and '))]));
-const setKey = ids => [...ids].sort().join('|');
+export const infiniteSetKey = ids => [...ids].sort().join('|');
 const generated = new Map();
 let latest = [];
 
@@ -28,6 +29,11 @@ function infiniteDive(number, questions) {
   return { id: 'infinite-' + number, number, infinite: true, questions };
 }
 
+export function resolveInfiniteDive(number, ids) {
+  const questions = ids.map(id => catalog.get(id) ?? generated.get(id));
+  return questions.length === ROUNDS && questions.every(Boolean) ? infiniteDive(number, questions) : null;
+}
+
 function savedQuestionIds(saved) {
   const ids = saved?.questions;
   return Array.isArray(ids) && ids.length === ROUNDS && new Set(ids).size === ROUNDS &&
@@ -41,41 +47,62 @@ export function restoreInfiniteDive(id) {
   const ids = savedQuestionIds(saved);
   if (!Number.isSafeInteger(number) || !ids) return null;
   registerGeneratedQuestions(saved.generated);
-  const questions = ids.map(key => catalog.get(key) ?? generated.get(key));
-  if (questions.some(question => !question)) return null;
-  return restore(infiniteDive(number, questions));
+  return restore(resolveInfiniteDive(number, ids));
 }
 
-// Rotate equal-priority questions consistently across tabs.
-function orderQuestions(lastSeen, number) {
-  const pool = [...infiniteBank, ...generated.values()];
-  const offset = (number * 97) % pool.length;
-  return [...new Set([...latest, ...pool.slice(offset), ...pool.slice(0, offset)])]
-    .sort((a, b) => (lastSeen.get(a.id) ?? 0) - (lastSeen.get(b.id) ?? 0));
+function orderQuestions(lastSeen, offsetBy, preferLatest) {
+  const pool = [...catalog.values(), ...[...generated.values()].filter(q => !catalog.has(q.id))];
+  let seed = offsetBy;
+  for (let i = pool.length - 1; i > 0; i--) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    const j = seed % (i + 1);
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  const priority = preferLatest ? latest : [];
+  const preferred = new Set(priority.map(q => q.id));
+  const rank = q => preferred.has(q.id) ? 0 : openingIds.has(q.id) ? 1 : 2;
+  return [...new Map([...priority, ...pool].map(q => [q.id, q])).values()]
+    .sort((a, b) => (lastSeen.get(a.id) ?? 0) - (lastSeen.get(b.id) ?? 0) || rank(a) - rank(b));
+}
+
+function questionSubject(question) {
+  const context = question.context ?? '';
+  if (/staff directory/i.test(context)) return 'staff';
+  return /course catalog|classes/i.test(context) ? 'course' : 'other';
 }
 
 function unplayedSet(ordered, played) {
+  const broad = { course: 0, staff: 0, other: 0 };
+  for (const question of ordered) {
+    if (question.answers.length >= 25) broad[questionSubject(question)]++;
+  }
+  if (Math.min(broad.course, 3) + Math.min(broad.staff, 3) + broad.other < ROUNDS - 1) return null;
   const chosen = [];
   const legends = new Set();
-  function search(start) {
-    if (chosen.length === ROUNDS) return !played.has(setKey(chosen.map(q => q.id)));
+  const subjectCounts = { course: 0, staff: 0, other: 0 };
+  function search(start, hasShort) {
+    if (chosen.length === ROUNDS) return !played.has(infiniteSetKey(chosen.map(q => q.id)));
     for (let i = start; i <= ordered.length - (ROUNDS - chosen.length); i++) {
       const question = ordered[i];
+      const short = question.answers.length < 25;
       const legendary = legendaryById.get(question.id);
-      if (legends.has(legendary)) continue;
+      const subject = questionSubject(question);
+      if ((short && hasShort) || legends.has(legendary) || (subject !== 'other' && subjectCounts[subject] === 3)) continue;
       chosen.push(question);
       legends.add(legendary);
-      if (search(i + 1)) return true;
+      subjectCounts[subject]++;
+      if (search(i + 1, hasShort || short)) return true;
+      subjectCounts[subject]--;
       chosen.pop();
       legends.delete(legendary);
     }
     return false;
   }
-  return search(0) ? chosen : null;
+  return search(0, false) ? chosen : null;
 }
 
-export function nextInfiniteDive() {
-  const played = new Set();
+export function nextInfiniteDive(offsetBy = 0, collisions = []) {
+  const played = new Set(collisions);
   const lastSeen = new Map();
   let number = 1;
   for (; ; number++) {
@@ -89,9 +116,12 @@ export function nextInfiniteDive() {
       break;
     }
     // Retain the history even if a later bank update removes an old question.
-    played.add(setKey(ids));
+    played.add(infiniteSetKey(ids));
     for (const id of ids) lastSeen.set(id, number);
   }
-  const questions = number === 1 ? starter : unplayedSet(orderQuestions(lastSeen, number), played);
+  const ordered = orderQuestions(lastSeen, offsetBy || number * 97, !collisions.length);
+  const unseen = ordered.filter(q => !lastSeen.has(q.id));
+  const freshSet = unplayedSet(unseen, played);
+  const questions = freshSet ?? unplayedSet(ordered, played);
   return questions ? { dive: infiniteDive(number, questions) } : null;
 }

@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const versioned = file => './' + file + '?v=' + createHash('sha256')
   .update(readFileSync(new URL(file, root))).digest('hex').slice(0, 16);
-const files = ['data/bank.js', 'data/infinite-bank.js', 'season.config.js', ...readdirSync(new URL('src/', root))
+const files = ['data/bank.js', 'data/infinite-bank.js', 'data/infinite-opening.js', 'season.config.js', ...readdirSync(new URL('src/', root))
   .filter(file => file.endsWith('.js')).sort().map(file => 'src/' + file)];
 const imports = Object.fromEntries(files.map(file => ['./' + file, versioned(file)]));
 
