@@ -16,14 +16,15 @@ function resolveModule(url) {
 }
 resolveModule(new URL('src/app.js', root));
 
-const mark = 'data:image/svg+xml;base64,' + readFileSync(new URL('mark.svg', root)).toString('base64');
+const logoPath = './assets/revere-logo.jpg';
+const logo = 'data:image/jpeg;base64,' + readFileSync(new URL(logoPath, root)).toString('base64');
 const css = readFileSync(new URL('style.css', root), 'utf8').replace(/url\("(\.\/assets\/[^"]+\.woff2)"\)/g, (_, path) =>
   'url("data:font/woff2;base64,' + readFileSync(new URL(path, root)).toString('base64') + '")');
 const fontLicenses = ['Graduate', 'Barlow-Semi-Condensed'].map(name =>
   readFileSync(new URL('assets/' + name + '-OFL.txt', root), 'utf8').replaceAll('--', '—')).join('\n\n');
 const html = readFileSync(new URL('index.html', root), 'utf8')
   .replace(/<link rel="stylesheet" href="\.\/style\.css(?:\?v=[a-f0-9]+)?">/, () => '<style>\n' + css + '\n</style>')
-  .replaceAll('./mark.svg', mark)
+  .replaceAll(logoPath, logo)
   .replace(/  <!-- web imports -->[\s\S]*?  <!-- end web imports -->\n/, '')
   .replace('</body>', () => '<script>\n"use strict";\n' + output.join('\n').replaceAll('</script', '<\\/script') + '</script>\n</body>')
   .replace('</html>', () => '<!-- Embedded fonts — SIL Open Font License\n' + fontLicenses + '\n-->\n</html>');
