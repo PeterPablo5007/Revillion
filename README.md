@@ -32,6 +32,12 @@ The original 303 dedicated Revere questions remain in the bank alongside 49 broa
 
 Finishing an online Infinite Dive still triggers seven new questions. The broader generator has 49 additional batches drawn from the course catalog, district staff directory, clubs, sports, community listings, and The Lantern. Each batch has six or seven questions with at least 25 answers. An optional shorter question has six to ten. Familiar topics and straightforward wording aim for a typical score around 300. `scripts/build-infinite-balanced-bank.mjs` checks against published questions and prepares the opening bank and generator recipes for the hosted Worker. [The Lantern’s 2026 athletic signings](https://reverelantern.com/special-feature/2026/05/27/senior-athletic-signings-2026/)
 
+## Minuteman Mayhem
+
+Create a room, share its link or six-character code, and start when two to eight players have joined. Take turns giving unused answers to the same Revere prompt. The school bell rings at zero and the player on the clock is out. The last player standing wins. The host can open a rematch with the same room.
+
+Players start with 17 seconds. Each valid answer sets that player's own next timer. Freshman gives 14 seconds, MMT Regular 17, Lantern Insider 20, Elite Minuteman 22, and One in a Revillion 30. The clock, answer history, and eliminations are shared by the room. Keep the invite URL open to reconnect after refreshing. Minuteman Mayhem needs an internet connection.
+
 ## GitHub Pages
 
 Open the repository’s **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select **main** and **/ (root)**, and save. The game uses relative asset paths and requires no build.

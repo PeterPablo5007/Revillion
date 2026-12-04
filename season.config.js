@@ -5,5 +5,6 @@ export const seasonConfig = Object.freeze({
   timeZone: 'America/New_York',
   publicUrl: null,
   answerStatsUrl: 'https://revillion-answer-stats.minorbead2.chatgpt.site/answer-stats',
-  infiniteQuestionsUrl: 'https://revillion-answer-stats.minorbead2.chatgpt.site/infinite-questions'
+  infiniteQuestionsUrl: 'https://revillion-answer-stats.minorbead2.chatgpt.site/infinite-questions',
+  mayhemUrl: 'https://revillion-answer-stats.minorbead2.chatgpt.site/mayhem'
 });

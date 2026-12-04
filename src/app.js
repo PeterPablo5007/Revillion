@@ -7,6 +7,7 @@ import { activeKey, bestCompletedDive, getPreferences, personalStats, read, rest
 import { answerCountText, answerStatsEnabled, reportAnswerStats } from './answer-stats.js';
 import { restoreInfiniteDive } from './infinite.js';
 import { generateAfterDives, generationReceipt, loadGeneratedQuestions, openReservedInfiniteDive } from './infinite-generation.js';
+import { mayhemInviteCode, openMayhem } from './mayhem.js';
 import { seasonConfig } from '../season.config.js';
 
 const screen = document.querySelector('#screen');
@@ -20,6 +21,7 @@ let state = null;
 let timer = 0;
 let prefs = getPreferences();
 let homeKey = null;
+let closeMayhem;
 const brand = document.querySelector('#brand');
 const sound = new Sound(() => prefs.sound);
 const ocean = new Ocean(document.querySelector('#ocean'), reduced);
@@ -100,6 +102,8 @@ function launchTiming(status) {
 }
 
 function home() {
+  closeMayhem?.();
+  closeMayhem = undefined;
   const status = seasonStatus();
   homeKey = currentKey(status);
   clearInterval(timer);
@@ -122,6 +126,7 @@ function home() {
       <div class="launch-actions">
         <button class="primary play" id="play"><span>${playLabel}</span>${icon('down')}</button>
         <button class="secondary infinite-play" id="infinite">Infinite Mode</button>
+        <button class="secondary mayhem-play" id="play-mayhem">Minuteman Mayhem</button>
       </div>
       ${stored?.phase === 'done' && dive.preview ? '<button class="replay-preview" id="replay">Play again</button>' : ''}
       ${earlier?.phase === 'done' ? '<button class="replay-preview" id="earlier">View earlier results</button>' : ''}
@@ -147,11 +152,23 @@ function home() {
   }
   document.querySelector('#play').addEventListener('click', () => openDive());
   document.querySelector('#infinite').addEventListener('click', openInfinite);
+  document.querySelector('#play-mayhem').addEventListener('click', () => showMayhem());
   document.querySelector('#replay')?.addEventListener('click', () => openDive(true));
   document.querySelector('#earlier')?.addEventListener('click', () => {
     if (currentKey(seasonStatus()) !== homeKey) return home();
     showState(earlier);
   });
+}
+
+function showMayhem(invite = '') {
+  if (closeMayhem) return;
+  clearInterval(timer);
+  sound.stopSink();
+  sound.unlock();
+  brand.disabled = false;
+  ocean.setDepth(0);
+  document.body.dataset.view = 'mayhem';
+  closeMayhem = openMayhem({ root: screen, goHome: home, escape, sound, invite });
 }
 
 async function openInfinite(event) {
@@ -192,9 +209,11 @@ function seasonComplete() {
       <h2>The Dive is over.</h2>
       <p class="season-two">Season Two — To be announced.</p>
       <button class="secondary infinite-play" id="infinite">Infinite Mode</button>
+      <button class="secondary mayhem-play" id="play-mayhem">Minuteman Mayhem</button>
       ${stats.count ? statsMarkup(stats) : ''}
     </section>`;
   document.querySelector('#infinite').addEventListener('click', openInfinite);
+  document.querySelector('#play-mayhem').addEventListener('click', () => showMayhem());
 }
 
 function showState(next) {
@@ -574,6 +593,8 @@ const activeId = read(activeKey);
 const activeDive = activeId === preview.id ? preview : typeof activeId === 'string' && /^s1-\d{4}-\d{2}-\d{2}(?:-replay)?$/.test(activeId)
   ? dailyDive(activeId.slice(3, 13)) : null;
 const resumed = activeDive?.id === activeId ? restore(activeDive) : restoreInfiniteDive(activeId);
-if (resumed && resumed.phase !== 'done') showState(resumed);
+const invite = mayhemInviteCode();
+if (invite) showMayhem(invite);
+else if (resumed && resumed.phase !== 'done') showState(resumed);
 else home();
 setInterval(wallClock, 600);
