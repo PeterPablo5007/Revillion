@@ -34,9 +34,9 @@ Finishing an online Infinite Dive still triggers seven new questions. The broade
 
 ## Minuteman Mayhem
 
-Create a room, share its link or six-character code, and start when two to eight players have joined. Take turns giving unused answers to the same Revere prompt. The school bell rings at zero and the player on the clock is out. The last player standing wins. The host can open a rematch with the same room.
+Create a room, share its link or six-character code, and start when two to eight named players have joined. Everyone starts with two lives and loses one when their clock runs out. A prompt changes after five accepted answers or before a player who lost a life on it takes another turn. The last player standing wins. The host can open a rematch in the same room.
 
-Players start with 17 seconds. Each valid answer sets that player's own next timer. Freshman gives 14 seconds, MMT Regular 17, Lantern Insider 20, Elite Minuteman 22, and One in a Revillion 30. The clock, answer history, and eliminations are shared by the room. Keep the invite URL open to reconnect after refreshing. Minuteman Mayhem needs an internet connection.
+Players start with 17 seconds. Each valid answer sets that player's own next timer. Freshman gives 14 seconds, MMT Regular 17, Lantern Insider 20, Elite Minuteman 22, and One in a Revillion 30. Everyone in the room can see what the active player types. Press Dive again to accept a spelling suggestion. The Revillion logo takes you home and leaves the room. Minuteman Mayhem needs an internet connection.
 
 ## GitHub Pages
 

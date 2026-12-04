@@ -72,6 +72,14 @@ export function save(state) {
   return true;
 }
 
+export function discardProgress(dive) {
+  const key = progressKey(dive.id);
+  if (read(key)?.phase === 'done') return;
+  try { localStorage.removeItem(namespace + key); }
+  catch {}
+  if (read(activeKey) === dive.id) write(activeKey, null);
+}
+
 export function getPreferences() {
   const data = read('preferences', {});
   return { sound: typeof data.sound === 'boolean' ? data.sound : true,

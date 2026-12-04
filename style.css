@@ -280,7 +280,8 @@ dialog input { width: 21px; height: 21px; accent-color: #ff8294; }
 .mayhem-players li { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; background: #193760; border: 1px solid #456aa0; border-radius: 7px; padding: 8px 10px; overflow-wrap: anywhere; }
 .mayhem-players li[aria-current] { background: #254782; border-color: #a8d3ff; }
 .mayhem-players .mayhem-out { color: #aebed8; background: #16253f; }
-.mayhem-players small { color: #ccdef8; font-size: .74rem; }
+.mayhem-players small { color: #ccdef8; font-size: .8rem; }
+.mayhem-players li > small { white-space: nowrap; }
 .mayhem-arena { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 18px; }
 .mayhem-dial {
   --remaining: 1;
@@ -324,12 +325,17 @@ dialog input { width: 21px; height: 21px; accent-color: #ff8294; }
 .mayhem-turn { color: #9edaff; font-weight: 800; }
 .mayhem-question h2 { margin: 7px 0 12px; font: 800 clamp(1.08rem, 3vw, 1.45rem)/1.27 var(--heading); }
 .mayhem-guess { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr) auto; }
+.mayhem-guess input[aria-invalid="true"] { border-color: #ff7f92; background: #3d172b; }
+.mayhem-guess input.mayhem-invalid { animation: shake .27s ease-in-out; }
+.reduce-motion .mayhem-guess input.mayhem-invalid { animation: none; }
+#mayhem-answer-notice:not(:empty) { margin: 0 0 8px; overflow-wrap: anywhere; }
+.mayhem-draft { margin: 0; color: #bdd3ef; overflow-wrap: anywhere; }
+.mayhem-draft span { color: #fff; white-space: pre-wrap; }
 .mayhem-last { color: #c5dbff; margin: 10px 0 0; font-size: .88rem; overflow-wrap: anywhere; }
 .mayhem-tier { color: #ffe7a1; font-size: .83rem; }
 .mayhem-used { color: #d6e6ff; line-height: 1.5; }
 .mayhem-used summary { cursor: pointer; font-weight: 700; }
 .mayhem-used p { max-height: 7em; overflow: auto; font-size: .84rem; }
-.mayhem-suggestion { color: #fff; background: #23487a; border: 1px solid #8cb5ec; border-radius: 6px; padding: 6px 8px; }
 .mayhem-finish { text-align: center; padding-top: 20px; }
 .mayhem-finish h2 { font: 900 clamp(1.45rem, 5vw, 2.1rem)/1.15 var(--heading); overflow-wrap: anywhere; }
 .mayhem-finish .mayhem-actions { justify-content: center; }

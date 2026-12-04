@@ -3,7 +3,7 @@ import { icon } from './icons.js';
 import { Ocean } from './ocean.js';
 import { Sound } from './sound.js';
 import { dailyDive, easternDate, nextMidnight, offsetDate, preview, previousDive, seasonStatus } from './schedule.js';
-import { activeKey, bestCompletedDive, getPreferences, personalStats, read, restore, save, write } from './storage.js';
+import { activeKey, bestCompletedDive, discardProgress, getPreferences, personalStats, read, restore, save, write } from './storage.js';
 import { answerCountText, answerStatsEnabled, reportAnswerStats } from './answer-stats.js';
 import { restoreInfiniteDive } from './infinite.js';
 import { generateAfterDives, generationReceipt, loadGeneratedQuestions, openReservedInfiniteDive } from './infinite-generation.js';
@@ -75,7 +75,13 @@ motionPref.addEventListener('change', () => updatePrefs({ motion: motionPref.che
 motionQuery.addEventListener('change', preferences);
 document.addEventListener('pointerdown', () => sound.unlock(), { once: true });
 document.addEventListener('keydown', () => sound.unlock(), { once: true });
-brand.addEventListener('click', home);
+brand.addEventListener('click', () => {
+  if (document.body.dataset.view === 'game' && state) {
+    if (isDailyDive(state.dive)) return;
+    discardProgress(state.dive);
+  }
+  home({ leaveMayhem: true });
+});
 window.visualViewport?.addEventListener('resize', () => {
   if (document.activeElement?.id === 'answer' && visualViewport.height < innerHeight - 90) {
     document.querySelector('#guess-form')?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
@@ -101,9 +107,14 @@ function launchTiming(status) {
   return '<span class="launch-timing"><span class="pulse"></span> Season launch date pending</span>';
 }
 
-function home() {
-  closeMayhem?.();
+function isDailyDive(dive) {
+  return !dive.preview && !dive.infinite;
+}
+
+function home({ leaveMayhem = false } = {}) {
+  closeMayhem?.({ leave: leaveMayhem });
   closeMayhem = undefined;
+  state = null;
   const status = seasonStatus();
   homeKey = currentKey(status);
   clearInterval(timer);
@@ -224,7 +235,7 @@ function showState(next) {
   ocean.setDepth(score(revealed) * 10, revealed.at(-1)?.tier);
   if (state.phase === 'done') return results();
   document.body.dataset.view = 'game';
-  brand.disabled = true;
+  brand.disabled = isDailyDive(state.dive);
   if (state.phase === 'descent') return descent();
   if (state.phase === 'reveal') return renderReveal();
   renderRound();
@@ -301,7 +312,7 @@ function questionExample(example) {
 function renderRound() {
   clearInterval(timer);
   document.body.dataset.view = 'game';
-  brand.disabled = true;
+  brand.disabled = isDailyDive(state.dive);
   let shownSeconds = null;
   const question = rankedQuestion(state);
   screen.innerHTML = `
@@ -316,7 +327,7 @@ function renderRound() {
         <form id="guess-form" class="guess-form" autocomplete="off">
           <label class="sr" for="answer">Your answer</label>
           <input id="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="Type your answer" value="" disabled>
-          <button type="submit" class="primary" id="dive" disabled><span id="dive-label">DIVE</span> ${icon('down')}</button>
+          <button type="submit" class="primary" id="dive" disabled><span>DIVE</span> ${icon('down')}</button>
         </form>
         <p class="round-hint" id="round-hint" aria-live="polite">Read the question. The timer starts shortly.</p>
       </div>
@@ -366,10 +377,9 @@ function renderRound() {
     const name = state.suggestion;
     document.querySelector('#guess-choice').textContent = name ?? '';
     document.querySelector('#guess-suggestion').hidden = !name;
-    document.querySelector('#dive-label').textContent = name ? 'Confirm' : 'DIVE';
     if (name) input.setAttribute('aria-describedby', 'guess-suggestion');
     else input.removeAttribute('aria-describedby');
-    hint.textContent = name ? 'Press Enter or tap Confirm to use ' + name + '.' : 'Unlimited guesses. The first accepted answer counts.';
+    hint.textContent = name ? 'Press Dive again or hit Enter to use ' + name + '.' : 'Unlimited guesses. The first accepted answer counts.';
     const viewport = window.visualViewport;
     if (name && viewport && viewport.height < innerHeight - 90) form.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   }
@@ -510,7 +520,7 @@ function roundReview(question, result, number, showStats) {
 
 function results() {
   document.body.dataset.view = 'results';
-  brand.disabled = false;
+  brand.disabled = isDailyDive(state.dive);
   const points = score(state.results);
   const legendary = state.results.filter(r => r.tier === 5).length;
   const infinite = state.dive.infinite;

@@ -22,41 +22,65 @@ export function openMayhem({ root, goHome, escape, sound, invite }) {
   let member = read(memberKey);
   let room = null;
   let stopped = false;
+  let leaveOnExit = false;
   let busy = false;
   let pollTimer;
   let serverOffset = 0;
   let pendingToken = onlineMode ? crypto.randomUUID() : null;
+  let suggestion = null;
+  let draftTimer;
+  let draftSending = false;
+  let draftSequence = Date.now();
+  let pendingDraft = null;
 
-  function endView() {
+  function endView({ leave = false } = {}) {
     stopped = true;
+    leaveOnExit = leave;
     clearTimeout(pollTimer);
+    clearTimeout(draftTimer);
     clearInterval(clock);
     root.removeEventListener('submit', submit);
     root.removeEventListener('click', click);
-    root.removeEventListener('input', chooseEntryAction);
+    root.removeEventListener('input', onInput);
     updateMayhemUrl('');
+    if (leave && member?.code && (!invite || invite === member.code || room?.code === member.code)) {
+      void request('leave', { code: member.code, token: member.token });
+      member = null;
+      write(memberKey, null);
+    }
   }
 
-  function showNotice(message, suggestion) {
+  function showNotice(message) {
     const notice = root.querySelector('#mayhem-notice');
-    if (!notice) return;
-    notice.textContent = message ?? '';
-    if (!suggestion) return;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'mayhem-suggestion';
-    button.dataset.mayhem = 'suggest';
-    button.dataset.answer = suggestion;
-    button.textContent = 'Did you mean ' + suggestion + '?';
-    notice.append(' ', button);
+    if (notice) notice.textContent = message ?? '';
+  }
+
+  function showAnswerFeedback({ error, suggestedAnswer } = {}) {
+    const input = root.querySelector('#mayhem-answer');
+    if (!input) return;
+    const hint = root.querySelector('#mayhem-answer-notice');
+    hint.textContent = suggestedAnswer ? `Did you mean ${suggestedAnswer}? Press Dive again to use it.` : error ?? '';
+    input.classList.remove('mayhem-invalid');
+    if (error && !suggestedAnswer) {
+      input.setAttribute('aria-invalid', 'true');
+      void input.offsetWidth;
+      input.classList.add('mayhem-invalid');
+      sound.play('wrong');
+    } else {
+      input.removeAttribute('aria-invalid');
+      if (suggestedAnswer) sound.play('suggest');
+    }
   }
 
   function entry(code = '', message = '') {
     room = null;
+    pendingDraft = null;
+    suggestion = null;
     root.innerHTML = `
       <section class="mayhem-shell mayhem-entry" aria-labelledby="mayhem-title">
         <div class="mayhem-heading"><h1 id="mayhem-title">Minuteman <em>Mayhem</em></h1>
-          <p>Take turns naming an unused Revere answer. Rarer answers earn more time on your next turn. Last player standing wins.</p>
+          <p>Name an unused Revere answer before time runs out. Rarer answers give you more time on your next turn. You have two lives. Last player standing wins.</p>
+          <p>Everyone in your room can see what you type on your turn.</p>
         </div>
         <form id="mayhem-entry-form" class="mayhem-form">
           <label for="mayhem-name">Display name</label>
@@ -75,11 +99,16 @@ export function openMayhem({ root, goHome, escape, sound, invite }) {
   }
 
   function detail(state) {
+    const keepAnswer = room?.code === state.code && room.turn === state.turn && state.current === state.self;
+    const previousInput = keepAnswer ? root.querySelector('#mayhem-answer') : null;
+    const previousNotice = previousInput && root.querySelector('#mayhem-answer-notice').textContent;
+    const focused = previousInput && document.activeElement === previousInput;
     room = state;
     const host = room.host === room.self;
     const players = room.players.map(player => `<li class="${player.alive ? '' : 'mayhem-out'}" ${player.id === room.current ? 'aria-current="true"' : ''}>
-      <span>${escape(player.name)}${player.id === room.self ? ' <small>(you)</small>' : ''}</span>
-      <small>${player.id === room.current ? 'Up now' : !player.alive ? 'Out' : player.id === room.host ? 'Host' : ''}</small>
+      <span>${escape(player.name)}${player.id === room.self ? ' <small>(you)</small>' : ''}
+        ${room.phase === 'lobby' && player.id === room.host ? '<small>(host)</small>' : ''}</span>
+      <small>${!player.alive ? 'Out' : player.lives === 1 ? '1 life' : '2 lives'}</small>
     </li>`).join('');
     let content;
     let gameEvent = '';
@@ -91,12 +120,12 @@ export function openMayhem({ root, goHome, escape, sound, invite }) {
         <button class="secondary" data-mayhem="leave">Leave room</button></div>
         <p class="mayhem-info">${host ? (room.players.length < 2 ? 'Invite at least one friend to start.' : 'Start when everyone is ready.') : 'Waiting for the host to start.'}</p>`;
     } else if (room.phase === 'done') {
-      const winner = room.players.find(player => player.id === room.winner);
+      const winner = room.winnerName ?? room.players.find(player => player.id === room.winner)?.name;
       if (room.last?.kind === 'timeout') gameEvent = 'timeout';
       content = `<div class="mayhem-finish">
         <div class="mayhem-bell" aria-hidden="true"><i></i></div>
-        <h2>${winner ? escape(winner.name) + ' wins!' : 'Match over'}</h2>
-        <p>${room.last?.kind === 'timeout' ? escape(room.last.name) + ' ran out of time.' : ''}</p>
+        <h2>${winner ? escape(winner) + ' wins!' : 'Match over'}</h2>
+        <p>${room.last?.kind === 'timeout' ? escape(room.last.name) + ' lost their last life.' : ''}</p>
         <div class="mayhem-actions">${host ? '<button class="primary" data-mayhem="rematch">Rematch</button>' : ''}
         <button class="secondary" data-mayhem="leave">Leave room</button></div>
         ${host ? '' : '<p class="mayhem-info">The host can open a rematch.</p>'}
@@ -108,7 +137,7 @@ export function openMayhem({ root, goHome, escape, sound, invite }) {
       if (last?.kind === 'timeout') gameEvent = 'timeout';
       const lastText = last?.kind === 'answer'
         ? `${escape(last.name)} played <strong>${escape(last.answer)}</strong> <span class="mayhem-tier" data-tier="${last.tier}">${TIERS[last.tier]?.name ?? ''}</span> · ${last.nextSeconds}s on their next turn`
-        : last?.kind === 'timeout' ? `${escape(last.name)} ran out of time.`
+        : last?.kind === 'timeout' ? `${escape(last.name)} ${last.lives ? 'lost a life.' : 'lost their last life.'}`
           : last?.kind === 'left' ? `${escape(last.name)} left the room.` : '';
       content = `<div class="mayhem-arena">
         <div class="mayhem-dial" id="mayhem-dial">
@@ -117,7 +146,12 @@ export function openMayhem({ root, goHome, escape, sound, invite }) {
         <div class="mayhem-question">
           <div class="mayhem-turn" role="status">${mine ? 'You’re up!' : escape(current?.name ?? '') + ' is up'}</div>
           <h2>${escape(room.prompt?.text ?? '')}</h2>
-          ${mine ? '<form id="mayhem-answer-form" class="mayhem-guess"><label class="sr" for="mayhem-answer">Your answer</label><input id="mayhem-answer" name="answer" maxlength="100" autocomplete="off" spellcheck="false" placeholder="Your Revere answer" required><button class="primary" type="submit">Submit</button></form>' : ''}
+          ${mine ? `<p class="mayhem-notice" id="mayhem-answer-notice" role="status"></p>
+            <form id="mayhem-answer-form" class="mayhem-guess"><label class="sr" for="mayhem-answer">Your answer</label>
+              <input id="mayhem-answer" name="answer" maxlength="100" autocomplete="off" spellcheck="false"
+                placeholder="Your Revere answer" aria-describedby="mayhem-answer-notice" required>
+              <button class="primary" type="submit">Dive</button></form>`
+            : '<p class="mayhem-draft" id="mayhem-draft" hidden>Typing… <span></span></p>'}
           ${lastText ? '<p class="mayhem-last">' + lastText + '</p>' : ''}
         </div></div>
         <ul class="mayhem-players" aria-label="Players">${players}</ul>
@@ -130,7 +164,22 @@ export function openMayhem({ root, goHome, escape, sound, invite }) {
       ${content}
       <p class="mayhem-notice" id="mayhem-notice" role="status"></p>
     </section>`;
+    const input = root.querySelector('#mayhem-answer');
+    if (input) {
+      input.value = previousInput?.value ?? room.draft ?? '';
+      if (previousNotice) root.querySelector('#mayhem-answer-notice').textContent = previousNotice;
+      if (previousInput?.hasAttribute('aria-invalid')) input.setAttribute('aria-invalid', 'true');
+      if (focused) input.focus({ preventScroll: true });
+    }
+    updateDraft();
     updateClock();
+  }
+
+  function updateDraft() {
+    const draft = root.querySelector('#mayhem-draft');
+    if (!draft) return;
+    draft.hidden = !room.draft?.trim();
+    draft.querySelector('span').textContent = room.draft ?? '';
   }
 
   function updateClock() {
@@ -166,7 +215,17 @@ export function openMayhem({ root, goHome, escape, sound, invite }) {
     if (!next || (room && room.code === next.code && next.revision < room.revision)) return;
     serverOffset = next.serverNow - (Date.now() + result.started) / 2;
     if (room && next.revision === room.revision && next.code === room.code) return;
+    if (room && next.code === room.code &&
+        (next.viewRevision ?? next.revision) === (room.viewRevision ?? room.revision)) {
+      room = next;
+      updateDraft();
+      return;
+    }
     const ring = next.last?.kind === 'timeout' && room && next.last.turn !== room.last?.turn;
+    if (next.turn !== room?.turn || next.code !== room?.code) {
+      suggestion = null;
+      pendingDraft = null;
+    }
     detail(next);
     if (ring) sound.play('mayhem-bell');
   }
@@ -195,12 +254,17 @@ export function openMayhem({ root, goHome, escape, sound, invite }) {
     pollLater();
   }
 
-  async function send(action, values, fallbackCode) {
+  async function send(action, values, { guess, fallbackCode } = {}) {
     if (busy) return;
     busy = true;
     const result = await request(action, values);
     busy = false;
-    if (stopped) return;
+    if (stopped) {
+      if (leaveOnExit && result.room && ['create', 'join'].includes(action)) {
+        void request('leave', { code: result.room.code, token: values.token });
+      }
+      return;
+    }
     if (result.room && ['create', 'join'].includes(action)) {
       member = { code: result.room.code, token: values.token, name: values.name };
       write(memberKey, member);
@@ -215,7 +279,13 @@ export function openMayhem({ root, goHome, escape, sound, invite }) {
       return;
     }
     if (result.room) accept(result);
-    if (result.error) showNotice(result.error, result.suggestion);
+    if (action === 'answer' && result.status === 422) {
+      const input = root.querySelector('#mayhem-answer');
+      if (room?.turn === values.turn && input?.value.trim() === guess) {
+        suggestion = result.suggestion ? { guess, answer: result.suggestion } : null;
+        showAnswerFeedback({ error: result.error, suggestedAnswer: result.suggestion });
+      }
+    } else if (result.error) showNotice(result.error);
     if (member?.code && (result.room || !fallbackCode)) pollLater();
   }
 
@@ -226,7 +296,10 @@ export function openMayhem({ root, goHome, escape, sound, invite }) {
     const form = new FormData(event.target);
     if (event.target.id === 'mayhem-answer-form') {
       if (!room || room.current !== room.self) return;
-      void send('answer', { answer: String(form.get('answer')).trim(), turn: room.turn });
+      const guess = String(form.get('answer')).trim();
+      if (!guess) return;
+      const answer = suggestion?.guess === guess ? suggestion.answer : guess;
+      void send('answer', { answer, turn: room.turn }, { guess });
       return;
     }
     const action = event.submitter?.value ?? 'join';
@@ -237,10 +310,35 @@ export function openMayhem({ root, goHome, escape, sound, invite }) {
     }
     const name = String(form.get('name')).trim();
     const token = action === 'join' && member?.code === code ? member.token : pendingToken;
-    void send(action, { name, code, token }, code);
+    void send(action, { name, code, token }, { fallbackCode: code });
   }
 
-  function chooseEntryAction(event) {
+  function scheduleDraft() {
+    if (stopped || draftSending || draftTimer || !pendingDraft) return;
+    draftTimer = setTimeout(async () => {
+      draftTimer = null;
+      if (!pendingDraft || room?.turn !== pendingDraft.turn || room.self !== room.current) return;
+      const draft = pendingDraft;
+      pendingDraft = null;
+      draftSending = true;
+      const connection = member;
+      const result = await request('draft', draft);
+      draftSending = false;
+      if (stopped || member !== connection) return;
+      accept(result);
+      scheduleDraft();
+    }, 140);
+  }
+
+  function onInput(event) {
+    if (event.target.id === 'mayhem-answer' && room && room.current === room.self) {
+      suggestion = null;
+      showAnswerFeedback();
+      draftSequence = Math.max(Date.now(), draftSequence + 1);
+      pendingDraft = { draft: event.target.value, turn: room.turn, sequence: draftSequence };
+      scheduleDraft();
+      return;
+    }
     if (event.target.id !== 'mayhem-code') return;
     const [primary, secondary] = event.target.form.querySelectorAll('button[type="submit"]');
     const joining = !!event.target.value.trim();
@@ -255,15 +353,6 @@ export function openMayhem({ root, goHome, escape, sound, invite }) {
     if (!button) return;
     const action = button.dataset.mayhem;
     if (action === 'home') return goHome();
-    if (action === 'suggest') {
-      const input = root.querySelector('#mayhem-answer');
-      if (input) {
-        input.value = button.dataset.answer;
-        input.focus();
-      }
-      showNotice('Press Submit to use this answer.');
-      return;
-    }
     if (action === 'copy') {
       const url = new URL(location.href);
       url.searchParams.set('mayhem', room.code);
@@ -280,7 +369,7 @@ export function openMayhem({ root, goHome, escape, sound, invite }) {
 
   root.addEventListener('submit', submit);
   root.addEventListener('click', click);
-  root.addEventListener('input', chooseEntryAction);
+  root.addEventListener('input', onInput);
   const clock = setInterval(updateClock, 80);
   entry(invite);
   if (onlineMode && member?.code && (!invite || invite === member.code)) void poll();
