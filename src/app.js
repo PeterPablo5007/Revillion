@@ -2,8 +2,8 @@ import { advance, GUESS_MS, newDive, rankedQuestion, reveal, score, submit, tick
 import { icon } from './icons.js';
 import { Ocean } from './ocean.js';
 import { Sound } from './sound.js';
-import { dailyDive, easternDate, nextMidnight, offsetDate, preview, seasonStatus } from './schedule.js';
-import { activeKey, getPreferences, personalStats, read, restore, save, write } from './storage.js';
+import { dailyDive, easternDate, nextMidnight, offsetDate, preview, previousDive, seasonStatus } from './schedule.js';
+import { activeKey, bestCompletedDive, getPreferences, personalStats, read, restore, save, write } from './storage.js';
 import { answerCountText, answerStatsEnabled, reportAnswerStats } from './answer-stats.js';
 import { seasonConfig } from '../season.config.js';
 
@@ -108,6 +108,7 @@ function home() {
   document.body.dataset.view = 'home';
   const { dive } = status;
   const stored = restore(dive);
+  const earlier = restore(previousDive(dive));
   const progress = status.kind === 'active' ? 'Day ' + dive.number + ' of ' + seasonConfig.days : 'Development preview';
   const playLabel = stored?.phase === 'done' ? 'View results' : stored ? 'Resume Dive' : 'Start Dive';
   screen.innerHTML = `
@@ -118,7 +119,9 @@ function home() {
       <div class="dive-meta"><span>${displayDive(dive)}</span><span class="separator"></span><span>${progress}</span></div>
       <button class="primary play" id="play"><span>${playLabel}</span>${icon('down')}</button>
       ${stored?.phase === 'done' && dive.preview ? '<button class="replay-preview" id="replay">Play again</button>' : ''}
+      ${earlier?.phase === 'done' ? '<button class="replay-preview" id="earlier">View earlier results</button>' : ''}
       ${launchTiming(status)}
+      ${dive.replay ? '<p class="answer-stats-note">Today’s Dive now uses the updated course rarities.</p>' : ''}
       ${answerStatsEnabled(dive) ? '<p class="answer-stats-note">Finished answers are counted anonymously to tune future rarity.</p>' : ''}
     </section>
     <section class="how" aria-label="How to play">
@@ -139,6 +142,10 @@ function home() {
   }
   document.querySelector('#play').addEventListener('click', () => openDive());
   document.querySelector('#replay')?.addEventListener('click', () => openDive(true));
+  document.querySelector('#earlier')?.addEventListener('click', () => {
+    if (currentKey(seasonStatus()) !== homeKey) return home();
+    showState(earlier);
+  });
 }
 
 function seasonComplete() {
@@ -184,8 +191,8 @@ function officialStats() {
     for (let i = 0; i < seasonConfig.days; i++) {
       const date = offsetDate(seasonConfig.launchDate, i);
       if (date > today) break;
-      const old = restore(dailyDive(date));
-      if (old?.phase === 'done') all.push({ date, results: old.results });
+      const completed = bestCompletedDive(dailyDive(date));
+      if (completed) all.push({ date, results: completed.results });
     }
   }
   return personalStats(all, today);
@@ -515,9 +522,9 @@ addEventListener('storage', event => {
 
 preferences();
 const activeId = read(activeKey);
-const activeDive = activeId === preview.id ? preview : typeof activeId === 'string' && /^s1-\d{4}-\d{2}-\d{2}$/.test(activeId)
-  ? dailyDive(activeId.slice(3)) : null;
-const resumed = restore(activeDive);
+const activeDive = activeId === preview.id ? preview : typeof activeId === 'string' && /^s1-\d{4}-\d{2}-\d{2}(?:-replay)?$/.test(activeId)
+  ? dailyDive(activeId.slice(3, 13)) : null;
+const resumed = activeDive?.id === activeId ? restore(activeDive) : null;
 if (resumed && resumed.phase !== 'done') showState(resumed);
 else home();
 setInterval(wallClock, 600);

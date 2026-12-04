@@ -1,5 +1,6 @@
 export const seasonConfig = Object.freeze({
   launchDate: '2026-12-02',
+  replayDate: '2026-12-04',
   days: 30,
   timeZone: 'America/New_York',
   publicUrl: null,

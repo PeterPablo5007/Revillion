@@ -1,5 +1,5 @@
 import { rankedQuestion, RANKING_VERSION, score, TIERS } from './game.js';
-import { offsetDate } from './schedule.js';
+import { offsetDate, previousDive } from './schedule.js';
 
 const namespace = 'revillion:';
 export const activeKey = 'active';
@@ -48,6 +48,14 @@ export function restore(dive) {
     previewEnd: data.previewEnd, deadline: data.deadline, input, suggestion, statsAttempt,
     revision: data.revision
   };
+}
+
+export function bestCompletedDive(dive) {
+  const current = restore(dive);
+  const previous = restore(previousDive(dive));
+  if (current?.phase !== 'done') return previous?.phase === 'done' ? previous : null;
+  if (previous?.phase === 'done' && score(previous.results) > score(current.results)) return previous;
+  return current;
 }
 
 export function save(state) {

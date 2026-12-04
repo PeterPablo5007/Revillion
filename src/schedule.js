@@ -1,4 +1,4 @@
-import { diveBank, previewBank } from '../data/bank.js';
+import { diveBank, originalReplayBank, previewBank } from '../data/bank.js';
 import { seasonConfig } from '../season.config.js';
 
 const DAY_MS = 86400000;
@@ -43,7 +43,12 @@ export function dailyDive(date, config = seasonConfig, bank = diveBank) {
   if (!config.launchDate || bank.length !== config.days) return null;
   const index = (epoch(date) - epoch(config.launchDate)) / DAY_MS;
   if (!Number.isInteger(index) || index < 0 || index >= config.days) return null;
-  return { id: 's1-' + date, number: index + 1, date, questions: bank[index] };
+  const replay = date === config.replayDate;
+  return { id: 's1-' + date + (replay ? '-replay' : ''), number: index + 1, date, questions: bank[index], replay };
+}
+
+export function previousDive(dive) {
+  return dive?.replay ? { ...dive, id: 's1-' + dive.date, questions: originalReplayBank, replay: false } : null;
 }
 
 export function seasonStatus(now = Date.now(), config = seasonConfig, bank = diveBank) {

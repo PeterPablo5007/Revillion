@@ -4,8 +4,8 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { diveBank, previewBank } from '../data/bank.js';
 import { seasonConfig } from '../season.config.js';
-import { activeWindow, easternDate, midnight, nextMidnight, offsetDate, dailyDive, seasonStatus } from '../src/schedule.js';
-import { personalStats, save, restore, read, progressKey, activeKey } from '../src/storage.js';
+import { activeWindow, easternDate, midnight, nextMidnight, offsetDate, dailyDive, previousDive, seasonStatus } from '../src/schedule.js';
+import { bestCompletedDive, personalStats, save, restore, read, progressKey, activeKey } from '../src/storage.js';
 import { newDive, rankAnswers, rankedQuestion, score, submit, tick } from '../src/game.js';
 import { matchAnswer, normalize } from '../src/match.js';
 import { questionsFrom } from '../scripts/questions.mjs';
@@ -188,7 +188,8 @@ test('same-day rarity changes preserve earned points and score new answers with 
   globalThis.localStorage = { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) };
   try {
     for (const [date, oldTier, points] of [['2026-12-03', 5, 100], ['2026-12-04', 4, 85]]) {
-      const dive = dailyDive(date);
+      const current = dailyDive(date);
+      const dive = previousDive(current) ?? current;
       const changed = answer => answer.priorPublishedTiers?.includes(oldTier) && answer.tier !== oldTier;
       const round = dive.questions.findIndex(q => q.answers.some(changed));
       const answer = dive.questions[round].answers.find(changed);
@@ -205,6 +206,38 @@ test('same-day rarity changes preserve earned points and score new answers with 
       assert.equal(submit(fresh, answer.name, fresh.previewEnd), 'accepted');
       assert.deepEqual(fresh.results, [{ answer: answer.name, tier: answer.tier }]);
     }
+  } finally {
+    delete globalThis.localStorage;
+  }
+});
+
+test('the December 4 replay starts fresh and retains the earlier completed score', () => {
+  const storage = new Map();
+  globalThis.localStorage = { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) };
+  try {
+    const replay = dailyDive('2026-12-04');
+    const original = previousDive(replay);
+    const firstRun = newDive(original, 0);
+    const newRun = newDive(replay, 0);
+    assert.equal(original.id, 's1-2026-12-04');
+    assert.notEqual(replay.id, original.id);
+    assert.equal(previousDive(dailyDive('2026-12-05')), null);
+    assert.deepEqual(replay.questions.map(q => q.id), original.questions.map(q => q.id));
+    assert.ok(replay.questions.some((q, i) => q.answers.some(answer =>
+      original.questions[i].answers.find(old => old.name === answer.name)?.tier !== answer.tier)));
+
+    for (const [run, tier] of [[firstRun, 5], [newRun, 1]]) {
+      run.phase = 'done';
+      run.round = run.dive.questions.length - 1;
+      run.results = run.dive.questions.map(q => ({ answer: q.answers.find(a => a.tier === tier).name, tier }));
+    }
+    assert.ok(save(firstRun));
+    assert.equal(restore(replay), null);
+    assert.equal(bestCompletedDive(replay).dive.id, original.id);
+    assert.ok(save(newRun));
+    assert.deepEqual(restore(replay).results, newRun.results);
+    assert.deepEqual(restore(original).results, firstRun.results);
+    assert.equal(score(bestCompletedDive(replay).results), 700);
   } finally {
     delete globalThis.localStorage;
   }

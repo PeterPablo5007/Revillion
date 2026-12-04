@@ -4268,10 +4268,7 @@
               "tier": 1,
               "previousTier": 4,
               "fact": "staff:jeff-dallas",
-              "source": "directory_dec_2",
-              "priorPublishedTiers": [
-                2
-              ]
+              "source": "directory_dec_2"
             },
             {
               "name": "Joshua Bowman",
@@ -4281,10 +4278,7 @@
               "tier": 1,
               "previousTier": 4,
               "fact": "staff:joshua-bowman",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                2
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Kathleen Laviano",
@@ -4294,10 +4288,7 @@
               "tier": 1,
               "previousTier": 3,
               "fact": "staff:kathleen-laviano",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                2
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Kelsey Johnson",
@@ -4307,10 +4298,7 @@
               "tier": 1,
               "previousTier": 4,
               "fact": "staff:kelsey-johnson",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                2
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Michele Delahunty",
@@ -4320,10 +4308,7 @@
               "tier": 1,
               "previousTier": 4,
               "fact": "staff:michele-delahunty",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                3
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Montana Fassnacht",
@@ -4333,10 +4318,7 @@
               "tier": 1,
               "previousTier": 4,
               "fact": "staff:montana-fassnacht",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                3
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Alexis Medalis",
@@ -4346,10 +4328,7 @@
               "tier": 1,
               "previousTier": 2,
               "fact": "staff:alexis-medalis",
-              "source": "directory_dec_2",
-              "priorPublishedTiers": [
-                3
-              ]
+              "source": "directory_dec_2"
             },
             {
               "name": "Amy Hiller",
@@ -4359,10 +4338,7 @@
               "tier": 1,
               "previousTier": 4,
               "fact": "staff:amy-hiller",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                3
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Annie Lochridge",
@@ -4372,10 +4348,7 @@
               "tier": 1,
               "previousTier": 4,
               "fact": "staff:annie-lochridge",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                3
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Beth Matyja",
@@ -4385,11 +4358,7 @@
               "tier": 1,
               "previousTier": 3,
               "fact": "staff:beth-matyja",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                3,
-                2
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Callah Cooke",
@@ -4399,11 +4368,7 @@
               "tier": 1,
               "previousTier": 4,
               "fact": "staff:callah-cooke",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                3,
-                2
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Courtney Abbott",
@@ -4413,11 +4378,7 @@
               "tier": 1,
               "previousTier": 4,
               "fact": "staff:courtney-abbott",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                3,
-                2
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Dave Howson",
@@ -4427,11 +4388,7 @@
               "tier": 1,
               "previousTier": 2,
               "fact": "staff:dave-howson",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4,
-                2
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Dawn Cancelliere",
@@ -4441,10 +4398,7 @@
               "tier": 2,
               "previousTier": 4,
               "fact": "staff:dawn-cancelliere",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Elyssa Koutrodimos",
@@ -4454,10 +4408,7 @@
               "tier": 2,
               "previousTier": 4,
               "fact": "staff:elyssa-koutrodimos",
-              "source": "directory_dec_2",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_dec_2"
             },
             {
               "name": "Erika Christy",
@@ -4467,10 +4418,7 @@
               "tier": 2,
               "previousTier": 4,
               "fact": "staff:erika-christy",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Jason Cottrell",
@@ -4480,10 +4428,7 @@
               "tier": 2,
               "previousTier": 3,
               "fact": "staff:jason-cottrell",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Jill Alessandro",
@@ -4493,11 +4438,7 @@
               "tier": 2,
               "previousTier": 1,
               "fact": "staff:jill-alessandro",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Jill Burket",
@@ -4507,11 +4448,7 @@
               "tier": 2,
               "previousTier": 4,
               "fact": "staff:jill-burket",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Lauren Duncan",
@@ -4520,11 +4457,7 @@
               ],
               "tier": 2,
               "fact": "staff:lauren-duncan",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Meredith Demarco",
@@ -4534,11 +4467,7 @@
               "tier": 2,
               "previousTier": 4,
               "fact": "staff:meredith-demarco",
-              "source": "directory_dec_2",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
+              "source": "directory_dec_2"
             },
             {
               "name": "Nikki Bratt",
@@ -4549,11 +4478,7 @@
               "tier": 2,
               "previousTier": 4,
               "fact": "staff:nikki-bratt",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Patrick Dicaprio",
@@ -4563,11 +4488,7 @@
               "tier": 2,
               "previousTier": 3,
               "fact": "staff:patrick-dicaprio",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Ryan Fletcher",
@@ -4577,10 +4498,7 @@
               "tier": 3,
               "previousTier": 4,
               "fact": "staff:ryan-fletcher",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Ryan Frank",
@@ -4589,10 +4507,7 @@
               ],
               "tier": 3,
               "fact": "staff:ryan-frank",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Ryan Lekan",
@@ -4601,10 +4516,7 @@
               ],
               "tier": 3,
               "fact": "staff:ryan-lekan",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Shana Mcknight",
@@ -4613,10 +4525,7 @@
               ],
               "tier": 3,
               "fact": "staff:shana-mcknight",
-              "source": "directory_dec_2",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_dec_2"
             },
             {
               "name": "Todd Casey",
@@ -4626,10 +4535,7 @@
               "tier": 3,
               "previousTier": 4,
               "fact": "staff:todd-casey",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Jed McKnight",
@@ -4637,10 +4543,7 @@
               "tier": 3,
               "previousTier": 4,
               "fact": "staff:jed-mcknight",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Wendy Combs",
@@ -4650,10 +4553,7 @@
               "tier": 3,
               "previousTier": 4,
               "fact": "staff:wendy-combs",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Abby Knafel",
@@ -4663,10 +4563,7 @@
               "tier": 3,
               "previousTier": 4,
               "fact": "staff:abby-knafel",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Alison Kilway",
@@ -4676,10 +4573,7 @@
               "tier": 3,
               "previousTier": 4,
               "fact": "staff:alison-kilway",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Ana Melillo",
@@ -4689,10 +4583,7 @@
               "tier": 3,
               "previousTier": 4,
               "fact": "staff:ana-melillo",
-              "source": "directory_dec_2",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_dec_2"
             },
             {
               "name": "Anastasia Bohush",
@@ -4906,10 +4797,7 @@
               "tier": 1,
               "previousTier": 2,
               "fact": "staff:scott-coon",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                2
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Aaron Gnap",
@@ -4919,10 +4807,7 @@
               "tier": 1,
               "previousTier": 2,
               "fact": "staff:aaron-gnap",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                2
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Ashley Odonnell",
@@ -4932,10 +4817,7 @@
               "tier": 1,
               "previousTier": 4,
               "fact": "staff:ashley-odonnell",
-              "source": "directory_mobile",
-              "priorPublishedTiers": [
-                3
-              ]
+              "source": "directory_mobile"
             },
             {
               "name": "Bonnie Simonelli",
@@ -4945,10 +4827,7 @@
               "tier": 1,
               "previousTier": 4,
               "fact": "staff:bonnie-simonelli",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                3
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Carrie Worner",
@@ -4958,11 +4837,7 @@
               "tier": 1,
               "previousTier": 4,
               "fact": "staff:carrie-worner",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                3,
-                2
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Christa Kukoleck",
@@ -4972,11 +4847,7 @@
               "tier": 1,
               "previousTier": 3,
               "fact": "staff:christa-kukoleck",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                3,
-                2
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Dawn Eggleston",
@@ -4987,10 +4858,7 @@
               "tier": 2,
               "previousTier": 4,
               "fact": "staff:dawn-eggleston",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Don Seeker",
@@ -5000,10 +4868,7 @@
               "tier": 2,
               "previousTier": 4,
               "fact": "staff:don-seeker",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Jerrime Weathers",
@@ -5013,11 +4878,7 @@
               "tier": 2,
               "previousTier": 4,
               "fact": "staff:jerrime-weathers",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Matthew Austin",
@@ -5027,11 +4888,7 @@
               "tier": 2,
               "previousTier": 4,
               "fact": "staff:matthew-austin",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Nancy Vondrak",
@@ -5041,11 +4898,7 @@
               "tier": 2,
               "previousTier": 4,
               "fact": "staff:nancy-vondrak",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Scott Dressler",
@@ -5054,10 +4907,7 @@
               ],
               "tier": 3,
               "fact": "staff:scott-dressler",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Lisa Thacker",
@@ -5067,10 +4917,7 @@
               "tier": 3,
               "previousTier": 5,
               "fact": "staff:lisa-thacker",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Bethany Pratt",
@@ -5080,10 +4927,7 @@
               "tier": 3,
               "previousTier": 4,
               "fact": "staff:bethany-pratt",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Bryan Petsche",
@@ -5093,10 +4937,7 @@
               "tier": 3,
               "previousTier": 4,
               "fact": "staff:bryan-petsche",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Crystalynne Butler",
@@ -5106,10 +4947,7 @@
               "tier": 3,
               "previousTier": 4,
               "fact": "staff:crystalynne-butler",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Gerry Rich",
@@ -5240,50 +5078,35 @@
               "name": "Biology",
               "aliases": [],
               "tier": 1,
-              "fact": "course:biology",
-              "priorPublishedTiers": [
-                2
-              ]
+              "fact": "course:biology"
             },
             {
               "name": "English 10",
               "aliases": [],
               "tier": 1,
               "previousTier": 2,
-              "fact": "course:english-10",
-              "priorPublishedTiers": [
-                2
-              ]
+              "fact": "course:english-10"
             },
             {
               "name": "World History",
               "aliases": [],
               "tier": 1,
               "previousTier": 2,
-              "fact": "course:world-history",
-              "priorPublishedTiers": [
-                2
-              ]
+              "fact": "course:world-history"
             },
             {
               "name": "Comprehensive Algebra II",
               "aliases": [],
               "tier": 1,
               "previousTier": 4,
-              "fact": "course:comprehensive-algebra-ii",
-              "priorPublishedTiers": [
-                2
-              ]
+              "fact": "course:comprehensive-algebra-ii"
             },
             {
               "name": "Chemistry",
               "aliases": [],
               "tier": 1,
               "previousTier": 3,
-              "fact": "course:chemistry",
-              "priorPublishedTiers": [
-                3
-              ]
+              "fact": "course:chemistry"
             },
             {
               "name": "Comp English 10",
@@ -5292,20 +5115,28 @@
               ],
               "tier": 1,
               "previousTier": 4,
-              "fact": "course:comp-english-10",
-              "priorPublishedTiers": [
-                3
-              ]
+              "fact": "course:comp-english-10"
+            },
+            {
+              "name": "Honors Geometry",
+              "aliases": [],
+              "tier": 1,
+              "previousTier": 4,
+              "fact": "course:honors-geometry"
+            },
+            {
+              "name": "Honors Algebra II",
+              "aliases": [],
+              "tier": 1,
+              "previousTier": 4,
+              "fact": "course:honors-algebra-ii"
             },
             {
               "name": "Spanish I",
               "aliases": [],
               "tier": 1,
               "previousTier": 3,
-              "fact": "course:spanish-i",
-              "priorPublishedTiers": [
-                3
-              ]
+              "fact": "course:spanish-i"
             },
             {
               "name": "AP United States History",
@@ -5315,261 +5146,14 @@
               ],
               "tier": 1,
               "previousTier": 2,
-              "fact": "course:ap-united-states-history",
-              "priorPublishedTiers": [
-                3
-              ]
+              "fact": "course:ap-united-states-history"
             },
             {
               "name": "French I",
               "aliases": [],
               "tier": 1,
               "previousTier": 3,
-              "fact": "course:french-i",
-              "priorPublishedTiers": [
-                3
-              ]
-            },
-            {
-              "name": "French II",
-              "aliases": [],
-              "tier": 1,
-              "previousTier": 4,
-              "fact": "course:french-ii",
-              "priorPublishedTiers": [
-                3,
-                2
-              ]
-            },
-            {
-              "name": "Lantern Production",
-              "aliases": [
-                "Lantern",
-                "Journalism"
-              ],
-              "tier": 1,
-              "previousTier": 4,
-              "fact": "course:lantern-production",
-              "priorPublishedTiers": [
-                3,
-                2
-              ]
-            },
-            {
-              "name": "Latin I",
-              "aliases": [],
-              "tier": 1,
-              "previousTier": 4,
-              "fact": "course:latin-i",
-              "priorPublishedTiers": [
-                4,
-                2
-              ]
-            },
-            {
-              "name": "Latin II",
-              "aliases": [],
-              "tier": 2,
-              "previousTier": 3,
-              "fact": "course:latin-ii",
-              "priorPublishedTiers": [
-                4
-              ]
-            },
-            {
-              "name": "Orchestra",
-              "aliases": [],
-              "tier": 2,
-              "previousTier": 4,
-              "fact": "course:orchestra",
-              "priorPublishedTiers": [
-                4
-              ]
-            },
-            {
-              "name": "Spanish II",
-              "aliases": [],
-              "tier": 2,
-              "previousTier": 4,
-              "fact": "course:spanish-ii",
-              "priorPublishedTiers": [
-                4
-              ]
-            },
-            {
-              "name": "Symphonic Choir",
-              "aliases": [],
-              "tier": 2,
-              "previousTier": 3,
-              "fact": "course:symphonic-choir",
-              "priorPublishedTiers": [
-                4
-              ]
-            },
-            {
-              "name": "Reverse A Cappella",
-              "aliases": [],
-              "tier": 2,
-              "previousTier": 4,
-              "fact": "course:reverse-a-cappella",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
-            },
-            {
-              "name": "Chorale",
-              "aliases": [],
-              "tier": 2,
-              "previousTier": 4,
-              "fact": "course:chorale",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
-            },
-            {
-              "name": "Geometry Plus",
-              "aliases": [],
-              "tier": 2,
-              "previousTier": 4,
-              "fact": "course:geometry-plus",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
-            },
-            {
-              "name": "Global Studies",
-              "aliases": [],
-              "tier": 2,
-              "previousTier": 4,
-              "fact": "course:global-studies",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
-            },
-            {
-              "name": "Media Productions II",
-              "aliases": [],
-              "tier": 2,
-              "previousTier": 5,
-              "fact": "course:media-productions-ii",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
-            },
-            {
-              "name": "Yearbook Production",
-              "aliases": [
-                "Yearbook"
-              ],
-              "tier": 3,
-              "previousTier": 4,
-              "fact": "course:yearbook-production",
-              "priorPublishedTiers": [
-                4
-              ]
-            },
-            {
-              "name": "AP French",
-              "aliases": [],
-              "tier": 3,
-              "previousTier": 4,
-              "fact": "course:ap-french",
-              "priorPublishedTiers": [
-                4
-              ]
-            },
-            {
-              "name": "AP Latin",
-              "aliases": [],
-              "tier": 3,
-              "previousTier": 4,
-              "fact": "course:ap-latin",
-              "priorPublishedTiers": [
-                4
-              ]
-            },
-            {
-              "name": "AP Spanish",
-              "aliases": [],
-              "tier": 3,
-              "previousTier": 4,
-              "fact": "course:ap-spanish",
-              "priorPublishedTiers": [
-                4
-              ]
-            },
-            {
-              "name": "Honors French II",
-              "aliases": [],
-              "tier": 3,
-              "previousTier": 4,
-              "fact": "course:honors-french-ii",
-              "priorPublishedTiers": [
-                4
-              ]
-            },
-            {
-              "name": "Honors French III",
-              "aliases": [],
-              "tier": 3,
-              "previousTier": 4,
-              "fact": "course:honors-french-iii",
-              "priorPublishedTiers": [
-                4
-              ]
-            },
-            {
-              "name": "Honors French IV",
-              "aliases": [],
-              "tier": 3,
-              "previousTier": 4,
-              "fact": "course:honors-french-iv",
-              "priorPublishedTiers": [
-                4
-              ]
-            },
-            {
-              "name": "Honors Latin II",
-              "aliases": [],
-              "tier": 3,
-              "previousTier": 4,
-              "fact": "course:honors-latin-ii",
-              "priorPublishedTiers": [
-                4
-              ]
-            },
-            {
-              "name": "Honors Latin III",
-              "aliases": [],
-              "tier": 3,
-              "previousTier": 4,
-              "fact": "course:honors-latin-iii",
-              "priorPublishedTiers": [
-                4
-              ]
-            },
-            {
-              "name": "Honors Latin IV",
-              "aliases": [],
-              "tier": 4,
-              "fact": "course:honors-latin-iv"
-            },
-            {
-              "name": "Honors Spanish II",
-              "aliases": [],
-              "tier": 4,
-              "fact": "course:honors-spanish-ii"
-            },
-            {
-              "name": "Honors Spanish IV",
-              "aliases": [],
-              "tier": 4,
-              "fact": "course:honors-spanish-iv"
+              "fact": "course:french-i"
             },
             {
               "name": "Introduction to Engineering & Design (IED)",
@@ -5577,22 +5161,159 @@
                 "IED",
                 "Intro to Engineering Design"
               ],
-              "tier": 4,
+              "tier": 1,
+              "previousTier": 4,
               "fact": "course:introduction-to-engineering-design-ied"
+            },
+            {
+              "name": "Latin I",
+              "aliases": [],
+              "tier": 2,
+              "previousTier": 4,
+              "fact": "course:latin-i"
+            },
+            {
+              "name": "Orchestra",
+              "aliases": [],
+              "tier": 2,
+              "previousTier": 4,
+              "fact": "course:orchestra"
+            },
+            {
+              "name": "Symphonic Choir",
+              "aliases": [],
+              "tier": 2,
+              "previousTier": 3,
+              "fact": "course:symphonic-choir"
+            },
+            {
+              "name": "Honors Pre-Calculus",
+              "aliases": [],
+              "tier": 2,
+              "previousTier": 4,
+              "fact": "course:honors-pre-calculus"
             },
             {
               "name": "AP European History",
               "aliases": [],
-              "tier": 4,
+              "tier": 2,
+              "previousTier": 4,
               "fact": "course:ap-european-history"
             },
             {
-              "name": "AP Statistics",
+              "name": "Global Studies",
+              "aliases": [],
+              "tier": 2,
+              "previousTier": 4,
+              "fact": "course:global-studies"
+            },
+            {
+              "name": "French II",
+              "aliases": [],
+              "tier": 2,
+              "previousTier": 4,
+              "fact": "course:french-ii"
+            },
+            {
+              "name": "Latin II",
+              "aliases": [],
+              "tier": 2,
+              "previousTier": 3,
+              "fact": "course:latin-ii"
+            },
+            {
+              "name": "Spanish II",
+              "aliases": [],
+              "tier": 2,
+              "previousTier": 4,
+              "fact": "course:spanish-ii"
+            },
+            {
+              "name": "Lantern Production",
               "aliases": [
-                "AP Stats"
+                "Lantern",
+                "Journalism"
+              ],
+              "tier": 3,
+              "previousTier": 4,
+              "fact": "course:lantern-production"
+            },
+            {
+              "name": "Principles of Engineering (POE)",
+              "aliases": [],
+              "tier": 3,
+              "previousTier": 4,
+              "fact": "course:principles-of-engineering-poe"
+            },
+            {
+              "name": "Honors English 10",
+              "aliases": [],
+              "tier": 3,
+              "previousTier": 4,
+              "fact": "course:honors-english-10"
+            },
+            {
+              "name": "Honors World History",
+              "aliases": [],
+              "tier": 3,
+              "previousTier": 4,
+              "fact": "course:honors-world-history"
+            },
+            {
+              "name": "Geometry Plus",
+              "aliases": [],
+              "tier": 3,
+              "previousTier": 4,
+              "fact": "course:geometry-plus"
+            },
+            {
+              "name": "Honors Chemistry",
+              "aliases": [],
+              "tier": 3,
+              "previousTier": 4,
+              "fact": "course:honors-chemistry"
+            },
+            {
+              "name": "Honors French II",
+              "aliases": [],
+              "tier": 3,
+              "previousTier": 4,
+              "fact": "course:honors-french-ii"
+            },
+            {
+              "name": "Honors Latin II",
+              "aliases": [],
+              "tier": 3,
+              "previousTier": 4,
+              "fact": "course:honors-latin-ii"
+            },
+            {
+              "name": "Honors Spanish II",
+              "aliases": [],
+              "tier": 3,
+              "previousTier": 4,
+              "fact": "course:honors-spanish-ii"
+            },
+            {
+              "name": "Media Productions II",
+              "aliases": [],
+              "tier": 4,
+              "previousTier": 5,
+              "fact": "course:media-productions-ii"
+            },
+            {
+              "name": "Reverse A Cappella",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:reverse-a-cappella"
+            },
+            {
+              "name": "Yearbook Production",
+              "aliases": [
+                "Yearbook"
               ],
               "tier": 4,
-              "fact": "course:ap-statistics"
+              "fact": "course:yearbook-production"
             },
             {
               "name": "AP Studio Art 2D Design",
@@ -5604,6 +5325,14 @@
               "fact": "course:ap-studio-art-2d-design"
             },
             {
+              "name": "AP Statistics",
+              "aliases": [
+                "AP Stats"
+              ],
+              "tier": 4,
+              "fact": "course:ap-statistics"
+            },
+            {
               "name": "AP Studio Art Drawing",
               "aliases": [
                 "AP Drawing"
@@ -5613,12 +5342,6 @@
               "fact": "course:ap-studio-art-drawing"
             },
             {
-              "name": "Honors Algebra II",
-              "aliases": [],
-              "tier": 4,
-              "fact": "course:honors-algebra-ii"
-            },
-            {
               "name": "Honors Biology",
               "aliases": [],
               "tier": 4,
@@ -5626,35 +5349,22 @@
               "fact": "course:honors-biology"
             },
             {
-              "name": "Honors Chemistry",
+              "name": "Honors French III",
               "aliases": [],
               "tier": 4,
-              "fact": "course:honors-chemistry"
+              "fact": "course:honors-french-iii"
             },
             {
-              "name": "Honors Pre-Calculus",
+              "name": "Honors Latin III",
               "aliases": [],
               "tier": 4,
-              "fact": "course:honors-pre-calculus"
+              "fact": "course:honors-latin-iii"
             },
             {
               "name": "Honors Spanish III",
               "aliases": [],
               "tier": 4,
               "fact": "course:honors-spanish-iii"
-            },
-            {
-              "name": "Principles of Engineering (POE)",
-              "aliases": [],
-              "tier": 5,
-              "previousTier": 4,
-              "fact": "course:principles-of-engineering-poe"
-            },
-            {
-              "name": "Honors Geometry",
-              "aliases": [],
-              "tier": 4,
-              "fact": "course:honors-geometry"
             },
             {
               "name": "English 10: AP Seminar",
@@ -5665,16 +5375,47 @@
               "fact": "course:english-10-ap-seminar"
             },
             {
-              "name": "Honors English 10",
+              "name": "Chorale",
               "aliases": [],
               "tier": 4,
-              "fact": "course:honors-english-10"
+              "fact": "course:chorale"
             },
             {
-              "name": "Honors World History",
+              "name": "Honors French IV",
               "aliases": [],
               "tier": 4,
-              "fact": "course:honors-world-history"
+              "fact": "course:honors-french-iv"
+            },
+            {
+              "name": "Honors Latin IV",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:honors-latin-iv"
+            },
+            {
+              "name": "Honors Spanish IV",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:honors-spanish-iv"
+            },
+            {
+              "name": "AP French",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:ap-french"
+            },
+            {
+              "name": "AP Latin",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:ap-latin"
+            },
+            {
+              "name": "AP Spanish",
+              "aliases": [],
+              "tier": 5,
+              "previousTier": 4,
+              "fact": "course:ap-spanish"
             }
           ]
         },
@@ -5717,10 +5458,7 @@
               "tier": 1,
               "previousTier": 2,
               "fact": "staff:tom-chiera",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                2
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Jason Duncan",
@@ -5730,10 +5468,7 @@
               "tier": 1,
               "previousTier": 3,
               "fact": "staff:jason-duncan",
-              "source": "directory_dec_2",
-              "priorPublishedTiers": [
-                2
-              ]
+              "source": "directory_dec_2"
             },
             {
               "name": "Jeff Dallas",
@@ -5743,10 +5478,7 @@
               "tier": 1,
               "previousTier": 3,
               "fact": "staff:jeff-dallas",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                2
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Joseph Susick",
@@ -5756,10 +5488,7 @@
               "tier": 1,
               "previousTier": 4,
               "fact": "staff:joseph-susick",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                3
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Joshua Bowman",
@@ -5769,10 +5498,7 @@
               "tier": 1,
               "previousTier": 3,
               "fact": "staff:joshua-bowman",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                3
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Kristen Turner",
@@ -5782,10 +5508,7 @@
               "tier": 1,
               "previousTier": 4,
               "fact": "staff:kristen-turner",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                3
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Leigh Haynam",
@@ -5794,10 +5517,7 @@
               ],
               "tier": 1,
               "fact": "staff:leigh-haynam",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                3
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Meghan Lovaty",
@@ -5807,10 +5527,7 @@
               "tier": 1,
               "previousTier": 3,
               "fact": "staff:meghan-lovaty",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                3
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Paul Fisher",
@@ -5820,11 +5537,7 @@
               "tier": 1,
               "previousTier": 3,
               "fact": "staff:paul-fisher",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                3,
-                2
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Robert Nickol",
@@ -5834,11 +5547,7 @@
               "tier": 1,
               "previousTier": 4,
               "fact": "staff:robert-nickol",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                3,
-                2
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Sarah Zustin",
@@ -5848,10 +5557,7 @@
               "tier": 2,
               "previousTier": 4,
               "fact": "staff:sarah-zustin",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Eric Browne",
@@ -5861,10 +5567,7 @@
               "tier": 2,
               "previousTier": 4,
               "fact": "staff:eric-browne",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Maggie Bowers",
@@ -5874,10 +5577,7 @@
               "tier": 2,
               "previousTier": 4,
               "fact": "staff:maggie-bowers",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Robert Krisch",
@@ -5887,10 +5587,7 @@
               "tier": 2,
               "previousTier": 4,
               "fact": "staff:robert-krisch",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Amy Hiller",
@@ -5900,10 +5597,7 @@
               "tier": 2,
               "previousTier": 4,
               "fact": "staff:amy-hiller",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Beth Matyja",
@@ -5912,11 +5606,7 @@
               ],
               "tier": 2,
               "fact": "staff:beth-matyja",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Courtney Abbott",
@@ -5926,11 +5616,7 @@
               "tier": 2,
               "previousTier": 4,
               "fact": "staff:courtney-abbott",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Dave Howson",
@@ -5940,11 +5626,7 @@
               "tier": 2,
               "previousTier": 4,
               "fact": "staff:dave-howson",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Jill Burket",
@@ -5954,11 +5636,7 @@
               "tier": 2,
               "previousTier": 4,
               "fact": "staff:jill-burket",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Lauren Duncan",
@@ -5967,10 +5645,7 @@
               ],
               "tier": 3,
               "fact": "staff:lauren-duncan",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Leah Parish",
@@ -5980,10 +5655,7 @@
               "tier": 3,
               "previousTier": 2,
               "fact": "staff:leah-parish",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Meredith Wooley",
@@ -5993,10 +5665,7 @@
               "tier": 3,
               "previousTier": 4,
               "fact": "staff:meredith-wooley",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Abby Knafel",
@@ -6006,10 +5675,7 @@
               "tier": 3,
               "previousTier": 4,
               "fact": "staff:abby-knafel",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Alison Kilway",
@@ -6019,10 +5685,7 @@
               "tier": 3,
               "previousTier": 4,
               "fact": "staff:alison-kilway",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Anastasia Bohush",
@@ -6032,10 +5695,7 @@
               "tier": 3,
               "previousTier": 4,
               "fact": "staff:anastasia-bohush",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Angeline Redman",
@@ -6045,10 +5705,7 @@
               "tier": 3,
               "previousTier": 4,
               "fact": "staff:angeline-redman",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Dawn Peters",
@@ -6058,10 +5715,7 @@
               "tier": 3,
               "previousTier": 4,
               "fact": "staff:dawn-peters",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Hanna Reljin",
@@ -6071,10 +5725,7 @@
               "tier": 3,
               "previousTier": 4,
               "fact": "staff:hanna-reljin",
-              "source": "directory_embed",
-              "priorPublishedTiers": [
-                4
-              ]
+              "source": "directory_embed"
             },
             {
               "name": "Jamie Rankin",
@@ -6259,10 +5910,7 @@
               ],
               "tier": 1,
               "previousTier": 2,
-              "fact": "partner:revere-council-of-ptas",
-              "priorPublishedTiers": [
-                2
-              ]
+              "fact": "partner:revere-council-of-ptas"
             },
             {
               "name": "Revere Music Parents Association",
@@ -6272,10 +5920,7 @@
               ],
               "tier": 2,
               "previousTier": 4,
-              "fact": "partner:revere-music-parents-association",
-              "priorPublishedTiers": [
-                3
-              ]
+              "fact": "partner:revere-music-parents-association"
             },
             {
               "name": "Revere Power Pack",
@@ -6283,10 +5928,7 @@
                 "Power Pack"
               ],
               "tier": 3,
-              "fact": "partner:revere-power-pack",
-              "priorPublishedTiers": [
-                4
-              ]
+              "fact": "partner:revere-power-pack"
             },
             {
               "name": "Revere Schools Foundation",
@@ -6340,20 +5982,14 @@
               "aliases": [],
               "tier": 1,
               "previousTier": 2,
-              "fact": "course:american-government",
-              "priorPublishedTiers": [
-                2
-              ]
+              "fact": "course:american-government"
             },
             {
               "name": "Health",
               "aliases": [],
               "tier": 1,
               "previousTier": 2,
-              "fact": "course:health",
-              "priorPublishedTiers": [
-                2
-              ]
+              "fact": "course:health"
             },
             {
               "name": "Physical Education I: Fundamentals of Fitness & Wellness",
@@ -6364,10 +6000,7 @@
               ],
               "tier": 1,
               "previousTier": 4,
-              "fact": "course:physical-education-i-fundamentals-of-fitness-wellness",
-              "priorPublishedTiers": [
-                2
-              ]
+              "fact": "course:physical-education-i-fundamentals-of-fitness-wellness"
             },
             {
               "name": "Physical Education II: Maintaining Fitness & Wellness",
@@ -6378,39 +6011,34 @@
               ],
               "tier": 1,
               "previousTier": 4,
-              "fact": "course:physical-education-ii-maintaining-fitness-wellness",
-              "priorPublishedTiers": [
-                2
-              ]
+              "fact": "course:physical-education-ii-maintaining-fitness-wellness"
+            },
+            {
+              "name": "Comprehensive Probability and Statistics",
+              "aliases": [],
+              "tier": 1,
+              "previousTier": 4,
+              "fact": "course:comprehensive-probability-and-statistics"
             },
             {
               "name": "Elements of Art",
               "aliases": [],
               "tier": 1,
-              "fact": "course:elements-of-art",
-              "priorPublishedTiers": [
-                3
-              ]
+              "fact": "course:elements-of-art"
             },
             {
               "name": "Introduction to Coding",
               "aliases": [],
               "tier": 1,
               "previousTier": 2,
-              "fact": "course:introduction-to-coding",
-              "priorPublishedTiers": [
-                3
-              ]
+              "fact": "course:introduction-to-coding"
             },
             {
-              "name": "Art Connections",
+              "name": "Honors Trigonometry",
               "aliases": [],
               "tier": 1,
-              "previousTier": 4,
-              "fact": "course:art-connections",
-              "priorPublishedTiers": [
-                3
-              ]
+              "previousTier": 3,
+              "fact": "course:honors-trigonometry"
             },
             {
               "name": "Creative Baking & Culinary Arts",
@@ -6420,32 +6048,14 @@
               ],
               "tier": 1,
               "previousTier": 3,
-              "fact": "course:creative-baking-culinary-arts",
-              "priorPublishedTiers": [
-                3
-              ]
-            },
-            {
-              "name": "Digital Art & Design",
-              "aliases": [
-                "Digital Art"
-              ],
-              "tier": 1,
-              "previousTier": 4,
-              "fact": "course:digital-art-design",
-              "priorPublishedTiers": [
-                3
-              ]
+              "fact": "course:creative-baking-culinary-arts"
             },
             {
               "name": "Entrepreneurship and Business Foundations",
               "aliases": [],
               "tier": 1,
               "previousTier": 3,
-              "fact": "course:entrepreneurship-and-business-foundations",
-              "priorPublishedTiers": [
-                3
-              ]
+              "fact": "course:entrepreneurship-and-business-foundations"
             },
             {
               "name": "Food Preparation & Nutrition",
@@ -6454,324 +6064,175 @@
               ],
               "tier": 1,
               "previousTier": 4,
-              "fact": "course:food-preparation-nutrition",
-              "priorPublishedTiers": [
-                3,
-                2
-              ]
+              "fact": "course:food-preparation-nutrition"
             },
             {
               "name": "Graphic Design",
               "aliases": [],
               "tier": 1,
               "previousTier": 4,
-              "fact": "course:graphic-design",
-              "priorPublishedTiers": [
-                3,
-                2
-              ]
+              "fact": "course:graphic-design"
             },
             {
               "name": "Guitar Foundations",
               "aliases": [],
               "tier": 1,
               "previousTier": 4,
-              "fact": "course:guitar-foundations",
-              "priorPublishedTiers": [
-                3,
-                2
-              ]
-            },
-            {
-              "name": "Painting: Watercolor",
-              "aliases": [],
-              "tier": 2,
-              "previousTier": 4,
-              "fact": "course:painting-watercolor",
-              "priorPublishedTiers": [
-                4
-              ]
+              "fact": "course:guitar-foundations"
             },
             {
               "name": "Pre-Engineering",
               "aliases": [],
               "tier": 2,
               "previousTier": 3,
-              "fact": "course:pre-engineering",
-              "priorPublishedTiers": [
-                4
-              ]
+              "fact": "course:pre-engineering"
             },
             {
               "name": "Robotics",
               "aliases": [],
               "tier": 2,
               "previousTier": 4,
-              "fact": "course:robotics",
-              "priorPublishedTiers": [
-                4
-              ]
+              "fact": "course:robotics"
             },
             {
               "name": "Sports & Entertainment Marketing",
               "aliases": [],
               "tier": 2,
               "previousTier": 3,
-              "fact": "course:sports-entertainment-marketing",
-              "priorPublishedTiers": [
-                4
-              ]
+              "fact": "course:sports-entertainment-marketing"
             },
             {
               "name": "Strength & Conditioning",
               "aliases": [],
               "tier": 2,
               "previousTier": 3,
-              "fact": "course:strength-conditioning",
-              "priorPublishedTiers": [
-                4
-              ]
+              "fact": "course:strength-conditioning"
             },
             {
               "name": "Yoga & Self-Defense",
               "aliases": [],
               "tier": 2,
               "previousTier": 3,
-              "fact": "course:yoga-self-defense",
-              "priorPublishedTiers": [
-                4
-              ]
+              "fact": "course:yoga-self-defense"
             },
             {
               "name": "Clothing and Design",
               "aliases": [],
               "tier": 2,
               "previousTier": 4,
-              "fact": "course:clothing-and-design",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
-            },
-            {
-              "name": "3D Art",
-              "aliases": [],
-              "tier": 2,
-              "previousTier": 4,
-              "fact": "course:3d-art",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
-            },
-            {
-              "name": "Advanced 3D Art",
-              "aliases": [],
-              "tier": 2,
-              "previousTier": 4,
-              "fact": "course:advanced-3d-art",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
-            },
-            {
-              "name": "Advanced Painting",
-              "aliases": [],
-              "tier": 2,
-              "previousTier": 4,
-              "fact": "course:advanced-painting",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
-            },
-            {
-              "name": "Advanced Watercolor",
-              "aliases": [],
-              "tier": 2,
-              "previousTier": 4,
-              "fact": "course:advanced-watercolor",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
+              "fact": "course:clothing-and-design"
             },
             {
               "name": "Astronomy",
               "aliases": [],
-              "tier": 3,
+              "tier": 2,
               "previousTier": 4,
-              "fact": "course:astronomy",
-              "priorPublishedTiers": [
-                4
-              ]
-            },
-            {
-              "name": "Comprehensive Probability and Statistics",
-              "aliases": [],
-              "tier": 3,
-              "previousTier": 4,
-              "fact": "course:comprehensive-probability-and-statistics",
-              "priorPublishedTiers": [
-                4
-              ]
+              "fact": "course:astronomy"
             },
             {
               "name": "Drama",
               "aliases": [],
-              "tier": 3,
+              "tier": 2,
               "previousTier": 4,
-              "fact": "course:drama",
-              "priorPublishedTiers": [
-                4
-              ]
-            },
-            {
-              "name": "Drawing & Design: Life Drawing",
-              "aliases": [],
-              "tier": 3,
-              "previousTier": 4,
-              "fact": "course:drawing-design-life-drawing",
-              "priorPublishedTiers": [
-                4
-              ]
-            },
-            {
-              "name": "Drawing & Design: Objective",
-              "aliases": [],
-              "tier": 3,
-              "previousTier": 4,
-              "fact": "course:drawing-design-objective",
-              "priorPublishedTiers": [
-                4
-              ]
+              "fact": "course:drama"
             },
             {
               "name": "Economics",
               "aliases": [],
-              "tier": 3,
+              "tier": 2,
               "previousTier": 4,
-              "fact": "course:economics",
-              "priorPublishedTiers": [
-                4
-              ]
+              "fact": "course:economics"
             },
             {
               "name": "Geology",
               "aliases": [],
-              "tier": 3,
+              "tier": 2,
               "previousTier": 4,
-              "fact": "course:geology",
-              "priorPublishedTiers": [
-                4
-              ]
-            },
-            {
-              "name": "Global Cuisine",
-              "aliases": [],
-              "tier": 3,
-              "previousTier": 4,
-              "fact": "course:global-cuisine",
-              "priorPublishedTiers": [
-                4
-              ]
+              "fact": "course:geology"
             },
             {
               "name": "Introduction to Accounting",
               "aliases": [],
-              "tier": 3,
+              "tier": 2,
               "previousTier": 4,
-              "fact": "course:introduction-to-accounting",
-              "priorPublishedTiers": [
-                4
-              ]
+              "fact": "course:introduction-to-accounting"
             },
             {
               "name": "Introduction to Business Law",
               "aliases": [],
               "tier": 3,
               "previousTier": 4,
-              "fact": "course:introduction-to-business-law",
-              "priorPublishedTiers": [
-                4
-              ]
-            },
-            {
-              "name": "Jazz Band",
-              "aliases": [],
-              "tier": 3,
-              "previousTier": 4,
-              "fact": "course:jazz-band",
-              "priorPublishedTiers": [
-                4
-              ]
+              "fact": "course:introduction-to-business-law"
             },
             {
               "name": "Media Productions I",
               "aliases": [],
-              "tier": 4,
+              "tier": 3,
+              "previousTier": 4,
               "fact": "course:media-productions-i"
-            },
-            {
-              "name": "Music Theory I",
-              "aliases": [],
-              "tier": 4,
-              "fact": "course:music-theory-i"
-            },
-            {
-              "name": "Painting: Acrylic",
-              "aliases": [],
-              "tier": 4,
-              "fact": "course:painting-acrylic"
             },
             {
               "name": "Speech",
               "aliases": [],
-              "tier": 4,
+              "tier": 3,
+              "previousTier": 4,
               "fact": "course:speech"
             },
             {
-              "name": "Trigonometry",
+              "name": "Digital Art & Design",
+              "aliases": [
+                "Digital Art"
+              ],
+              "tier": 3,
+              "previousTier": 4,
+              "fact": "course:digital-art-design"
+            },
+            {
+              "name": "Painting: Watercolor",
               "aliases": [],
-              "tier": 4,
-              "fact": "course:trigonometry"
+              "tier": 3,
+              "previousTier": 4,
+              "fact": "course:painting-watercolor"
             },
             {
               "name": "Forensics",
               "aliases": [],
-              "tier": 4,
+              "tier": 3,
+              "previousTier": 4,
               "fact": "course:forensics"
             },
             {
               "name": "Psychology",
               "aliases": [],
-              "tier": 4,
+              "tier": 3,
+              "previousTier": 4,
               "fact": "course:psychology"
             },
             {
               "name": "Sociology",
               "aliases": [],
-              "tier": 4,
+              "tier": 3,
+              "previousTier": 4,
               "fact": "course:sociology"
             },
             {
               "name": "Street & Constitutional Law",
               "aliases": [],
-              "tier": 4,
+              "tier": 3,
+              "previousTier": 4,
               "fact": "course:street-constitutional-law"
             },
             {
               "name": "Zoology",
               "aliases": [],
-              "tier": 4,
+              "tier": 3,
+              "previousTier": 4,
               "fact": "course:zoology"
             },
             {
               "name": "AP Macroeconomics",
               "aliases": [],
-              "tier": 4,
-              "previousTier": 3,
+              "tier": 3,
               "fact": "course:ap-macroeconomics"
             },
             {
@@ -6782,11 +6243,58 @@
               "fact": "course:ap-microeconomics"
             },
             {
-              "name": "Honors Trigonometry",
+              "name": "Music Theory I",
               "aliases": [],
               "tier": 4,
-              "previousTier": 3,
-              "fact": "course:honors-trigonometry"
+              "fact": "course:music-theory-i"
+            },
+            {
+              "name": "Trigonometry",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:trigonometry"
+            },
+            {
+              "name": "3D Art",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:3d-art"
+            },
+            {
+              "name": "Drawing & Design: Life Drawing",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:drawing-design-life-drawing"
+            },
+            {
+              "name": "Drawing & Design: Objective",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:drawing-design-objective"
+            },
+            {
+              "name": "Global Cuisine",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:global-cuisine"
+            },
+            {
+              "name": "Painting: Acrylic",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:painting-acrylic"
+            },
+            {
+              "name": "Jazz Band",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:jazz-band"
+            },
+            {
+              "name": "Art Connections",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:art-connections"
             },
             {
               "name": "English Composition I (CCP)",
@@ -6795,35 +6303,16 @@
               "fact": "course:english-composition-i-ccp"
             },
             {
-              "name": "English Composition II (CCP)",
-              "aliases": [],
-              "tier": 4,
-              "fact": "course:english-composition-ii-ccp"
-            },
-            {
               "name": "Intermediate French I (CCP)",
               "aliases": [],
               "tier": 4,
               "fact": "course:intermediate-french-i-ccp"
             },
             {
-              "name": "Intermediate French II (CCP)",
-              "aliases": [],
-              "tier": 4,
-              "fact": "course:intermediate-french-ii-ccp"
-            },
-            {
               "name": "Intermediate Spanish I (CCP)",
               "aliases": [],
               "tier": 4,
               "fact": "course:intermediate-spanish-i-ccp"
-            },
-            {
-              "name": "Intermediate Spanish II (CCP)",
-              "aliases": [],
-              "tier": 5,
-              "previousTier": 4,
-              "fact": "course:intermediate-spanish-ii-ccp"
             },
             {
               "name": "United States History and Civics to 1877 (CCP)",
@@ -6837,6 +6326,43 @@
               "tier": 4,
               "previousTier": 5,
               "fact": "course:government-and-politics-in-the-united-states-ccp"
+            },
+            {
+              "name": "Advanced 3D Art",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:advanced-3d-art"
+            },
+            {
+              "name": "Advanced Painting",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:advanced-painting"
+            },
+            {
+              "name": "Advanced Watercolor",
+              "aliases": [],
+              "tier": 5,
+              "previousTier": 4,
+              "fact": "course:advanced-watercolor"
+            },
+            {
+              "name": "English Composition II (CCP)",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:english-composition-ii-ccp"
+            },
+            {
+              "name": "Intermediate French II (CCP)",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:intermediate-french-ii-ccp"
+            },
+            {
+              "name": "Intermediate Spanish II (CCP)",
+              "aliases": [],
+              "tier": 4,
+              "fact": "course:intermediate-spanish-ii-ccp"
             }
           ]
         },
@@ -6876,10 +6402,7 @@
               ],
               "tier": 1,
               "previousTier": 2,
-              "fact": "activity:national-honor-society",
-              "priorPublishedTiers": [
-                2
-              ]
+              "fact": "activity:national-honor-society"
             },
             {
               "name": "Revere Players",
@@ -6888,20 +6411,14 @@
                 "Theatre"
               ],
               "tier": 1,
-              "fact": "activity:revere-players",
-              "priorPublishedTiers": [
-                2
-              ]
+              "fact": "activity:revere-players"
             },
             {
               "name": "Senior Class Council",
               "aliases": [],
               "tier": 1,
               "previousTier": 2,
-              "fact": "activity:senior-class-council",
-              "priorPublishedTiers": [
-                2
-              ]
+              "fact": "activity:senior-class-council"
             },
             {
               "name": "Choir & A Cappella",
@@ -6911,41 +6428,28 @@
               ],
               "tier": 1,
               "previousTier": 3,
-              "fact": "activity:choir-a-cappella",
-              "priorPublishedTiers": [
-                3
-              ]
+              "fact": "activity:choir-a-cappella"
             },
             {
               "name": "Junior Class Council",
               "aliases": [],
               "tier": 1,
               "previousTier": 4,
-              "fact": "activity:junior-class-council",
-              "priorPublishedTiers": [
-                3
-              ]
+              "fact": "activity:junior-class-council"
             },
             {
               "name": "Sophomore Class Council",
               "aliases": [],
               "tier": 1,
               "previousTier": 4,
-              "fact": "activity:sophomore-class-council",
-              "priorPublishedTiers": [
-                3
-              ]
+              "fact": "activity:sophomore-class-council"
             },
             {
               "name": "Academic Challenge",
               "aliases": [],
               "tier": 1,
               "previousTier": 3,
-              "fact": "activity:academic-challenge",
-              "priorPublishedTiers": [
-                3,
-                2
-              ]
+              "fact": "activity:academic-challenge"
             },
             {
               "name": "Speech and Debate",
@@ -6955,41 +6459,28 @@
               ],
               "tier": 1,
               "previousTier": 4,
-              "fact": "activity:speech-and-debate",
-              "priorPublishedTiers": [
-                3,
-                2
-              ]
+              "fact": "activity:speech-and-debate"
             },
             {
               "name": "Key Club",
               "aliases": [],
               "tier": 2,
               "previousTier": 3,
-              "fact": "activity:key-club",
-              "priorPublishedTiers": [
-                3
-              ]
+              "fact": "activity:key-club"
             },
             {
               "name": "Mock Trial",
               "aliases": [],
               "tier": 2,
               "previousTier": 3,
-              "fact": "activity:mock-trial",
-              "priorPublishedTiers": [
-                4
-              ]
+              "fact": "activity:mock-trial"
             },
             {
               "name": "Art Club",
               "aliases": [],
               "tier": 2,
               "previousTier": 3,
-              "fact": "activity:art-club",
-              "priorPublishedTiers": [
-                4
-              ]
+              "fact": "activity:art-club"
             },
             {
               "name": "Mu Alpha Theta",
@@ -6999,53 +6490,35 @@
               ],
               "tier": 2,
               "previousTier": 4,
-              "fact": "activity:mu-alpha-theta",
-              "priorPublishedTiers": [
-                4
-              ]
+              "fact": "activity:mu-alpha-theta"
             },
             {
               "name": "Chess Club",
               "aliases": [],
               "tier": 2,
               "previousTier": 3,
-              "fact": "activity:chess-club",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
+              "fact": "activity:chess-club"
             },
             {
               "name": "Spanish Club",
               "aliases": [],
               "tier": 2,
               "previousTier": 4,
-              "fact": "activity:spanish-club",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
+              "fact": "activity:spanish-club"
             },
             {
               "name": "Investing Club",
               "aliases": [],
               "tier": 2,
               "previousTier": 4,
-              "fact": "activity:investing-club",
-              "priorPublishedTiers": [
-                4,
-                3
-              ]
+              "fact": "activity:investing-club"
             },
             {
               "name": "Coding Club",
               "aliases": [],
               "tier": 3,
               "previousTier": 4,
-              "fact": "activity:coding-club",
-              "priorPublishedTiers": [
-                4
-              ]
+              "fact": "activity:coding-club"
             },
             {
               "name": "Dungeons & Dragons Club",
@@ -7056,10 +6529,7 @@
               ],
               "tier": 3,
               "previousTier": 4,
-              "fact": "activity:dungeons-dragons-club",
-              "priorPublishedTiers": [
-                4
-              ]
+              "fact": "activity:dungeons-dragons-club"
             },
             {
               "name": "National Art Honor Society",
@@ -7068,50 +6538,35 @@
               ],
               "tier": 3,
               "previousTier": 4,
-              "fact": "activity:national-art-honor-society",
-              "priorPublishedTiers": [
-                4
-              ]
+              "fact": "activity:national-art-honor-society"
             },
             {
               "name": "Active Minds",
               "aliases": [],
               "tier": 3,
               "previousTier": 4,
-              "fact": "activity:active-minds",
-              "priorPublishedTiers": [
-                4
-              ]
+              "fact": "activity:active-minds"
             },
             {
               "name": "Red Cross Club",
               "aliases": [],
               "tier": 3,
               "previousTier": 4,
-              "fact": "activity:red-cross-club",
-              "priorPublishedTiers": [
-                4
-              ]
+              "fact": "activity:red-cross-club"
             },
             {
               "name": "International Club",
               "aliases": [],
               "tier": 3,
               "previousTier": 4,
-              "fact": "activity:international-club",
-              "priorPublishedTiers": [
-                4
-              ]
+              "fact": "activity:international-club"
             },
             {
               "name": "Pickleball Club",
               "aliases": [],
               "tier": 3,
               "previousTier": 4,
-              "fact": "activity:pickleball-club",
-              "priorPublishedTiers": [
-                4
-              ]
+              "fact": "activity:pickleball-club"
             },
             {
               "name": "Recycling Club",
