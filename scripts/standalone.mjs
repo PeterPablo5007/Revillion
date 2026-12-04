@@ -16,8 +16,8 @@ function resolveModule(url) {
 }
 resolveModule(new URL('src/app.js', root));
 
-const logoPath = './assets/revere-logo.jpg';
-const logo = 'data:image/jpeg;base64,' + readFileSync(new URL(logoPath, root)).toString('base64');
+const logoPath = './assets/revere-logo.png';
+const logo = 'data:image/png;base64,' + readFileSync(new URL(logoPath, root)).toString('base64');
 const css = readFileSync(new URL('style.css', root), 'utf8').replace(/url\("(\.\/assets\/[^"]+\.woff2)"\)/g, (_, path) =>
   'url("data:font/woff2;base64,' + readFileSync(new URL(path, root)).toString('base64') + '")');
 const fontLicenses = ['Graduate', 'Barlow-Semi-Condensed'].map(name =>
