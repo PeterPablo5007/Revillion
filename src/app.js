@@ -6,6 +6,7 @@ import { dailyDive, easternDate, nextMidnight, offsetDate, preview, previousDive
 import { activeKey, bestCompletedDive, getPreferences, personalStats, read, restore, save, write } from './storage.js';
 import { answerCountText, answerStatsEnabled, reportAnswerStats } from './answer-stats.js';
 import { nextInfiniteDive, restoreInfiniteDive } from './infinite.js';
+import { generateAfterDives, generationReceipt, loadGeneratedQuestions } from './infinite-generation.js';
 import { seasonConfig } from '../season.config.js';
 
 const screen = document.querySelector('#screen');
@@ -153,6 +154,8 @@ function home() {
 
 function openInfinite() {
   sound.unlock();
+  void loadGeneratedQuestions();
+  void generateAfterDives();
   const next = nextInfiniteDive();
   if (!next) return;
   if (next.phase) return showState(next);
@@ -412,7 +415,9 @@ function renderReveal() {
       <button class="primary" id="next">${state.round < 6 ? 'Continue' : 'View results'} ${icon('down')}</button>
     </div></section>`;
   document.querySelector('#next').addEventListener('click', () => {
-    if (!advance(state) || !persist()) return;
+    if (!advance(state)) return;
+    if (state.phase === 'done' && state.dive.infinite) state.generationReceipt = generationReceipt();
+    if (!persist()) return;
     if (state.phase === 'done') {
       sound.play('finish');
       if (state.dive.preview || state.dive.infinite) {
@@ -459,8 +464,8 @@ function roundReview(question, result, number, showStats) {
         ${scoredBeforeCorrection ? '<p class="review-context">You earned this score before the rarity update.</p>' : ''}
         ${questionExample(question.example)}
         ${groups}
-      ${question.references?.length ? `<p class="review-context review-sources">${question.references.map(({ url, label }) =>
-        `<a href="${escape(url)}" target="_blank" rel="noopener">${escape(label)}</a>`).join(' · ')}</p>` : ''}
+        ${question.references?.length ? `<p class="review-context review-sources">${question.references.filter(({ url }) => url.startsWith('https://')).map(({ url, label }) =>
+          `<a href="${escape(url)}" target="_blank" rel="noopener">${escape(label)}</a>`).join(' · ')}</p>` : ''}
       </section>
     </details>
   </li>`;
@@ -486,6 +491,7 @@ function results() {
     <ol class="round-results" role="list">${state.results.map((result, i) => roundReview(rankedQuestion(state, i), result, i + 1, showStats)).join('')}</ol>
     ${stats ? statsMarkup(stats) : ''}
     <div class="result-actions">${infinite ? `<button id="next-set" class="primary">Next Dive ${icon('down')}</button>` : ''}<button id="copy" class="${infinite ? 'secondary' : 'primary'}">${icon('copy')} Copy results</button><button id="again" class="secondary">Back to surface</button></div>
+    ${state.generationReceipt ? '<p class="review-context" id="generation-status" role="status">Adding seven new Revere questions…</p>' : ''}
     ${infinite ? '' : `<p id="results-timing" class="launch-timing">${state.dive.preview ? 'Season launch date pending' : ''}</p>`}
     <p id="copy-status" class="round-hint" aria-live="polite"></p>
   </section>`;
@@ -500,6 +506,12 @@ function results() {
       }
     });
   }
+  const generationStatus = document.querySelector('#generation-status');
+  if (generationStatus) void generateAfterDives().then(status => {
+    if (!generationStatus.isConnected) return;
+    generationStatus.textContent = status === 'retry' ? 'Question update pending. You can start another Dive.' :
+      status === 'needs-more-sources' ? 'The bank needs more source material. You can keep playing.' : 'Seven new Revere questions added.';
+  });
   document.querySelector('#again').addEventListener('click', home);
   document.querySelector('#next-set')?.addEventListener('click', openInfinite);
   document.querySelector('#copy').addEventListener('click', async () => {
@@ -539,6 +551,7 @@ addEventListener('storage', event => {
 });
 
 preferences();
+addEventListener('online', () => void generateAfterDives());
 const activeId = read(activeKey);
 const activeDive = activeId === preview.id ? preview : typeof activeId === 'string' && /^s1-\d{4}-\d{2}-\d{2}(?:-replay)?$/.test(activeId)
   ? dailyDive(activeId.slice(3, 13)) : null;

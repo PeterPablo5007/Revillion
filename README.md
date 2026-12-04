@@ -28,7 +28,9 @@ The site opens the next Dive at midnight in America/New_York, including daylight
 
 Select **Infinite Mode** from the launch screen. Each Dive has seven questions, and **Next Dive** opens another set from the Infinite queue. The browser saves your current run and favors questions you have never seen. Each set of seven is unique across your saved runs. Infinite scores have their own personal best.
 
-The launch queue has 303 dedicated Revere questions, including a seven-question starter Dive. It draws on the course catalog, district directories, activities, athletics, and The Lantern. Infinite Mode works in the offline download. To add future batches, add sourced prompts in `scripts/infinite-questions.mjs` and run `npm run build:season`. The build checks each prompt and accepted answer set against the daily, preview, and Infinite banks for duplicates. [The Lantern’s 2026 athletic signings](https://reverelantern.com/special-feature/2026/05/27/senior-athletic-signings-2026/)
+The launch queue has 303 dedicated Revere questions, including a seven-question starter Dive. Finishing an online Infinite Dive asks the shared service to generate seven more questions from verified Revere facts. The browser queues a retry if the connection fails. Next Dive remains available during generation, and new batches join the rotation as soon as they arrive. Offline play uses the bundled queue.
+
+The launch generator has verified recipes for 183 seven-question batches. It draws on the course catalog, district directories, activities, athletics, and The Lantern. The seed build checks each prompt and accepted answer set against the daily, preview, and Infinite banks for duplicates. `scripts/build-infinite-generator.mjs` exports the recipes and source facts for the hosted Worker. Preserve recipe order when extending a deployed seed so the shared service can continue from its saved position. [The Lantern’s 2026 athletic signings](https://reverelantern.com/special-feature/2026/05/27/senior-athletic-signings-2026/)
 
 ## GitHub Pages
 

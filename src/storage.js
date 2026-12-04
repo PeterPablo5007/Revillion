@@ -46,7 +46,7 @@ export function restore(dive) {
   return {
     dive, rankingVersion, phase: data.phase, round: data.round, results: data.results,
     previewEnd: data.previewEnd, deadline: data.deadline, input, suggestion, statsAttempt,
-    revision: data.revision
+    revision: data.revision, generationReceipt: data.generationReceipt
   };
 }
 
@@ -59,13 +59,14 @@ export function bestCompletedDive(dive) {
 }
 
 export function save(state) {
-  const { dive, rankingVersion, phase, round, results, previewEnd, deadline, input, suggestion, statsAttempt } = state;
+  const { dive, rankingVersion, phase, round, results, previewEnd, deadline, input, suggestion, statsAttempt, generationReceipt } = state;
   const key = progressKey(dive.id);
   const previous = restore(dive);
   if ((previous?.revision ?? 0) > (state.revision ?? 0)) return false;
   state.revision = (state.revision ?? 0) + 1;
+  const generated = dive.infinite && phase !== 'done' ? dive.questions.filter(q => q.id.startsWith('generated-')) : [];
   write(key, { version: 1, rankingVersion, revision: state.revision, phase, round, results, previewEnd, deadline, input, suggestion, statsAttempt,
-    questions: dive.questions.map(q => q.id) });
+    questions: dive.questions.map(q => q.id), generationReceipt, generated: generated.length ? generated : undefined });
   if (phase !== 'done') write(activeKey, dive.id);
   else if (read(activeKey) === dive.id) write(activeKey, null);
   return true;
