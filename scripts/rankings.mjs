@@ -1,4 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { normalize } from '../src/match.js';
+
+const { courses: courseAccess } = JSON.parse(readFileSync(new URL('../data/course-access.json', import.meta.url), 'utf8'));
 
 export function legendaryAnswerKey(name) {
   return normalize(name.replaceAll('&', ' and '));
@@ -94,6 +97,23 @@ export function highSchoolFamiliarity(fact) {
   const pathway = corePathway.has(fact.name) ? 70 : otherCoreOptions.has(fact.name) ? 35 : 0;
   const advanced = fact.ap || fact.ccp || fact.honors ? 8 : 0;
   return pathway + fact.familiarity * 5 + fact.grades.length + (fact.semesters === 2 ? 2 : 0) - advanced;
+}
+
+const establishedPathwayOptions = new Set([
+  ...otherCoreOptions, 'Physics', 'Probability and Statistics', 'Comprehensive Probability and Statistics',
+  'Honors Geometry', 'Honors Algebra II', 'Honors Trigonometry', 'Honors Pre-Calculus'
+]);
+const courseGatePenalty = { placement: 5, selective: 10, participation: 12 };
+
+// Estimate relative exposure. Standard core prerequisites are shared by much of
+// a cohort, while each step in an optional sequence narrows the pool.
+export function courseFamiliarity(fact) {
+  const { sequence = 0, gate } = courseAccess[fact.id.slice('course:'.length)] ?? {};
+  const pathway = corePathway.has(fact.name) ? 70 : establishedPathwayOptions.has(fact.name) ? 35 : 0;
+  const catalogExposure = Math.max(1, fact.grades.length) * 2;
+  const universityEnrollment = fact.ccp ? 12 : 0;
+  return pathway + fact.familiarity * 5 + catalogExposure + (fact.semesters === 2 ? 2 : 0)
+    - sequence * 8 - (courseGatePenalty[gate] ?? 0) - universityEnrollment;
 }
 
 function orderScore(name, order) {

@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { questionsFrom } from './questions.mjs';
-import { courseTrack, familiarityFor, highSchoolFamiliarity, isCoreCourse, legendaryAnswerKey } from './rankings.mjs';
+import { courseFamiliarity, courseTrack, familiarityFor, highSchoolFamiliarity, isCoreCourse, legendaryAnswerKey } from './rankings.mjs';
 import { rankAnswers } from '../src/game.js';
 import { matchAnswer, normalize } from '../src/match.js';
 import { seasonConfig } from '../season.config.js';
@@ -21,6 +21,7 @@ const minimumShortAnswers = 6;
 const maximumShortAnswers = 10;
 const firstBalancedDive = 4; // December 5
 const firstWeightedDive = 3; // December 4
+const firstPrerequisiteDive = 4; // December 5
 
 const previewIds = [
   '0cba271c81af2549', // Non-ball sports
@@ -265,8 +266,11 @@ function serialize(question, slot) {
   const apQuestion = question.category === 'Advanced Placement' || question.answers.every(answer => answer.ap);
   // Apply the audience model from Day 2, since Day 1 had already opened when it was introduced.
   const updateRarity = slot > 1;
-  const familiarity = item => preference.has(item.name) ? 1000 + preference.get(item.name) :
-    updateRarity && item.kind === 'course' ? highSchoolFamiliarity(item) : familiarityFor(item, question);
+  const familiarity = item => {
+    if (preference.has(item.name)) return 1000 + preference.get(item.name);
+    if (item.kind === 'course' && slot >= firstPrerequisiteDive) return courseFamiliarity(item);
+    return updateRarity && item.kind === 'course' ? highSchoolFamiliarity(item) : familiarityFor(item, question);
+  };
   const sorted = apQuestion ? original : [...question.answers].sort((a, b) =>
     familiarity(b) - familiarity(a) || a.name.localeCompare(b.name, 'en'));
   const answers = question.verifiedStaff ? rankAnswers(sorted) : rankForDive(sorted, slot);

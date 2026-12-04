@@ -9,7 +9,7 @@ import { personalStats, save, restore, read, progressKey, activeKey } from '../s
 import { newDive, rankAnswers, rankedQuestion, score, submit, tick } from '../src/game.js';
 import { matchAnswer, normalize } from '../src/match.js';
 import { questionsFrom } from '../scripts/questions.mjs';
-import { courseTrack, highSchoolFamiliarity, isCoreCourse, legendaryAnswerKey } from '../scripts/rankings.mjs';
+import { courseFamiliarity, courseTrack, highSchoolFamiliarity, isCoreCourse, legendaryAnswerKey } from '../scripts/rankings.mjs';
 
 const fullBank = Array.from({ length: 30 }, (_, i) => diveBank[i] ?? diveBank[i % diveBank.length]);
 const config = { ...seasonConfig, launchDate: '2026-03-07' };
@@ -150,6 +150,26 @@ test('regular Revere courses rank as more familiar than specialized alternatives
   assert.ok(familiarity('English 10') > familiarity('English Composition I (CCP)'));
   assert.ok(familiarity('Comprehensive Geometry') > familiarity('Honors Geometry'));
   assert.ok(familiarity('Biology') > familiarity('Environmental Science'));
+});
+
+test('course rarity accounts for prerequisites and regular steps on the honors math pathway', () => {
+  const { facts } = JSON.parse(readFileSync(new URL('../data/facts.json', import.meta.url), 'utf8'));
+  const familiarity = id => courseFamiliarity(facts.find(fact => fact.id === 'course:' + id));
+  for (const sequence of [
+    ['graphic-design', 'art-connections'],
+    ['introduction-to-engineering-design-ied', 'principles-of-engineering-poe',
+      'civil-engineering-architecture-cea', 'engineering-design-development-edd'],
+    ['spanish-i', 'spanish-ii', 'honors-spanish-iii', 'honors-spanish-iv'],
+    ['honors-algebra-ii', 'honors-trigonometry', 'honors-pre-calculus', 'ap-calculus'],
+    ['english-composition-i-ccp', 'english-composition-ii-ccp']
+  ]) {
+    assert.ok(sequence.slice(1).every((id, i) => familiarity(sequence[i]) > familiarity(id)), sequence.join(', '));
+  }
+  assert.ok(familiarity('honors-trigonometry') > familiarity('civil-engineering-architecture-cea'));
+
+  const artQuestion = dailyDive('2026-12-05').questions.find(q =>
+    q.answers.some(answer => answer.name === 'Graphic Design') && q.answers.some(answer => answer.name === 'Art Connections'));
+  assert.ok(matchAnswer('Graphic Design', artQuestion.answers).tier < matchAnswer('Art Connections', artQuestion.answers).tier);
 });
 
 test('Day 2 legendary courses vary by subject and track', () => {
