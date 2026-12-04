@@ -30,7 +30,9 @@ Select **Infinite Mode** from the launch screen. Each Dive has seven questions, 
 
 The original 303 dedicated Revere questions remain in the bank alongside 49 broader opening questions and every previously generated batch. The shared service reserves each seven-question set worldwide before a new Infinite Dive starts. A sorted set signature prevents another player from receiving the same questions in a different order. Starting a new Infinite Dive requires an internet connection. An active saved set can be resumed offline.
 
-Finishing an online Infinite Dive still triggers seven new questions. The broader generator has 49 additional batches drawn from the course catalog, district staff directory, clubs, sports, community listings, and The Lantern. Each batch has six or seven questions with at least 25 answers. An optional shorter question has six to ten. Familiar topics and straightforward wording aim for a typical score around 300. `scripts/build-infinite-balanced-bank.mjs` checks against published questions and prepares the opening bank and generator recipes for the hosted Worker. [The Lantern’s 2026 athletic signings](https://reverelantern.com/special-feature/2026/05/27/senior-athletic-signings-2026/)
+Finishing an online Infinite Dive adds seven questions from the available recipes. The recipes use the course catalog, district staff directory, clubs, sports, community listings, and The Lantern. Each batch has six or seven questions with at least 25 answers. An optional shorter question has six to ten. Familiar topics and straightforward wording aim for a typical score around 300. `scripts/build-infinite-balanced-bank.mjs` checks against published questions and prepares the opening bank and generator recipes for the hosted Worker. [The Lantern’s 2026 athletic signings](https://reverelantern.com/special-feature/2026/05/27/senior-athletic-signings-2026/)
+
+New Daily, Infinite, and Mayhem prompts focus on the middle school, high school, and district-wide topics. District-wide staff questions can include staff from any Revere school. Saved Dives keep their original questions and scores.
 
 ## Minuteman Mayhem
 

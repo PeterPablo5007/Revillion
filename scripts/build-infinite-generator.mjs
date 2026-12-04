@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { diveBank, previewBank } from '../data/bank.js';
 import { infiniteBank } from '../data/infinite-bank.js';
 import { normalize } from '../src/match.js';
+import { asksAboutElementarySchool } from '../src/question-scope.js';
 import { courseFamiliarity, highSchoolFamiliarity, isCoreCourse } from './rankings.mjs';
 import { infiniteSources, signingColleges } from './infinite-questions.mjs';
 
@@ -22,6 +23,7 @@ const hash = value => createHash('sha256').update(value).digest('hex').slice(0, 
 const words = value => normalize(value).split(' ');
 
 function add(group, category, context, wording, answers) {
+  if (asksAboutElementarySchool(wording)) return;
   const prompt = 'Name ' + wording + '.';
   const promptKey = normalize(prompt);
   const unique = [...new Map(answers.map(a => [normalize(a.name), a])).values()];

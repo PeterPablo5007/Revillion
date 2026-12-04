@@ -10,7 +10,7 @@ const ruleExample = (guess, text) => ({ guess, text });
 const sampleWords = ['Wolf', 'Cloud', 'Rocket', 'Penguin', 'Sunshine', 'Moonlight', 'Strawberry'];
 const threeWordName = ruleExample('The Big Blue Boat', '“The Big Blue Boat” has 3 words when you skip “the.”');
 
-export function questionsFrom(facts, staffDirectory, { broad = false, infinite = false } = {}) {
+export function questionsFrom(facts, staffDirectory, { broad = false, infinite = false, secondary = false } = {}) {
   const output = [];
   const seenAnswers = new Set();
   const seenPrompts = new Set();
@@ -346,6 +346,54 @@ export function questionsFrom(facts, staffDirectory, { broad = false, infinite =
     return first >= low && first <= high;
   };
   const teachingAt = (fact, campus) => isTeacher(fact) && fact.campuses.includes(campus);
+  if (secondary) {
+    const secondaryCampuses = ['High School', 'Middle School'];
+    const inSecondarySchool = f => secondaryCampuses.some(campus => f.campuses.includes(campus));
+    const staffRoles = [
+      ['a teacher or classroom aide', /teacher|aide|teaching assistant/i],
+      ['a teacher or intervention specialist', /teacher|intervention specialist/i],
+      ['a teacher or principal', /teacher|principal/i],
+      ['a teacher or school counselor', /teacher|school counselor/i],
+      ['a teacher or school secretary', /teacher|secretary/i],
+      ['a school counselor, intervention specialist, or classroom aide', /school counselor|intervention specialist|aide|teaching assistant/i],
+      ['someone who works in a school office or cafeteria', /secretary|administrative assistant|principal|cafeteria|food service|cook/i],
+      ['a custodian, bus driver, or food service worker', /custodi|bus driver|cafeteria|food service|cook/i]
+    ];
+    for (const [label, titles] of staffRoles) {
+      staff('staff-secondary', 'District staff', 'easy', role(titles), label + ' at a Revere school');
+      staff('staff-secondary', 'Middle and high school staff', 'easy', f => inSecondarySchool(f) && titles.test(f.role),
+        label + ' at Revere Middle or High School');
+    }
+    const campusScopes = [
+      ['Revere teacher', 'District teachers', isTeacher],
+      ['Revere staff member', 'District staff', () => true],
+      ['Revere High School teacher', 'High school teachers', f => teachingAt(f, 'High School')],
+      ['Revere Middle School teacher', 'Middle school teachers', f => teachingAt(f, 'Middle School')],
+      ['teacher at Revere Middle or High School', 'Middle and high school teachers',
+        f => secondaryCampuses.some(campus => teachingAt(f, campus))],
+      ['staff member at Revere Middle or High School', 'Middle and high school staff',
+        inSecondarySchool]
+    ];
+    for (const [label, category, atSchool] of campusScopes) {
+      staff('staff-secondary', category, 'easy', atSchool, 'a ' + label);
+      for (const [low, high] of [['a', 'm'], ['n', 'z'], ['a', 'h'], ['i', 'r'], ['s', 'z']]) {
+        const range = low.toUpperCase() + ' through ' + high.toUpperCase();
+        staff('staff-secondary', category, 'medium', f => atSchool(f) && startingBetween(f.name, low, high),
+          'a ' + label + ' whose first name starts with ' + range);
+        staff('staff-secondary', category, 'medium', f => atSchool(f) && startingBetween(f.surname, low, high),
+          'a ' + label + ' whose last name starts with ' + range);
+      }
+      for (const [low, high] of [[3, 5], [6, 8], [7, 12]]) {
+        staff('staff-secondary', category, 'hard', f => atSchool(f) &&
+          letters(f.surname).length >= low && letters(f.surname).length <= high,
+        'a ' + label + ' with ' + low + ' to ' + high + ' letters in their last name', 5, 'freshman');
+      }
+      for (const cutoff of [5, 6, 7]) {
+        staff('staff-secondary', category, 'hard', f => atSchool(f) && letters(f.name.split(' ')[0]).length >= cutoff,
+          'a ' + label + ' with at least ' + cutoff + ' letters in their first name', 5, 'freshman');
+      }
+    }
+  }
   for (const [i, [campus, label]] of campusNames.entries()) {
     for (const [other, otherLabel] of campusNames.slice(i + 1)) {
       staff('staff-paired-schools', 'Teachers', 'easy',

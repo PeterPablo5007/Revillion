@@ -18,7 +18,8 @@ export async function reportAnswerStats(state, endpoint = seasonConfig.answerSta
     const response = await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ date: state.dive.date, attempt: state.statsAttempt, answers }),
+      body: JSON.stringify({ date: state.dive.date, attempt: state.statsAttempt, answers,
+        questionIds: state.dive.questions.map(question => question.id) }),
       credentials: 'omit',
       keepalive: true
     });

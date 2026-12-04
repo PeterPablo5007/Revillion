@@ -1,4 +1,4 @@
-import { diveBank, originalReplayBank, previewBank } from '../data/bank.js';
+import { diveBank, originalReplayBank, previewBank, priorPreviewBank, priorScopeDives } from '../data/bank.js';
 import { seasonConfig } from '../season.config.js';
 
 const DAY_MS = 86400000;
@@ -37,18 +37,19 @@ export function nextMidnight(now = Date.now()) {
   return midnight(offsetDate(easternDate(now), 1));
 }
 
-export const preview = { id: 'verified-preview-1', number: 1, preview: true, questions: previewBank };
+export const preview = { id: 'verified-preview-1', number: 1, preview: true, questions: previewBank, priorQuestions: priorPreviewBank };
 
 export function dailyDive(date, config = seasonConfig, bank = diveBank) {
   if (!config.launchDate || bank.length !== config.days) return null;
   const index = (epoch(date) - epoch(config.launchDate)) / DAY_MS;
   if (!Number.isInteger(index) || index < 0 || index >= config.days) return null;
   const replay = date === config.replayDate;
-  return { id: 's1-' + date + (replay ? '-replay' : ''), number: index + 1, date, questions: bank[index], replay };
+  return { id: 's1-' + date + (replay ? '-replay' : ''), number: index + 1, date, questions: bank[index], replay,
+    priorQuestions: bank === diveBank ? priorScopeDives[date] : undefined };
 }
 
 export function previousDive(dive) {
-  return dive?.replay ? { ...dive, id: 's1-' + dive.date, questions: originalReplayBank, replay: false } : null;
+  return dive?.replay ? { ...dive, id: 's1-' + dive.date, questions: originalReplayBank, priorQuestions: undefined, replay: false } : null;
 }
 
 export function seasonStatus(now = Date.now(), config = seasonConfig, bank = diveBank) {

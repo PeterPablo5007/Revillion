@@ -1,5 +1,5 @@
 import { seasonConfig } from '../season.config.js';
-import { infiniteSetKey, nextInfiniteDive, registerGeneratedQuestions, resolveInfiniteDive, restoreInfiniteDive } from './infinite.js';
+import { canAskInInfinite, infiniteSetKey, nextInfiniteDive, registerGeneratedQuestions, resolveInfiniteDive, restoreInfiniteDive } from './infinite.js';
 import { progressKey, read, write } from './storage.js';
 
 const cursorKey = 'infinite-generation-reported';
@@ -48,7 +48,7 @@ export async function openReservedInfiniteDive() {
       registerGeneratedQuestions(claim.generated);
       const restored = restoreInfiniteDive(candidate.dive.id);
       const dive = resolveInfiniteDive(number, claim.questions);
-      return restored ?? (dive ? { dive } : null);
+      return restored ?? (dive?.questions.every(canAskInInfinite) ? { dive } : null);
     }
   } catch {}
   return null;

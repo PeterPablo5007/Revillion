@@ -1,11 +1,15 @@
 import { infiniteBank } from '../data/infinite-bank.js';
 import { infiniteOpeningQuestions } from '../data/infinite-opening.js';
+import { diveBank, previewBank } from '../data/bank.js';
 import { ROUNDS } from './game.js';
 import { normalize } from './match.js';
+import { asksAboutElementarySchool } from './question-scope.js';
 import { progressKey, read, restore } from './storage.js';
 
 const openingIds = new Set(infiniteOpeningQuestions.map(question => question.id));
 const catalog = new Map([...infiniteOpeningQuestions, ...infiniteBank].map(question => [question.id, question]));
+const dailyIds = new Set([...diveBank.flat(), ...previewBank].map(question => question.id));
+export const canAskInInfinite = question => !dailyIds.has(question.id) && !asksAboutElementarySchool(question.prompt);
 const legendaryById = new Map([...catalog].map(([id, question]) =>
   [id, normalize(question.answers.find(answer => answer.tier === 5)?.name.replaceAll('&', ' and '))]));
 export const infiniteSetKey = ids => [...ids].sort().join('|');
@@ -61,7 +65,7 @@ function orderQuestions(lastSeen, offsetBy, preferLatest) {
   const priority = preferLatest ? latest : [];
   const preferred = new Set(priority.map(q => q.id));
   const rank = q => preferred.has(q.id) ? 0 : openingIds.has(q.id) ? 1 : 2;
-  return [...new Map([...priority, ...pool].map(q => [q.id, q])).values()]
+  return [...new Map([...priority, ...pool].map(q => [q.id, q])).values()].filter(canAskInInfinite)
     .sort((a, b) => (lastSeen.get(a.id) ?? 0) - (lastSeen.get(b.id) ?? 0) || rank(a) - rank(b));
 }
 

@@ -18,6 +18,10 @@ export function write(key, value) {
 export function restore(dive) {
   if (!dive) return null;
   const data = read(progressKey(dive.id));
+  if (dive.priorQuestions && Array.isArray(data?.questions) &&
+      data.questions.join('|') === dive.priorQuestions.map(q => q.id).join('|')) {
+    dive = { ...dive, questions: dive.priorQuestions };
+  }
   if (!data || data.version !== 1 || !Number.isSafeInteger(data.revision) || data.revision < 1 ||
       !Array.isArray(data.questions) || data.questions.join('|') !== dive.questions.map(q => q.id).join('|') ||
       !Number.isInteger(data.round) || data.round < 0 || data.round >= dive.questions.length ||

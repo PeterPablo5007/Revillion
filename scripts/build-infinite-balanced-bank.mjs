@@ -5,6 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { diveBank, previewBank } from '../data/bank.js';
 import { infiniteBank } from '../data/infinite-bank.js';
 import { normalize } from '../src/match.js';
+import { asksAboutElementarySchool } from '../src/question-scope.js';
 import { courseFamiliarity, highSchoolFamiliarity, isCoreCourse } from './rankings.mjs';
 import { infiniteSources, signingColleges } from './infinite-questions.mjs';
 
@@ -29,6 +30,7 @@ const entryIds = new Map();
 const pools = { courses: [], staff: [], life: [], short: [] };
 
 function add(group, difficulty, category, context, wording, pool) {
+  if (asksAboutElementarySchool(wording)) return;
   const prompt = normalize('Name ' + wording + '.');
   const answers = [...new Map(pool.map(a => [normalize(a.name), a])).values()];
   const acceptedCount = group === 'short' ? answers.length >= 6 && answers.length <= 10 : answers.length >= 25;

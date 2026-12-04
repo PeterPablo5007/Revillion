@@ -10,6 +10,7 @@ import { newDive, rankAnswers, rankedQuestion, score, submit, tick } from '../sr
 import { matchAnswer, normalize } from '../src/match.js';
 import { questionsFrom } from '../scripts/questions.mjs';
 import { courseFamiliarity, courseTrack, highSchoolFamiliarity, isCoreCourse, legendaryAnswerKey } from '../scripts/rankings.mjs';
+import { asksAboutElementarySchool } from '../src/question-scope.js';
 
 const fullBank = Array.from({ length: 30 }, (_, i) => diveBank[i] ?? diveBank[i % diveBank.length]);
 const config = { ...seasonConfig, launchDate: '2026-03-07' };
@@ -56,7 +57,8 @@ test('verified schedule has no repeat prompts or equivalent answer banks', () =>
   const schedule = JSON.parse(readFileSync(new URL('../data/schedule.json', import.meta.url), 'utf8'));
   const staffDirectory = JSON.parse(readFileSync(new URL('../data/staff-directory.json', import.meta.url), 'utf8'));
   const factMap = new Map([...facts, ...answerCorrections.map(correction => correction.fact), ...staffDirectory].map(f => [f.id, f]));
-  const auditedStaffByPrompt = new Map(questionsFrom(facts, staffDirectory, { broad: true })
+  const auditedStaffByPrompt = new Map([...questionsFrom(facts, staffDirectory, { broad: true }),
+    ...questionsFrom(facts, staffDirectory, { broad: true, secondary: true })]
     .filter(q => q.verifiedStaff).map(q => [q.fingerprint, q.verifiedStaff]));
   const questions = schedule.dives.flatMap(d => d.questions);
   for (const source of Object.values(sources)) {
@@ -140,8 +142,15 @@ test('verified schedule has no repeat prompts or equivalent answer banks', () =>
 test('Don Seeker counts on every cross-school staff question', () => {
   const schedule = JSON.parse(readFileSync(new URL('../data/schedule.json', import.meta.url), 'utf8'));
   const questions = schedule.dives.flatMap(dive => dive.questions).filter(q => q.signature.includes('|staff-cross-campus|'));
-  assert.equal(questions.length, 4);
+  assert.equal(questions.length, 2);
   for (const question of questions) assert.equal(matchAnswer('Seeker', question.answers)?.name, 'Don Seeker', question.prompt);
+});
+
+test('new Daily and preview prompts avoid elementary school while district teachers still qualify', () => {
+  const updated = [...diveBank.slice(2).flat(), ...previewBank];
+  assert.ok(updated.every(question => !asksAboutElementarySchool(question.prompt)));
+  const teachers = updated.find(question => question.prompt === 'Name a Revere teacher.');
+  assert.equal(matchAnswer('Denise Sheffield', teachers.answers)?.name, 'Denise Sheffield');
 });
 
 test('regular Revere courses rank as more familiar than specialized alternatives', () => {
@@ -222,8 +231,8 @@ test('the December 4 replay starts fresh and retains the earlier completed score
     assert.equal(original.id, 's1-2026-12-04');
     assert.notEqual(replay.id, original.id);
     assert.equal(previousDive(dailyDive('2026-12-05')), null);
-    assert.deepEqual(replay.questions.map(q => q.id), original.questions.map(q => q.id));
-    assert.ok(replay.questions.some((q, i) => q.answers.some(answer =>
+    assert.deepEqual(replay.priorQuestions.map(q => q.id), original.questions.map(q => q.id));
+    assert.ok(replay.priorQuestions.some((q, i) => q.answers.some(answer =>
       original.questions[i].answers.find(old => old.name === answer.name)?.tier !== answer.tier)));
 
     for (const [run, tier] of [[firstRun, 5], [newRun, 1]]) {
@@ -234,6 +243,11 @@ test('the December 4 replay starts fresh and retains the earlier completed score
     assert.ok(save(firstRun));
     assert.equal(restore(replay), null);
     assert.equal(bestCompletedDive(replay).dive.id, original.id);
+    const archivedReplay = { ...newRun, dive: { ...replay, questions: replay.priorQuestions },
+      results: replay.priorQuestions.map(q => ({ answer: q.answers[0].name, tier: q.answers[0].tier })) };
+    assert.ok(save(archivedReplay));
+    assert.deepEqual(restore(replay).results, archivedReplay.results);
+    newRun.revision = archivedReplay.revision;
     assert.ok(save(newRun));
     assert.deepEqual(restore(replay).results, newRun.results);
     assert.deepEqual(restore(original).results, firstRun.results);

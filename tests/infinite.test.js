@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { diveBank, previewBank } from '../data/bank.js';
 import { infiniteBank } from '../data/infinite-bank.js';
 import { infiniteOpeningQuestions } from '../data/infinite-opening.js';
-import { nextInfiniteDive, restoreInfiniteDive } from '../src/infinite.js';
+import { canAskInInfinite, nextInfiniteDive, restoreInfiniteDive } from '../src/infinite.js';
 import { newDive } from '../src/game.js';
 import { normalize } from '../src/match.js';
 import { save } from '../src/storage.js';
@@ -52,6 +52,7 @@ test('Infinite Mode offers different opening sets and keeps each saved set and t
       assert.equal(dive.number, i);
       assert.equal(new Set(ids).size, 7);
       assert.ok(ids.every(id => dedicated.has(id)));
+      assert.ok(dive.questions.every(canAskInInfinite));
       assert.equal(new Set(dive.questions.map(q => q.answers.find(a => a.tier === 5).name)).size, 7);
       assert.ok(dive.questions.filter(q => q.answers.length < 25).length <= 1);
       if (i <= 7) assert.ok(ids.every(id => !seen.has(id)));
