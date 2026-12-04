@@ -19,6 +19,7 @@ const family = q => q.group.startsWith('staff') ? 'staff' : q.group.startsWith('
 const minimumRegularAnswers = 25;
 const minimumShortAnswers = 6;
 const maximumShortAnswers = 10;
+const firstBalancedDive = 4; // December 5
 
 const previewIds = [
   '0cba271c81af2549', // Non-ball sports
@@ -184,7 +185,11 @@ function rankDayTwoAnswers(ranked, commonCount) {
   });
 }
 
-function rankWithCorrection(ranked, slot, commonCount) {
+function rankForDive(ranked, slot, commonCount) {
+  if (slot >= firstBalancedDive) {
+    const ordinaryAnswers = ranked.length - 1;
+    return ranked.map((answer, index) => ({ ...answer, tier: 1 + Math.floor(4 * index / ordinaryAnswers) }));
+  }
   const corrected = rankAnswers(ranked);
   if (slot !== 2) return corrected;
   const published = rankDayTwoAnswers(ranked, commonCount);
@@ -237,7 +242,7 @@ function reviewStaffAnswers(published, verified, prefer, slot) {
       familiarity(b) - familiarity(a) || a.name.localeCompare(b.name, 'en'));
     const highSchool = ranked.filter(answer => answer.campuses.includes('High School')).length;
     const commonCount = highSchool > 0 && highSchool < ranked.length ? highSchool : undefined;
-    return { accepted: rankWithCorrection(ranked, slot, commonCount), legacy };
+    return { accepted: rankForDive(ranked, slot, commonCount), legacy };
   }
   const accepted = [...active, ...additions];
   for (const tier of [1, 5]) {
@@ -263,7 +268,7 @@ function serialize(question, slot) {
     updateRarity && item.kind === 'course' ? highSchoolFamiliarity(item) : familiarityFor(item, question);
   const sorted = apQuestion ? original : [...question.answers].sort((a, b) =>
     familiarity(b) - familiarity(a) || a.name.localeCompare(b.name, 'en'));
-  const answers = question.verifiedStaff ? rankAnswers(sorted) : rankWithCorrection(sorted, slot);
+  const answers = question.verifiedStaff ? rankAnswers(sorted) : rankForDive(sorted, slot);
   // Apply verified additions after scheduling and ranking so existing results and receipts still match.
   const existingAliases = new Set(answers.flatMap(answer => [answer.name, ...answer.aliases].map(normalize)));
   const additions = answerCorrections.filter(correction => correction.questions.includes(id))
@@ -319,10 +324,13 @@ function diversifyCourseLegendaries(questions) {
       used.add(legendaryAnswerKey(legendary.name));
       continue;
     }
+    const minimumTier = question.day >= firstBalancedDive ? 3 : 4;
     const alternatives = eligibleLegendaries(question).toReversed()
-      .filter(answer => answer.tier === 4 && factsById.get(answer.fact)?.kind === 'course');
-    const options = [legendary, ...alternatives].map((answer, distance) => {
+      .filter(answer => answer !== legendary && answer.tier >= minimumTier && factsById.get(answer.fact)?.kind === 'course');
+    const options = [legendary, ...alternatives].map((answer, index) => {
       const course = factsById.get(answer.fact);
+      // Lantern options can break a repeated subject/track pairing when Elite choices are too narrow.
+      const distance = index + (answer.tier === 3 ? 120 : 0);
       return { answer, distance, key: legendaryAnswerKey(answer.name), subject: course.department, track: courseTrack(course) };
     });
     courseQuestions.push({ question, legendary, options });

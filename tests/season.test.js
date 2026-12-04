@@ -104,7 +104,12 @@ test('verified schedule has no repeat prompts or equivalent answer banks', () =>
     }
     if (q.day > 1) {
       assert.equal(q.answers.filter(answer => answer.tier === 5).length, 1, q.prompt);
-      assert.deepEqual(q.answers.map(answer => answer.tier).sort(), rankAnswers(q.answers).map(answer => answer.tier).sort(), q.prompt);
+      if (q.day < 4) {
+        assert.deepEqual(q.answers.map(answer => answer.tier).sort(), rankAnswers(q.answers).map(answer => answer.tier).sort(), q.prompt);
+      } else {
+        const counts = [1, 2, 3, 4].map(tier => q.answers.filter(answer => answer.tier === tier).length);
+        assert.ok(Math.max(...counts) - Math.min(...counts) <= 1, q.prompt);
+      }
     }
     const auditedStaff = auditedStaffByPrompt.get(q.fingerprint);
     if (q.signature.startsWith('staff|')) {
