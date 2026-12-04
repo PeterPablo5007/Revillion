@@ -5,6 +5,7 @@ import { Sound } from './sound.js';
 import { dailyDive, easternDate, nextMidnight, offsetDate, preview, previousDive, seasonStatus } from './schedule.js';
 import { activeKey, bestCompletedDive, getPreferences, personalStats, read, restore, save, write } from './storage.js';
 import { answerCountText, answerStatsEnabled, reportAnswerStats } from './answer-stats.js';
+import { nextInfiniteDive, restoreInfiniteDive } from './infinite.js';
 import { seasonConfig } from '../season.config.js';
 
 const screen = document.querySelector('#screen');
@@ -33,7 +34,7 @@ function escape(value) {
 }
 
 function displayDive(dive) {
-  return 'DIVE #' + String(dive.number).padStart(3, '0');
+  return (dive.infinite ? 'INFINITE DIVE #' : 'DIVE #') + String(dive.number).padStart(3, '0');
 }
 
 function meters(points) {
@@ -118,6 +119,7 @@ function home() {
       <p class="tagline">How deep does your Revere knowledge go?</p>
       <div class="dive-meta"><span>${displayDive(dive)}</span><span class="separator"></span><span>${progress}</span></div>
       <button class="primary play" id="play"><span>${playLabel}</span>${icon('down')}</button>
+      <button class="secondary infinite-play" id="infinite">Infinite Mode</button>
       ${stored?.phase === 'done' && dive.preview ? '<button class="replay-preview" id="replay">Play again</button>' : ''}
       ${earlier?.phase === 'done' ? '<button class="replay-preview" id="earlier">View earlier results</button>' : ''}
       ${launchTiming(status)}
@@ -141,11 +143,21 @@ function home() {
     if (persist()) renderRound();
   }
   document.querySelector('#play').addEventListener('click', () => openDive());
+  document.querySelector('#infinite').addEventListener('click', openInfinite);
   document.querySelector('#replay')?.addEventListener('click', () => openDive(true));
   document.querySelector('#earlier')?.addEventListener('click', () => {
     if (currentKey(seasonStatus()) !== homeKey) return home();
     showState(earlier);
   });
+}
+
+function openInfinite() {
+  sound.unlock();
+  const next = nextInfiniteDive();
+  if (!next) return;
+  if (next.phase) return showState(next);
+  state = newDive(next.dive);
+  if (persist()) showState(state);
 }
 
 function seasonComplete() {
@@ -157,10 +169,11 @@ function seasonComplete() {
       <h1 id="title">REVILLION<span>.</span></h1>
       <p class="tagline">30 Days. 210 Questions.</p>
       <h2>The Dive is over.</h2>
-      <p>Revillion is currently taking a break.</p>
       <p class="season-two">Season Two — To be announced.</p>
+      <button class="secondary infinite-play" id="infinite">Infinite Mode</button>
       ${stats.count ? statsMarkup(stats) : ''}
     </section>`;
+  document.querySelector('#infinite').addEventListener('click', openInfinite);
 }
 
 function showState(next) {
@@ -215,7 +228,7 @@ function wallClock() {
     label.textContent = countdownText(Number(label.dataset.countdown), now);
   }
   const coming = document.querySelector('#results-timing');
-  if (coming && !state.dive.preview) {
+  if (coming && !state.dive.preview && !state.dive.infinite) {
     coming.textContent = status.kind === 'ended' ? 'Season One complete'
       : status.today !== state.dive.date ? 'A new Dive is available'
       : (state.dive.number === seasonConfig.days ? 'Season ends in ' : 'Next Dive in ') + countdownText(nextMidnight(now), now);
@@ -402,8 +415,9 @@ function renderReveal() {
     if (!advance(state) || !persist()) return;
     if (state.phase === 'done') {
       sound.play('finish');
-      if (state.dive.preview) {
-        write('preview-best', Math.max(Number(read('preview-best', 0)) || 0, score(state.results)));
+      if (state.dive.preview || state.dive.infinite) {
+        const bestKey = state.dive.infinite ? 'infinite-best' : 'preview-best';
+        write(bestKey, Math.max(Number(read(bestKey, 0)) || 0, score(state.results)));
       }
       results();
     }
@@ -445,6 +459,8 @@ function roundReview(question, result, number, showStats) {
         ${scoredBeforeCorrection ? '<p class="review-context">You earned this score before the rarity update.</p>' : ''}
         ${questionExample(question.example)}
         ${groups}
+      ${question.references?.length ? `<p class="review-context review-sources">${question.references.map(({ url, label }) =>
+        `<a href="${escape(url)}" target="_blank" rel="noopener">${escape(label)}</a>`).join(' · ')}</p>` : ''}
       </section>
     </details>
   </li>`;
@@ -455,21 +471,22 @@ function results() {
   brand.disabled = false;
   const points = score(state.results);
   const legendary = state.results.filter(r => r.tier === 5).length;
-  const previous = Number(read('preview-best', 0)) || 0;
-  const stats = state.dive.preview ? null : officialStats();
+  const infinite = state.dive.infinite;
+  const previous = Number(read(infinite ? 'infinite-best' : 'preview-best', 0)) || 0;
+  const stats = state.dive.preview || infinite ? null : officialStats();
   const best = stats?.best ?? Math.max(previous, points);
   const progress = state.dive.preview ? 'Development preview' : 'Day ' + state.dive.number + ' of ' + seasonConfig.days;
   const showStats = !!state.statsAttempt && answerStatsEnabled(state.dive);
   screen.innerHTML = `<section class="results" aria-labelledby="result-title">
-    <div class="eyebrow">${displayDive(state.dive)} <span>·</span> ${progress}</div>
+    <div class="eyebrow">${displayDive(state.dive)}${infinite ? '' : ` <span>·</span> ${progress}`}</div>
     <h1 id="result-title">Dive complete</h1>
     <div class="final-totals">${totals(points)}</div>
     <p class="achievement">${points === best ? 'Personal best' : 'Personal best · ' + best + ' / 700'}${legendary ? ' · ' + legendary + ' legendary' : ''}</p>
     <p class="review-guide">Select a question to see all accepted answers by rarity.</p>
     <ol class="round-results" role="list">${state.results.map((result, i) => roundReview(rankedQuestion(state, i), result, i + 1, showStats)).join('')}</ol>
     ${stats ? statsMarkup(stats) : ''}
-    <div class="result-actions"><button id="copy" class="primary">${icon('copy')} Copy results</button><button id="again" class="secondary">Back to surface</button></div>
-    <p id="results-timing" class="launch-timing">${state.dive.preview ? 'Season launch date pending' : ''}</p>
+    <div class="result-actions">${infinite ? `<button id="next-set" class="primary">Next Dive ${icon('down')}</button>` : ''}<button id="copy" class="${infinite ? 'secondary' : 'primary'}">${icon('copy')} Copy results</button><button id="again" class="secondary">Back to surface</button></div>
+    ${infinite ? '' : `<p id="results-timing" class="launch-timing">${state.dive.preview ? 'Season launch date pending' : ''}</p>`}
     <p id="copy-status" class="round-hint" aria-live="polite"></p>
   </section>`;
   if (showStats) {
@@ -484,6 +501,7 @@ function results() {
     });
   }
   document.querySelector('#again').addEventListener('click', home);
+  document.querySelector('#next-set')?.addEventListener('click', openInfinite);
   document.querySelector('#copy').addEventListener('click', async () => {
     const note = state.dive.preview ? ' (PREVIEW)' : '';
     const pagesUrl = location.protocol === 'https:' && location.hostname.endsWith('.github.io') ? location.origin + location.pathname : '';
@@ -524,7 +542,7 @@ preferences();
 const activeId = read(activeKey);
 const activeDive = activeId === preview.id ? preview : typeof activeId === 'string' && /^s1-\d{4}-\d{2}-\d{2}(?:-replay)?$/.test(activeId)
   ? dailyDive(activeId.slice(3, 13)) : null;
-const resumed = activeDive?.id === activeId ? restore(activeDive) : null;
+const resumed = activeDive?.id === activeId ? restore(activeDive) : restoreInfiniteDive(activeId);
 if (resumed && resumed.phase !== 'done') showState(resumed);
 else home();
 setInterval(wallClock, 600);

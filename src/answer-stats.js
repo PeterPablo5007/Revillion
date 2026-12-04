@@ -3,14 +3,14 @@ import { previousDive } from './schedule.js';
 import { restore } from './storage.js';
 
 export function answerStatsEnabled(dive) {
-  return !dive.preview && !!seasonConfig.answerStatsUrl &&
+  return !dive.preview && !dive.infinite && !!seasonConfig.answerStatsUrl &&
     typeof globalThis.crypto?.randomUUID === 'function' &&
     ['http:', 'https:'].includes(globalThis.location?.protocol) &&
     !restore(previousDive(dive));
 }
 
 export async function reportAnswerStats(state, endpoint = seasonConfig.answerStatsUrl) {
-  if (!endpoint || state.dive.preview || state.phase !== 'done' || !state.statsAttempt ||
+  if (!endpoint || state.dive.preview || state.dive.infinite || state.phase !== 'done' || !state.statsAttempt ||
       restore(previousDive(state.dive))) return null;
 
   const answers = state.results.map(result => result.answer);

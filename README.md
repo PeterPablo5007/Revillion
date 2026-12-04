@@ -24,6 +24,12 @@ Season One starts on December 2, 2026, at 12:00 a.m. Eastern Time. Day 30 is Dec
 
 The site opens the next Dive at midnight in America/New_York, including daylight saving changes. The active window is that day's Dive plus the next six. Past Dives retire from new play by date. A Dive already in progress can finish after midnight. Reserve and retired records remain in the static files and Git history. At the end of Day 30, the site disables new play and retains personal statistics in the browser.
 
+## Infinite Mode
+
+Select **Infinite Mode** from the launch screen. Each Dive has seven questions, and **Next Dive** opens another set from the queue. The browser saves your current run and favors questions you have never seen. Each set of seven is unique across your saved runs. Daily questions become eligible after their scheduled day ends in America/New_York. Infinite scores have their own personal best.
+
+The launch queue has 303 Revere questions, including a seven-question starter Dive. It draws on the course catalog, district directories, activities, athletics, and The Lantern. Infinite Mode works in the offline download. To add future batches, add sourced prompts in `scripts/infinite-questions.mjs` and run `npm run build:season`. Questions with the same prompt or accepted answer set are filtered out when building the queue. [The Lantern’s 2026 athletic signings](https://reverelantern.com/special-feature/2026/05/27/senior-athletic-signings-2026/)
+
 ## GitHub Pages
 
 Open the repository’s **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select **main** and **/ (root)**, and save. The game uses relative asset paths and requires no build.

@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { normalize } from '../src/match.js';
+import { addInfiniteQuestions } from './infinite-questions.mjs';
 
 const letters = name => normalize(name).replace(/[^a-z]/g, '');
 const words = name => normalize(name).split(' ');
@@ -9,7 +10,7 @@ const ruleExample = (guess, text) => ({ guess, text });
 const sampleWords = ['Wolf', 'Cloud', 'Rocket', 'Penguin', 'Sunshine', 'Moonlight', 'Strawberry'];
 const threeWordName = ruleExample('The Big Blue Boat', '“The Big Blue Boat” has 3 words when you skip “the.”');
 
-export function questionsFrom(facts, staffDirectory, { broad = false } = {}) {
+export function questionsFrom(facts, staffDirectory, { broad = false, infinite = false } = {}) {
   const output = [];
   const seenAnswers = new Set();
   const seenPrompts = new Set();
@@ -337,6 +338,7 @@ export function questionsFrom(facts, staffDirectory, { broad = false } = {}) {
     'Name a sport that has its own section in Revere’s Suburban League history.');
   district('archive-sports', 'Athletic history', 'medium', 'archive-sport', f => f.both,
     'Name a sport Revere’s Suburban League history lists for both boys and girls.');
+  if (infinite) addInfiniteQuestions({ add, course, staff, activity });
   if (!broad) return output;
 
   const startingBetween = (name, low, high) => {

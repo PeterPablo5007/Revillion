@@ -1,14 +1,17 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { questionsFrom } from './questions.mjs';
+import { infiniteSources, signingColleges } from './infinite-questions.mjs';
 import { courseFamiliarity, courseTrack, familiarityFor, highSchoolFamiliarity, isCoreCourse, legendaryAnswerKey } from './rankings.mjs';
 import { rankAnswers } from '../src/game.js';
 import { matchAnswer, normalize } from '../src/match.js';
 import { seasonConfig } from '../season.config.js';
 
 const count = process.argv.includes('--first-week') ? 7 : seasonConfig.days;
-const { facts, sources, answerCorrections } = JSON.parse(readFileSync(new URL('../data/facts.json', import.meta.url), 'utf8'));
-const factsById = new Map(facts.map(fact => [fact.id, fact]));
+const { facts, sources: dailySources, answerCorrections } = JSON.parse(readFileSync(new URL('../data/facts.json', import.meta.url), 'utf8'));
+const sources = { ...dailySources, ...infiniteSources };
+const infiniteFacts = [...facts, ...signingColleges];
+const factsById = new Map(infiniteFacts.map(fact => [fact.id, fact]));
 const staffDirectory = JSON.parse(readFileSync(new URL('../data/staff-directory.json', import.meta.url), 'utf8'));
 const difficulties = ['easy', 'medium', 'hard'];
 const all = questionsFrom(facts, staffDirectory);
@@ -462,6 +465,31 @@ writeFileSync(new URL('../data/bank.js', import.meta.url),
   banner + 'export const diveBank = ' + JSON.stringify(days.map(day => day.map(publicQuestion))) + ';\n' +
   'export const previewBank = ' + JSON.stringify(preview.map(publicQuestion)) + ';\n' +
   'export const originalReplayBank = ' + JSON.stringify(originalReplay.map(publicQuestion)) + ';\n');
+
+const answerSet = q => q.answers.map(answer => normalize(answer.name)).sort().join('|');
+const dailyQuestions = [...days.flat(), ...preview];
+const usedPrompts = new Set(dailyQuestions.map(q => q.fingerprint));
+const usedAnswerSets = new Set(dailyQuestions.map(answerSet));
+const infiniteQuestions = questionsFrom(infiniteFacts, staffDirectory, { broad: true, infinite: true });
+const authored = infiniteQuestions.filter(q => q.group.startsWith('infinite-'));
+const reserve = shuffle(infiniteQuestions.filter(q => !q.group.startsWith('infinite-')), random(84951));
+const infinite = [];
+let newInfiniteCount = 0;
+for (const question of [...authored, ...reserve]) {
+  if (usedPrompts.has(question.fingerprint) || (question.verifiedStaff ?? question.answers).length < minimumShortAnswers) continue;
+  const [ranked] = assignDiveLegendaries([serialize(question, firstPrerequisiteDive)]);
+  const key = answerSet(ranked);
+  if (ranked.answers.length < minimumShortAnswers || usedAnswerSets.has(key)) continue;
+  usedAnswerSets.add(key);
+  usedPrompts.add(ranked.fingerprint);
+  if (question.group.startsWith('infinite-')) newInfiniteCount++;
+  const references = question.category === 'The Lantern' ? [infiniteSources.lanternSignings] : ranked.sources.map(id => sources[id]);
+  infinite.push({ ...publicQuestion(ranked), references: references.map(({ label, url }) => ({ label, url })) });
+}
+if (newInfiniteCount < 14) throw new Error('Infinite Mode needs a starter Dive and new questions for the queue.');
+writeFileSync(new URL('../data/infinite-bank.js', import.meta.url),
+  banner + 'export const infiniteBank = ' + JSON.stringify(infinite) + ';\n');
+
 const schedule = {
   season: 1, timeZone: seasonConfig.timeZone, launchDate: seasonConfig.launchDate,
   dives: days.map((questions, i) => ({ number: i + 1, date: date(i), questions })),
@@ -469,3 +497,4 @@ const schedule = {
 };
 writeFileSync(new URL('../data/schedule.json', import.meta.url), JSON.stringify(schedule, null, 2) + '\n');
 console.log('Prepared ' + days.length + ' Dives and ' + days.flat().length + ' sourced questions.');
+console.log('Queued ' + infinite.length + ' Infinite Mode questions, including ' + newInfiniteCount + ' new prompts.');

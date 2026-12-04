@@ -59,6 +59,8 @@ button, input { -webkit-tap-highlight-color: transparent; }
 .primary:disabled { background: #213f56; border-color: #345671; color: #a9c6d8; box-shadow: none; }
 .secondary { background: #091f34bf; border: 1px solid var(--line); }
 .play { width: min(276px, 100%); min-height: 58px; font-size: 1.08rem; }
+.infinite-play { width: min(276px, 100%); margin-top: 10px; }
+.review-sources a { color: var(--sky); text-underline-offset: 3px; }
 .replay-preview { min-height: 42px; margin-top: 6px; padding: 0 12px; border: 0; background: none; color: var(--sky); text-decoration: underline; text-underline-offset: 4px; }
 .launch-timing { margin: 14px 0 0; color: #bbd6e7; font-size: 13px; }
 .answer-stats-note { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
