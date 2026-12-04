@@ -108,9 +108,9 @@ test('verified schedule has no repeat prompts or equivalent answer banks', () =>
         assert.deepEqual(q.answers.map(answer => answer.tier).sort(), rankAnswers(q.answers).map(answer => answer.tier).sort(), q.prompt);
       } else {
         const counts = [1, 2, 3, 4].map(tier => q.answers.filter(answer => answer.tier === tier).length);
-        const targets = [200, 150, 149, 500].map(weight => (q.answers.length - 1) * weight / 999);
+        const targets = [260, 195, 194, 350].map(weight => (q.answers.length - 1) * weight / 999);
         assert.ok(counts.every((count, i) => count >= 1 && Math.abs(count - targets[i]) < 1), q.prompt);
-        if (q.answers.length === 25) assert.deepEqual(counts, [5, 4, 3, 12], q.prompt);
+        if (q.answers.length === 25) assert.deepEqual(counts, [6, 5, 5, 8], q.prompt);
       }
     }
     const auditedStaff = auditedStaffByPrompt.get(q.fingerprint);

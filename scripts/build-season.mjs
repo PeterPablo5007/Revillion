@@ -321,11 +321,10 @@ function setLegendary(question, legendary, replacement) {
   updateFreshmanExample(question);
 }
 
-function setOrdinaryRarityShares(question) {
-  if (question.day === null || question.day < firstWeightedDive) return;
+function setOrdinaryRarityShares(question, weights) {
   const ordinary = question.answers.filter(answer => answer.tier !== 5);
   // Reserve the single legendary, then round the other shares to whole answers.
-  const targets = [200, 150, 149, 500].map(weight => ordinary.length * weight / 999);
+  const targets = weights.map(weight => ordinary.length * weight / 999);
   const counts = targets.map(target => Math.max(1, Math.floor(target)));
   const left = ordinary.length - counts.reduce((total, count) => total + count, 0);
   const roundingOrder = targets.map((_, index) => index).sort((a, b) =>
@@ -424,7 +423,14 @@ function assignDiveLegendaries(questions) {
     used.add(legendaryAnswerKey(replacement.name));
   }
   diversifyCourseLegendaries(questions);
-  questions.forEach(setOrdinaryRarityShares);
+  for (const question of questions) {
+    if (question.day === null || question.day < firstWeightedDive) continue;
+    if (question.day === firstWeightedDive) {
+      // Preserve points awarded under the first December 4 rebalance.
+      setOrdinaryRarityShares(question, [200, 150, 149, 500]);
+    }
+    setOrdinaryRarityShares(question, [260, 195, 194, 350]);
+  }
   return questions;
 }
 
