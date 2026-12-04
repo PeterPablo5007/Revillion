@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { diveBank, previewBank } from '../data/bank.js';
 import { infiniteBank } from '../data/infinite-bank.js';
-import { availableInfiniteQuestions, nextInfiniteDive, restoreInfiniteDive } from '../src/infinite.js';
+import { nextInfiniteDive, restoreInfiniteDive } from '../src/infinite.js';
 import { newDive } from '../src/game.js';
 import { normalize } from '../src/match.js';
 import { save } from '../src/storage.js';
@@ -24,31 +24,30 @@ test('the Infinite queue has sourced questions independent of the daily and prev
     dailyAndPreviewAnswers.add(answers);
   }
   assert.ok(infiniteBank.slice(0, 7).some(q => q.references.some(ref => ref.url.includes('reverelantern.com'))));
-  const available = datestr => new Set(availableInfiniteQuestions(datestr).map(q => q.id));
-  assert.ok(diveBank[2].every(q => !available('2026-12-04').has(q.id)));
-  assert.ok(diveBank[2].every(q => available('2026-12-05').has(q.id)));
-  assert.ok(diveBank.slice(3).flat().every(q => !available('2026-12-04').has(q.id)));
+  const dailyAndPreviewIds = new Set([...diveBank.flat(), ...previewBank].map(q => q.id));
+  assert.ok(infiniteBank.every(q => !dailyAndPreviewIds.has(q.id)));
 });
 
 test('Infinite Mode resumes its active set and queues fresh groups of seven across a bank rollover', () => {
   const storage = new Map();
   globalThis.localStorage = { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) };
   try {
-    const date = '2026-12-04';
-    const starters = nextInfiniteDive(date).dive;
+    const starters = nextInfiniteDive().dive;
     assert.deepEqual(starters.questions, infiniteBank.slice(0, 7));
     const started = newDive(starters, 10);
     assert.ok(save(started));
-    assert.equal(nextInfiniteDive(date).deadline, started.deadline);
+    assert.equal(nextInfiniteDive().deadline, started.deadline);
 
     const signatures = new Set();
     const seen = new Set();
-    const size = availableInfiniteQuestions(date).length;
+    const size = infiniteBank.length;
+    const dedicated = new Set(infiniteBank.map(q => q.id));
     for (let i = 1; i <= Math.ceil(size / 7) * 2; i++) {
-      const { dive } = nextInfiniteDive(date);
+      const { dive } = nextInfiniteDive();
       const ids = dive.questions.map(q => q.id);
       assert.equal(dive.number, i);
       assert.equal(new Set(ids).size, 7);
+      assert.ok(ids.every(id => dedicated.has(id)));
       assert.equal(new Set(dive.questions.map(q => q.answers.find(a => a.tier === 5).name)).size, 7);
       if (i <= Math.floor(size / 7) - 2) assert.ok(ids.every(id => !seen.has(id)));
       for (const id of ids) seen.add(id);

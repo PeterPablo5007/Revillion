@@ -26,9 +26,9 @@ The site opens the next Dive at midnight in America/New_York, including daylight
 
 ## Infinite Mode
 
-Select **Infinite Mode** from the launch screen. Each Dive has seven questions, and **Next Dive** opens another set from the queue. The browser saves your current run and favors questions you have never seen. Each set of seven is unique across your saved runs. Daily questions become eligible after their scheduled day ends in America/New_York. Infinite scores have their own personal best.
+Select **Infinite Mode** from the launch screen. Each Dive has seven questions, and **Next Dive** opens another set from the Infinite queue. The browser saves your current run and favors questions you have never seen. Each set of seven is unique across your saved runs. Infinite scores have their own personal best.
 
-The launch queue has 303 Revere questions, including a seven-question starter Dive. It draws on the course catalog, district directories, activities, athletics, and The Lantern. Infinite Mode works in the offline download. To add future batches, add sourced prompts in `scripts/infinite-questions.mjs` and run `npm run build:season`. Questions with the same prompt or accepted answer set are filtered out when building the queue. [The Lantern’s 2026 athletic signings](https://reverelantern.com/special-feature/2026/05/27/senior-athletic-signings-2026/)
+The launch queue has 303 dedicated Revere questions, including a seven-question starter Dive. It draws on the course catalog, district directories, activities, athletics, and The Lantern. Infinite Mode works in the offline download. To add future batches, add sourced prompts in `scripts/infinite-questions.mjs` and run `npm run build:season`. The build checks each prompt and accepted answer set against the daily, preview, and Infinite banks for duplicates. [The Lantern’s 2026 athletic signings](https://reverelantern.com/special-feature/2026/05/27/senior-athletic-signings-2026/)
 
 ## GitHub Pages
 
