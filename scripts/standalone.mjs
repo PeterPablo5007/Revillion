@@ -19,7 +19,7 @@ resolveModule(new URL('src/app.js', root));
 const mark = 'data:image/svg+xml;base64,' + readFileSync(new URL('mark.svg', root)).toString('base64');
 const css = readFileSync(new URL('style.css', root), 'utf8').replace(/url\("(\.\/assets\/[^"]+\.woff2)"\)/g, (_, path) =>
   'url("data:font/woff2;base64,' + readFileSync(new URL(path, root)).toString('base64') + '")');
-const fontLicenses = ['Archivo', 'Poppins'].map(name =>
+const fontLicenses = ['Graduate', 'Barlow-Semi-Condensed'].map(name =>
   readFileSync(new URL('assets/' + name + '-OFL.txt', root), 'utf8').replaceAll('--', '—')).join('\n\n');
 const html = readFileSync(new URL('index.html', root), 'utf8')
   .replace(/<link rel="stylesheet" href="\.\/style\.css(?:\?v=[a-f0-9]+)?">/, () => '<style>\n' + css + '\n</style>')
