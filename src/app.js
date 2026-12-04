@@ -119,8 +119,10 @@ function home() {
       <h1 id="title">REVILLION<span>.</span></h1>
       <p class="tagline">How deep does your Revere knowledge go?</p>
       <div class="dive-meta"><span>${displayDive(dive)}</span><span class="separator"></span><span>${progress}</span></div>
-      <button class="primary play" id="play"><span>${playLabel}</span>${icon('down')}</button>
-      <button class="secondary infinite-play" id="infinite">Infinite Mode</button>
+      <div class="launch-actions">
+        <button class="primary play" id="play"><span>${playLabel}</span>${icon('down')}</button>
+        <button class="secondary infinite-play" id="infinite">Infinite Mode</button>
+      </div>
       ${stored?.phase === 'done' && dive.preview ? '<button class="replay-preview" id="replay">Play again</button>' : ''}
       ${earlier?.phase === 'done' ? '<button class="replay-preview" id="earlier">View earlier results</button>' : ''}
       ${launchTiming(status)}

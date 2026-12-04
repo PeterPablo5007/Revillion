@@ -22,7 +22,7 @@ const css = readFileSync(new URL('style.css', root), 'utf8').replace(/url\("(\.\
 const fontLicenses = ['Archivo', 'Poppins'].map(name =>
   readFileSync(new URL('assets/' + name + '-OFL.txt', root), 'utf8').replaceAll('--', '—')).join('\n\n');
 const html = readFileSync(new URL('index.html', root), 'utf8')
-  .replace('<link rel="stylesheet" href="./style.css">', () => '<style>\n' + css + '\n</style>')
+  .replace(/<link rel="stylesheet" href="\.\/style\.css(?:\?v=[a-f0-9]+)?">/, () => '<style>\n' + css + '\n</style>')
   .replaceAll('./mark.svg', mark)
   .replace(/  <!-- web imports -->[\s\S]*?  <!-- end web imports -->\n/, '')
   .replace('</body>', () => '<script>\n"use strict";\n' + output.join('\n').replaceAll('</script', '<\\/script') + '</script>\n</body>')
